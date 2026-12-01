@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+  <meta content="Exercices 1 à 9 d’arithmétique : divisibilité, nombres premiers, décomposition et diviseurs." name="description"/>
+  <title>🧮 Maths 2e — Exercices : Arithmétique</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&amp;family=VT323&amp;family=Orbitron:wght@700;900&amp;display=swap" rel="stylesheet"/>
+  <link href="../../assets/css/style.css?v=20261117-tabs" rel="stylesheet"/>
+  <link href="../../assets/css/style-graphes.css?v=20261010-1" rel="stylesheet"/>
+  <link href="../../assets/css/style-maths-notation.css?v=20261112-1" rel="stylesheet"/>
+  <link href="../../assets/img/site-logo.svg" rel="icon" type="image/svg+xml"/>
+  <link href="../../assets/img/site-logo.svg" rel="shortcut icon"/>
+</head>
+<body data-review-id="2-maths-exercices-arithmetique">
+<div class="container">
+  <div class="site-header">
+    <div class="bbar"></div>
+    <h1>BTS SIO — RÉVISIONS</h1>
+    <div class="sub">2E ANNÉE — MATHS — EXERCICES — ARITHMÉTIQUE</div>
+    <div class="tags">
+      <span class="tag tg">BTS SIO</span>
+      <span class="tag tp">2e année</span>
+      <span class="tag tli">Maths</span>
+      <span class="tag tgold">Exercices arithmétiques</span>
+    </div>
+    <div class="prompt">C:\BTS-SIO\REVISION&gt; <span>█</span></div>
+  </div>
+
+  <div class="topnav">
+    <a class="navbtn" href="../../index.html">⌂ Accueil</a>
+    <a class="navbtn" href="index.html">🧮 Sommaire Maths 2e</a>
+    <a class="navbtn quiz" href="../../quiz.html?year=2&amp;module=maths2">🎯 Quiz Maths 2e</a>
+    <a class="navbtn" href="../../code-lab.html">&lt;/&gt; Code Lab</a>
+  </div>
+
+  <main class="page-panel gold">
+    <div class="hero">
+      <div>
+        <div class="hero-kicker">2E ANNÉE // MATHS</div>
+        <h2>Exercices — Arithmétique</h2>
+        <p>Exercices 1 à 9 : divisibilité, nombres premiers, décomposition en facteurs premiers, diviseurs.</p>
+      </div>
+      <div class="hero-actions">
+        <button class="smallbtn" id="reviewBtn" onclick="setReviewed('2-maths-exercices-arithmetique')">○ Marquer révisé</button>
+        <button class="smallbtn" onclick="printPage()">🖨 Imprimer</button>
+        <a class="smallbtn alt" href="../../quiz.html?year=2&amp;module=maths2">🎯 Quiz ciblé</a>
+      </div>
+    </div>
+
+
+    <div class="sc a" id="ea-exercices">
+      <div class="st gold">Exercices arithmétiques — chapitre 5</div>
+      <div class="alert ag">Exercices 1 et 2 : section 5.3. Exercices 3 à 7 : premiers et premiers entre eux, décomposition en facteurs premiers. Exercices 8 et 9 : fonction S et jeu des diviseurs et multiples.</div>
+
+<div class="st gold">Exercices 1 et 2 — section 5.3</div>
+      <div class="card gold">
+        <h3>Exercice 1 — compléter les phrases (15 et 16)</h3>
+        <p>1. Les diviseurs naturels de 15 sont ……</p>
+        <p>2. Les diviseurs naturels de 16 sont ……</p>
+        <p>3. Le plus grand commun diviseur de 15 et 16 est …… On en déduit que 15 et 16 sont premiers entre eux.</p>
+      </div>
+      <div class="card bl">
+        <h3>Correction — exercice 1</h3>
+        <p>1. d⁺(15) = {1 ; 3 ; 5 ; 15}.</p>
+        <p>2. d⁺(16) = {1 ; 2 ; 4 ; 8 ; 16}.</p>
+        <p>3. Le seul diviseur commun est 1 : PGCD(15 ; 16) = 1. <b>15 et 16 sont premiers entre eux.</b></p>
+      </div>
+      <div class="card gold">
+        <h3>Exercice 2 — compléter les phrases (18 et 42)</h3>
+        <p>1. Les diviseurs naturels de 18 sont ……</p>
+        <p>2. Les diviseurs naturels de 42 sont ……</p>
+        <p>3. Le plus grand commun diviseur de 18 et 42 est …… On en déduit que 18 et 42 ne sont pas premiers entre eux.</p>
+      </div>
+      <div class="card bl">
+        <h3>Correction — exercice 2</h3>
+        <p>1. d⁺(18) = {1 ; 2 ; 3 ; 6 ; 9 ; 18}.</p>
+        <p>2. d⁺(42) = {1 ; 2 ; 3 ; 6 ; 7 ; 14 ; 21 ; 42}.</p>
+        <p>3. Diviseurs communs : 1, 2, 3 et 6. Le plus grand est 6 : PGCD(18 ; 42) = 6. <b>18 et 42 ne sont pas premiers entre eux.</b></p>
+      </div>
+      
+
+
+      <div class="st gold">Exercice 3 — nombres premiers et premiers entre eux (121 et 131)</div>
+      <div class="card gold">
+        <h3>Énoncé</h3>
+        <p>Répondre par vrai ou faux, en justifiant :</p>
+        <p>1. 121 est premier.</p>
+        <p>2. 131 est premier.</p>
+        <p>3. 121 et 131 sont premiers entre eux.</p>
+      </div>
+      <div class="card gold">
+        <h3>Correction</h3>
+        <p><b>1. Faux.</b></p>
+        <p>121 = 11 × 11 = 11²<br/>
+        Diviseurs positifs de 121 : 1 ; 11 ; 121<br/>
+        Il y en a trois : 121 n’est pas premier.</p>
+        <p><b>2. Vrai.</b></p>
+        <p>√131 ≈ 11,4 : on teste les premiers 2, 3, 5, 7 et 11.<br/>
+        131 est impair : pas divisible par 2<br/>
+        1 + 3 + 1 = 5 : pas divisible par 3<br/>
+        131 se termine par 1 : pas divisible par 5<br/>
+        131 = 7 × 18 + 5 : pas divisible par 7<br/>
+        131 = 11 × 11 + 10 : pas divisible par 11<br/>
+        Donc <b>131 est premier</b>.</p>
+        <p><b>3. Vrai.</b></p>
+        <p>d⁺(121) = {1 ; 11 ; 121}<br/>
+        d⁺(131) = {1 ; 131}<br/>
+        Seul diviseur commun : 1, donc PGCD(121 ; 131) = 1<br/>
+        Donc <b>121 et 131 sont premiers entre eux</b>.</p>
+      </div>
+
+      <div class="st gold">Exercice 4 — 391 et 357</div>
+      <div class="card gold">
+        <h3>Énoncé</h3>
+        <p>Répondre par vrai ou faux, en justifiant :</p>
+        <p>1. 391 est premier.</p>
+        <p>2. 357 et 391 sont premiers entre eux.</p>
+      </div>
+      <div class="card gold">
+        <h3>Correction</h3>
+        <p><b>1. Faux.</b></p>
+        <p>17 × 23 = 391<br/>
+        17 × 20 = 340 ; 17 × 3 = 51 ; 340 + 51 = 391<br/>
+        17 divise 391, donc 391 n’est pas premier.<br/>
+        (√391 ≈ 19,8 : on teste 2, 3, 5, 7, 11, 13, 17 et 19 ; 17 est le premier diviseur trouvé.)</p>
+        <p><b>2. Faux.</b></p>
+        <p>357 = 3 × 7 × 17<br/>
+        3 × 7 = 21 ; 21 × 17 = 357<br/>
+        d⁺(357) = {1 ; 3 ; 7 ; 17 ; 21 ; 51 ; 119 ; 357}<br/>
+        d⁺(391) = {1 ; 17 ; 23 ; 391}<br/>
+        Diviseurs communs : 1 et 17<br/>
+        PGCD(357 ; 391) = 17 ≠ 1<br/>
+        Donc <b>357 et 391 ne sont pas premiers entre eux</b>.</p>
+      </div>
+
+      <div class="st gold">Exercice 5 — propriétés des nombres premiers et des premiers entre eux</div>
+      <div class="card gold">
+        <h3>Énoncé</h3>
+        <p>Répondre par vrai ou faux, en justifiant :</p>
+        <p>1. Deux nombres premiers distincts sont premiers entre eux.</p>
+        <p>2. Un nombre premier p et un entier n distinct de p sont premiers entre eux.</p>
+      </div>
+      <div class="card gold">
+        <h3>Correction</h3>
+        <p><b>1. Vrai.</b></p>
+        <p>p et q premiers, distincts<br/>
+        d⁺(p) = {1 ; p}<br/>
+        d⁺(q) = {1 ; q}<br/>
+        Comme p ≠ q, le seul diviseur commun est 1<br/>
+        Donc PGCD(p ; q) = 1 : <b>p et q sont premiers entre eux</b>.</p>
+        <p><b>2. Faux.</b></p>
+        <p>Contre-exemple : p = 2 et n = 4<br/>
+        d⁺(2) = {1 ; 2}<br/>
+        d⁺(4) = {1 ; 2 ; 4}<br/>
+        PGCD(2 ; 4) = 2 : 2 et 4 ne sont pas premiers entre eux.</p>
+        <p><b>À retenir :</b> un nombre premier p et un entier n sont premiers entre eux si et seulement si p ne divise pas n.</p>
+      </div>
+
+      <div class="st gold">Exercice 6 — 285 et 286</div>
+      <div class="card gold">
+        <h3>Énoncé</h3>
+        <p>Les nombres 285 et 286 sont-ils premiers entre eux ? Répondre par vrai ou faux et justifier.</p>
+      </div>
+      <div class="card gold">
+        <h3>Correction</h3>
+        <p><b>Vrai.</b></p>
+        <p>285 = 3 × 5 × 19<br/>
+        5 × 19 = 95 ; 3 × 95 = 285<br/>
+        d⁺(285) = {1 ; 3 ; 5 ; 15 ; 19 ; 57 ; 95 ; 285}, soit 8 diviseurs</p>
+        <p>286 = 2 × 11 × 13<br/>
+        11 × 13 = 143 ; 2 × 143 = 286<br/>
+        d⁺(286) = {1 ; 2 ; 11 ; 13 ; 22 ; 26 ; 143 ; 286}, soit 8 diviseurs</p>
+        <p>Seul diviseur commun : 1<br/>
+        PGCD(285 ; 286) = 1<br/>
+        Autre méthode : un diviseur commun d divise 286 − 285 = 1, donc d = 1.</p>
+      </div>
+
+      <div class="st gold">Exercice 7 — décomposition en facteurs premiers (2015, 2016, 2017)</div>
+      <div class="card gold">
+        <h3>Énoncé</h3>
+        <p>1. Décomposer 2015 en produit de facteurs premiers.</p>
+        <p>2. Décomposer 2016 en produit de facteurs premiers.</p>
+        <p>3. Le nombre 2017 est-il premier ?</p>
+      </div>
+      <div class="card gold">
+        <h3>Correction</h3>
+        <p><b>1. 2015 = 5 × 13 × 31</b></p>
+        <p>2015 se termine par 5 : 2015 = 5 × 403<br/>
+        403 = 13 × 31 (13 × 30 = 390 ; 390 + 13 = 403)<br/>
+        13 et 31 sont premiers</p>
+        <p><b>2. 2016 = 2⁵ × 3² × 7</b></p>
+        <p>2016 = 2 × 1 008<br/>
+        = 2² × 504<br/>
+        = 2³ × 252<br/>
+        = 2⁴ × 126<br/>
+        = 2⁵ × 63<br/>
+        63 = 3² × 7</p>
+        <p><b>3. 2017 est premier</b></p>
+        <p>√2017 ≈ 44,9 : on teste les premiers jusqu’à 43.<br/>
+        2 : 2017 est impair<br/>
+        3 : 2 + 0 + 1 + 7 = 10<br/>
+        5 : se termine par 7<br/>
+        7 : 2017 = 7 × 288 + 1<br/>
+        11 : 2017 = 11 × 183 + 4<br/>
+        13 : 2017 = 13 × 155 + 2<br/>
+        17 : 2017 = 17 × 118 + 11<br/>
+        19 : 2017 = 19 × 106 + 3<br/>
+        23 : 2017 = 23 × 87 + 16<br/>
+        29 : 2017 = 29 × 69 + 16<br/>
+        31 : 2017 = 31 × 65 + 2<br/>
+        37 : 2017 = 37 × 54 + 19<br/>
+        41 : 2017 = 41 × 49 + 8<br/>
+        43 : 2017 = 43 × 46 + 39<br/>
+        Aucun reste n’est nul : <b>2017 est premier</b>.</p>
+      </div>
+    
+
+      <div class="st gold">Exercice 8 — 2003, la fonction S et la décomposition en facteurs premiers</div>
+      <div class="card gold">
+        <h3>Énoncé</h3>
+        <p>Pour tout entier naturel non nul n, on note S(n) la somme des diviseurs positifs de n. Par exemple, S(6) = 12, car les diviseurs positifs de 6 sont 1, 2, 3 et 6.</p>
+        <p>1. 2003 est-il un nombre premier ?</p>
+        <p>2. Écrire, sans justifier, la décomposition en produit de facteurs premiers de 2001 et de 2002.</p>
+        <p>3. (a) Déterminer S(2003).<br/>
+        (b) Démontrer que si n s’écrit p × q, où p et q sont des nombres premiers distincts, alors S(n) = S(p) × S(q).<br/>
+        (c) En déduire S(2001), puis S(2002).<br/>
+        (d) On considère la proposition suivante : « Pour tous entiers naturels n et m non nuls et distincts, S(n × m) = S(n) × S(m) ». Écrire la négation de cette proposition. Laquelle de ces deux propositions est vraie ?</p>
+      </div>
+      <div class="card bl">
+        <h3>Correction</h3>
+        <p><b>1. 2003 est premier.</b><br/>
+        √2003 ≈ 44,7 : il suffit de tester les nombres premiers inférieurs ou égaux à 44.<br/>
+        2 : reste 1 ; 3 : reste 2 ; 5 : reste 3 ; 7 : reste 1 ; 11 : reste 1 ; 13 : reste 1 ;<br/>
+        17 : reste 14 ; 19 : reste 8 ; 23 : reste 2 ; 29 : reste 2 ; 31 : reste 19 ; 37 : reste 5 ; 41 : reste 35 ; 43 : reste 25.<br/>
+        Aucun reste n’est nul : <b>2003 est premier</b>.</p>
+        <p><b>2.</b><br/>
+        2001 = 3 × 667 = <b>3 × 23 × 29</b> (car 667 = 23 × 29)<br/>
+        2002 = 2 × 1 001 = <b>2 × 7 × 11 × 13</b> (car 1 001 = 7 × 11 × 13)</p>
+        <p><b>3. (a)</b> 2003 est premier, donc d⁺(2003) = {1 ; 2003} et <b>S(2003) = 1 + 2003 = 2004</b>.</p>
+        <p><b>(b)</b> Soit n = p × q, avec p ≠ q premiers. Par unicité de la décomposition en facteurs premiers, les diviseurs positifs de n sont 1, p, q et pq : d⁺(n) = {1 ; p ; q ; pq}, donc S(n) = 1 + p + q + pq.<br/>
+        Comme p et q sont premiers, d⁺(p) = {1 ; p} et d⁺(q) = {1 ; q} : S(p) = 1 + p et S(q) = 1 + q.<br/>
+        D’où S(p) × S(q) = (1 + p)(1 + q) = 1 + q + p + pq = S(n).</p>
+        <p><b>(c)</b> Le même raisonnement avec plusieurs facteurs premiers distincts donne S(p₁ × … × p_k) = (1 + p₁)(1 + p₂)…(1 + p_k) : en développant ce produit, on obtient la somme de tous les diviseurs.<br/>
+        S(2001) = S(3) × S(23) × S(29) = (1 + 3)(1 + 23)(1 + 29) = 4 × 24 × 30 = <b>2 880</b>.<br/>
+        S(2002) = S(2) × S(7) × S(11) × S(13) = (1 + 2)(1 + 7)(1 + 11)(1 + 13) = 3 × 8 × 12 × 14 = <b>4 032</b>.</p>
+        <p><b>(d)</b> La proposition est <b>fausse</b> : on a un contre-exemple avec n = 2 et m = 4 (non nuls et distincts).<br/>
+        S(2 × 4) = S(8) = 1 + 2 + 4 + 8 = 15 et S(2) × S(4) = 3 × 7 = 21, donc S(8) ≠ S(2) × S(4).<br/>
+        Négation : <b>« Il existe deux entiers naturels non nuls et distincts n et m tels que S(n × m) ≠ S(n) × S(m). »</b><br/>
+        Cette négation est <b>vraie</b> : elle est vérifiée par n = 2 et m = 4.</p>
+      </div>
+
+      <div class="st gold">Exercice 9 — jeu des diviseurs et multiples (Polynésie, mai 2016)</div>
+      <div class="card gold">
+        <h3>Énoncé</h3>
+        <p>Le jeu du Juniper Green, ou jeu des diviseurs et multiples, se joue à deux. Un entier N &gt; 1 étant fixé, les deux joueurs choisissent alternativement un entier entre 1 et N, selon les règles suivantes :</p>
+        <ul>
+          <li>le joueur 1 choisit un entier n₁ compris entre 1 et N ;</li>
+          <li>le joueur 2 choisit un entier n₂ compris entre 1 et N, multiple ou diviseur de n₁, qui n’a pas encore été joué ;</li>
+          <li>le joueur 1 choisit un entier n₃ compris entre 1 et N, multiple ou diviseur de n₂, qui n’a pas encore été joué ; etc.</li>
+        </ul>
+        <p>Chaque entier entre 1 et N ne peut apparaître au plus qu’une fois. Le perdant est celui qui ne peut plus jouer.</p>
+        <p><b>Exemple avec N = 20 :</b></p>
+        <div class="table-scroll">
+          <table class="tbl gold">
+            <tbody>
+              <tr><td>Joueur 1</td><td>6</td><td></td><td>9</td><td></td><td>2</td><td></td><td>4</td><td></td><td>1</td><td></td><td>perdu</td></tr>
+              <tr><td>Joueur 2</td><td></td><td>3</td><td></td><td>18</td><td></td><td>8</td><td></td><td>16</td><td></td><td>17</td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>À partir d’une partie, on crée un identifiant : c’est la suite des entiers joués alternativement par les deux joueurs. Par exemple, avec N = 20 et à partir de 6, l’identifiant (6, 3, 9, 18, 2, 8, 4, 16, 1, 17) peut être créé.</p>
+        <p>1. (a) On choisit N = 14. Compléter le tableau suivant avec une solution possible.</p>
+        <div class="table-scroll">
+          <table class="tbl gold">
+            <tbody>
+              <tr><td>Joueur 1</td><td>1</td><td></td><td>6</td><td></td><td></td><td></td><td>perdu</td></tr>
+              <tr><td>Joueur 2</td><td></td><td>2</td><td></td><td>12</td><td></td><td></td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>(b) Donner l’identifiant qui correspond à cette solution.</p>
+        <p>2. Pour gagner la partie, les joueurs ont besoin de connaître les diviseurs et les multiples des différents nombres. Ils utilisent pour cela les décompositions en facteurs premiers.<br/>
+        (a) Donner la décomposition en produit de facteurs premiers de 2262 en faisant apparaître la démarche.<br/>
+        (b) En déduire tous les diviseurs de 2262.</p>
+        <p>3. Lorsqu’un nombre premier apparaît dans la liste des nombres composant l’identifiant, quelles sont les possibilités pour le nombre suivant ?</p>
+        <p>4. On suppose que N = 14. Montrer que si la liste commence par 11, alors il est possible que cette liste ne contienne que trois nombres.</p>
+        <p>5. Pour que la partie dure plus longtemps, il faut éviter que l’identifiant soit trop court. On impose alors que le premier entier q de la liste vérifie : q n’est pas un nombre premier, ou q vérifie q ≤ √N. Sous ces conditions et pour N = 14, donner les valeurs possibles du premier entier q de la liste.</p>
+      </div>
+      <div class="card bl">
+        <h3>Correction</h3>
+        <p><b>1. (a)</b> Une solution possible : 1 (joueur 1), 2 (joueur 2, multiple de 1), 6 (joueur 1, multiple de 2), 12 (joueur 2, multiple de 6), 3 (joueur 1, diviseur de 12 non joué), 9 (joueur 2, multiple de 3 non joué).<br/>
+        Le joueur 1 est alors perdant : les diviseurs et multiples de 9 inférieurs ou égaux à 14 sont 1, 3 et 9, déjà joués ; 18 &gt; 14.</p>
+        <div class="table-scroll">
+          <table class="tbl gold">
+            <tbody>
+              <tr><td>Joueur 1</td><td>1</td><td></td><td>6</td><td></td><td><b>3</b></td><td></td><td>perdu</td></tr>
+              <tr><td>Joueur 2</td><td></td><td>2</td><td></td><td>12</td><td></td><td><b>9</b></td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><b>(b)</b> Identifiant : <b>(1 ; 2 ; 6 ; 12 ; 3 ; 9)</b>.<br/>
+        (L’autre solution (1 ; 2 ; 6 ; 12 ; 4 ; 8) est aussi valable.)</p>
+        <p><b>2. (a)</b> Démarche :<br/>
+        2262 = 2 × 1 131 (2262 est pair)<br/>
+        1 131 = 3 × 377 (la somme des chiffres de 1 131 vaut 6, donc 1 131 est divisible par 3)<br/>
+        377 = 13 × 29 (13 et 29 sont premiers)<br/>
+        Donc <b>2262 = 2 × 3 × 13 × 29</b>.</p>
+        <p><b>(b)</b> Les diviseurs sont les produits de sous-ensembles de {2 ; 3 ; 13 ; 29} : il y en a 2<sup>4</sup> = 16.<br/>
+        <b>1 ; 2 ; 3 ; 6 ; 13 ; 26 ; 29 ; 39 ; 58 ; 78 ; 87 ; 174 ; 377 ; 754 ; 1 131 ; 2 262</b>.</p>
+        <p><b>3.</b> Si le nombre premier p apparaît dans l’identifiant, ses seuls diviseurs positifs sont 1 et p. Le nombre suivant est donc :<br/>
+        — soit <b>1</b>, s’il n’a pas encore été joué ;<br/>
+        — soit un <b>multiple de p</b> inférieur ou égal à N, qui n’a pas encore été joué (p lui-même est déjà joué).</p>
+        <p><b>4.</b> N = 14 et la liste commence par 11.<br/>
+        Le joueur 2 doit choisir un multiple ou un diviseur de 11 non joué, inférieur ou égal à 14 : 11 est déjà joué et 22 &gt; 14, il ne reste que <b>1</b>.<br/>
+        Le joueur 1 choisit <b>13</b> (multiple de 1, non joué).<br/>
+        Le joueur 2 doit alors choisir un multiple ou un diviseur de 13 non joué : 1 et 13 sont joués, 26 &gt; 14. Il ne peut plus jouer.<br/>
+        La liste est donc (11 ; 1 ; 13) : elle ne contient bien que trois nombres.</p>
+        <p><b>5.</b> √14 ≈ 3,7. On cherche les entiers q entre 1 et 14 tels que q n’est pas premier, ou q ≤ 3,7.<br/>
+        Non premiers entre 1 et 14 : 1 ; 4 ; 6 ; 8 ; 9 ; 10 ; 12 ; 14.<br/>
+        Premiers inférieurs ou égaux à 3,7 : 2 ; 3.<br/>
+        Les valeurs possibles pour q sont donc <b>1 ; 2 ; 3 ; 4 ; 6 ; 8 ; 9 ; 10 ; 12 ; 14</b>.</p>
+      </div>
+    </div>
+
+    <div class="source-note">Arithmétique, chapitre 5 : exercices 1 et 2 (section 5.3), exercices 3 à 7 (premiers et premiers entre eux, décomposition en facteurs premiers), exercices 8 et 9 (fonction S, jeu des diviseurs et multiples).</div>
+  </main>
+  <div class="footer lesson-nav">
+<a class="lesson-nav-btn" href="exercices-karnaugh.html">← Précédent</a>
+<a class="lesson-nav-btn" href="index.html">Sommaire Maths 2e</a>
+<a class="lesson-nav-btn" href="corrections-controle.html">Suivant →</a>
+</div>
+</div>
+<script src="../../assets/js/common.js?v=20261010-1"></script>
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+  <meta content="Correction du DST n°1 de mathématiques (exercices 1 à 3), avec calculs détaillés." name="description"/>
+  <title>🧮 Maths 2e — Correction : DST n°1</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&amp;family=VT323&amp;family=Orbitron:wght@700;900&amp;display=swap" rel="stylesheet"/>
+  <link href="../../assets/css/style.css?v=20261117-tabs" rel="stylesheet"/>
+  <link href="../../assets/css/style-graphes.css?v=20261010-1" rel="stylesheet"/>
+  <link href="../../assets/css/style-maths-notation.css?v=20261112-1" rel="stylesheet"/>
+  <link href="../../assets/img/site-logo.svg" rel="icon" type="image/svg+xml"/>
+  <link href="../../assets/img/site-logo.svg" rel="shortcut icon"/>
+</head>
+<body data-review-id="2-maths-correction-dst">
+<div class="container">
+  <div class="site-header">
+    <div class="bbar"></div>
+    <h1>BTS SIO — RÉVISIONS</h1>
+    <div class="sub">2E ANNÉE — MATHS — CORRECTION — DST N°1</div>
+    <div class="tags">
+      <span class="tag tg">BTS SIO</span>
+      <span class="tag tp">2e année</span>
+      <span class="tag tli">Maths</span>
+      <span class="tag tgold">DST n°1</span>
+    </div>
+    <div class="prompt">C:\BTS-SIO\REVISION&gt; <span>█</span></div>
+  </div>
+
+  <div class="topnav">
+    <a class="navbtn" href="../../index.html">⌂ Accueil</a>
+    <a class="navbtn" href="index.html">🧮 Sommaire Maths 2e</a>
+    <a class="navbtn quiz" href="../../quiz.html?year=2&amp;module=maths2">🎯 Quiz Maths 2e</a>
+    <a class="navbtn" href="../../code-lab.html">&lt;/&gt; Code Lab</a>
+  </div>
+
+  <main class="page-panel gold">
+    <div class="hero">
+      <div>
+        <div class="hero-kicker">2E ANNÉE // MATHS</div>
+        <h2>Correction — DST n°1</h2>
+        <p>Exercices 1 à 3 avec les calculs détaillés et les vérifications.</p>
+      </div>
+      <div class="hero-actions">
+        <button class="smallbtn" id="reviewBtn" onclick="setReviewed('2-maths-correction-dst')">○ Marquer révisé</button>
+        <button class="smallbtn" onclick="printPage()">🖨 Imprimer</button>
+        <a class="smallbtn alt" href="../../quiz.html?year=2&amp;module=maths2">🎯 Quiz ciblé</a>
+      </div>
+    </div>
+
+
+<div class="sc a" id="cd-dst">
+      <div class="st gold">DST n°1 — Matrices et graphes (jeudi 15 octobre 2026, 1 h, calculatrice autorisée)</div>
+      <div class="alert agold"><b>Barème :</b> exercice 1 sur 9 points, exercice 2 sur 6 points, exercice 3 sur 5 points. Les points se gagnent sur les résultats, mais surtout sur les justifications : écrivez chaque calcul.</div>
+
+      <div class="st gold">Exercice 1 — graphe des liens d’un site (9 points)</div>
+      <div class="card gold">
+        <h3>Énoncé (résumé)</h3>
+        <p>Un site comporte 5 pages P1 (page d’accueil), P2, P3, P4 et P5. Le graphe orienté H modélise les liens hypertextes : il existe un arc Pi → Pj lorsque la page Pi contient un lien vers Pj. Sa matrice d’adjacence N, les sommets rangés P1 à P5, est donnée, ainsi que N² et N³. À la calculatrice, la somme N + N² + N³ + N⁴ + N⁵ a pour coefficient (1 ; 4) égal à 6.</p>
+        <p>Questions : 1. représentation géométrique de H. 2. a. nombre de chemins de longueur 2 ; b. chemins de longueur 3 de P1 à P4. 3. a. interpréter le 6 ; b. matrice Nb de la fermeture transitive ; c. nombre d’arcs supplémentaires ; d. commenter l’affirmation du développeur. 4. circuit et chemin hamiltonien.</p>
+      </div>
+      <div class="card bl">
+        <h3>1 — Représentation géométrique</h3>
+        <p>Méthode : on lit la matrice ligne par ligne ; un 1 en ligne i, colonne j, donne un arc Pi → Pj.</p>
+        <p><b>Les 7 arcs :</b> P1 → P2, P1 → P3, P2 → P4, P3 → P2, P3 → P5, P4 → P5, P5 → P4.</p>
+        <svg viewBox="0 0 400 240" role="img" aria-label="Graphe H : cinq sommets P1 à P5 et sept arcs" style="display:block;width:100%;max-width:420px;height:auto;margin:12px auto">
+          <defs>
+            <marker id="fleche-dst" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M0,0 L10,5 L0,10 z" style="fill:var(--gold)"/>
+            </marker>
+          </defs>
+          <g style="stroke:var(--gold);stroke-width:1.6;fill:none">
+            <line x1="55.6" y1="111.1" x2="164.4" y2="48.9" marker-end="url(#fleche-dst)"/>
+            <line x1="55.6" y1="128.9" x2="164.4" y2="191.1" marker-end="url(#fleche-dst)"/>
+            <line x1="198" y1="40" x2="302" y2="40" marker-end="url(#fleche-dst)"/>
+            <line x1="180" y1="182" x2="180" y2="58" marker-end="url(#fleche-dst)"/>
+            <line x1="198" y1="200" x2="302" y2="200" marker-end="url(#fleche-dst)"/>
+            <line x1="305" y1="50" x2="305" y2="190" marker-end="url(#fleche-dst)"/>
+            <line x1="335" y1="190" x2="335" y2="50" marker-end="url(#fleche-dst)"/>
+          </g>
+          <g style="stroke:var(--gold);stroke-width:1.6;fill:rgba(255,215,0,.08)">
+            <circle cx="40" cy="120" r="18"/>
+            <circle cx="180" cy="40" r="18"/>
+            <circle cx="180" cy="200" r="18"/>
+            <circle cx="320" cy="40" r="18"/>
+            <circle cx="320" cy="200" r="18"/>
+          </g>
+          <g style="fill:var(--gold);font:600 13px monospace" text-anchor="middle" dominant-baseline="central">
+            <text x="40" y="120">P1</text>
+            <text x="180" y="40">P2</text>
+            <text x="180" y="200">P3</text>
+            <text x="320" y="40">P4</text>
+            <text x="320" y="200">P5</text>
+          </g>
+        </svg>
+        <p>Les deux arcs entre P4 et P5 forment un aller-retour : c’est un circuit.</p>
+      </div>
+      <div class="card bl">
+        <h3>2.a — Chemins de longueur 2</h3>
+        <p>Le coefficient (i ; j) de N² est le nombre de chemins de longueur 2 de Pi à Pj. Le total est la somme des coefficients de N² : 3 + 1 + 2 + 1 + 1 = <b>8</b>.</p>
+        <p>Les 8 chemins : P1 → P3 → P2 ; P1 → P2 → P4 ; P1 → P3 → P5 ; P2 → P4 → P5 ; P3 → P2 → P4 ; P3 → P5 → P4 ; P4 → P5 → P4 ; P5 → P4 → P5.</p>
+      </div>
+      <div class="card bl">
+        <h3>2.b — Chemins de longueur 3 de P1 à P4</h3>
+        <p>Le coefficient (1 ; 4) de N³ vaut <b>2</b> : P1 → P3 → P2 → P4 et P1 → P3 → P5 → P4.</p>
+      </div>
+      <div class="card bl">
+        <h3>3.a — Interprétation du 6</h3>
+        <p>Le 6 est en ligne 1, colonne 4 : il existe <b>6 chemins de longueur comprise entre 1 et 5</b> de P1 à P4.</p>
+        <p>Détail : 0 de longueur 1 ; 1 de longueur 2 (P1 → P2 → P4) ; 2 de longueur 3 ; 1 de longueur 4 (P1 → P2 → P4 → P5 → P4) ; 2 de longueur 5.</p>
+      </div>
+      <div class="card bl">
+        <h3>3.b — Matrice Nb de la fermeture transitive</h3>
+        <p>Méthode : on remplace chaque coefficient non nul de N + N² + N³ + N⁴ + N⁵ par 1.</p>
+        <div class="code gold matrix-code">Nb = ( 0 1 1 1 1 )
+     ( 0 0 0 1 1 )
+     ( 0 1 0 1 1 )
+     ( 0 0 0 1 1 )
+     ( 0 0 0 1 1 )</div>
+      </div>
+      <div class="card bl">
+        <h3>3.c — Arcs supplémentaires</h3>
+        <p>Nb contient 4 + 2 + 3 + 2 + 2 = 13 coefficients égaux à 1 : la fermeture possède 13 arcs, contre 7 pour H. Il y a donc <b>13 − 7 = 6 arcs supplémentaires</b> : P1 → P4, P1 → P5, P2 → P5, P3 → P4, P4 → P4 et P5 → P5.</p>
+      </div>
+      <div class="card bl">
+        <h3>3.d — L’affirmation du développeur</h3>
+        <p>La première ligne de Nb vaut (0 1 1 1 1) : il existe un chemin de P1 vers P2, P3, P4 et P5. <b>L’affirmation est vraie</b> : depuis l’accueil, on atteint toutes les autres pages.</p>
+      </div>
+      <div class="card bl">
+        <h3>4 — Circuit et chemin hamiltonien</h3>
+        <p><b>Circuit :</b> P4 → P5 → P4 est un circuit de longueur 2. Il apparaît dans Nb par les 1 en positions (4 ; 4) et (5 ; 5).</p>
+        <p><b>Chemin hamiltonien :</b> P1 → P3 → P2 → P4 → P5 passe une fois et une seule par chacun des 5 sommets : il existe un chemin hamiltonien.</p>
+      </div>
+      <div class="card am">
+        <h3>Pièges de l’exercice 1</h3>
+        <ul>
+          <li>Le coefficient (i ; j) de Nᵏ compte des <b>chemins de longueur k</b>, pas des arcs.</li>
+          <li>Pour la fermeture transitive, un coefficient non nul devient 1 : on ne recopie pas les nombres de chemins.</li>
+          <li>Un circuit se repère sur la diagonale de Nb (boucle sur un sommet, comme P4 → P4).</li>
+        </ul>
+      </div>
+
+      <div class="st gold">Exercice 2 — commande de matériel (6 points)</div>
+      <div class="card gold">
+        <h3>Énoncé (résumé)</h3>
+        <p>Une souris coûte 20 €, un clavier 30 € et une webcam 40 €. Le fournisseur donne 1 point de fidélité par souris, 2 par clavier et 4 par webcam. Une commande de x souris, y claviers et z webcams compte 20 articles, coûte 540 € et rapporte 38 points. En divisant les prix par 10, on obtient le système :</p>
+        <div class="code gold">x + y + z = 20
+2x + 3y + 4z = 54
+x + 2y + 4z = 38</div>
+        <p>Questions : 1. écrire le système sous la forme M × X = C. 2. a. dimension de P × M ; b. calculer P × M et en déduire M⁻¹ ; c. démontrer que X = P × C. 3. composition de la commande. 4. une seconde commande : 64 points, 860 € et 30 articles. Déterminer sa composition. On donne P = ( 4 −2 1 ; −4 3 −2 ; 1 −1 1 ).</p>
+      </div>
+      <div class="card bl">
+        <h3>1 — Écriture matricielle</h3>
+        <div class="code gold matrix-code">M = | 1 1 1 |     X = | x |     C = | 20 |
+    | 2 3 4 |         | y |         | 54 |
+    | 1 2 4 |         | z |         | 38 |</div>
+        <p>Le système s’écrit <b>M × X = C</b>.</p>
+      </div>
+      <div class="card bl">
+        <h3>2.a — Dimension de P × M</h3>
+        <p>P a 3 colonnes et M a 3 lignes : le produit P × M existe. P est de dimension 3 × 3 et M aussi, donc <b>P × M est de dimension 3 × 3</b>.</p>
+      </div>
+      <div class="card am">
+        <h3>2.b — Calcul de P × M</h3>
+        <p>Première ligne de P × M (les colonnes de M sont (1 ; 2 ; 1), (1 ; 3 ; 2) et (1 ; 4 ; 4)) :</p>
+        <div class="code gold">4×1 + (−2)×2 + 1×1 = 4 − 4 + 1 = 1
+4×1 + (−2)×3 + 1×2 = 4 − 6 + 2 = 0
+4×1 + (−2)×4 + 1×4 = 4 − 8 + 4 = 0</div>
+        <p>Les lignes 2 et 3 se calculent de la même façon : on obtient</p>
+        <div class="code gold matrix-code">P × M = ( 1 0 0 )
+      ( 0 1 0 )  = I₃
+      ( 0 0 1 )</div>
+        <p>Donc M est inversible et <b>M⁻¹ = P</b>.</p>
+      </div>
+      <div class="card am">
+        <h3>2.c — Démonstration de X = P × C</h3>
+        <p>Si M × X = C, on multiplie à gauche par P : P × (M × X) = P × C, soit (P × M) × X = P × C, soit I₃ × X = P × C, donc <b>X = P × C</b>.</p>
+        <p><b>Piège :</b> le produit matriciel n’est pas commutatif. On multiplie à gauche des deux côtés, jamais à droite.</p>
+      </div>
+      <div class="card bl">
+        <h3>3 — Composition de la commande</h3>
+        <div class="code gold">ligne 1 : 4×20 − 2×54 + 1×38 = 80 − 108 + 38 = 10
+ligne 2 : −4×20 + 3×54 − 2×38 = −80 + 162 − 76 = 6
+ligne 3 : 1×20 − 1×54 + 1×38 = 20 − 54 + 38 = 4</div>
+        <p>La commande comporte <b>10 souris, 6 claviers et 4 webcams</b>.</p>
+        <details class="math-details"><summary>Voir la vérification</summary>
+          <div class="code gold">10 + 6 + 4 = 20 articles
+20×10 + 30×6 + 40×4 = 200 + 180 + 160 = 540 €
+10 + 2×6 + 4×4 = 10 + 12 + 16 = 38 points ✓</div>
+        </details>
+      </div>
+      <div class="card bl">
+        <h3>4 — Seconde commande</h3>
+        <p>Seul le second membre change. Ordre des équations : articles, prix (÷ 10), points. Donc C′ = (30 ; 86 ; 64).</p>
+        <div class="code gold">ligne 1 : 4×30 − 2×86 + 1×64 = 120 − 172 + 64 = 12
+ligne 2 : −4×30 + 3×86 − 2×64 = −120 + 258 − 128 = 10
+ligne 3 : 1×30 − 1×86 + 1×64 = 30 − 86 + 64 = 8</div>
+        <p>La seconde commande comporte <b>12 souris, 10 claviers et 8 webcams</b>.</p>
+        <details class="math-details"><summary>Voir la vérification</summary>
+          <div class="code gold">12 + 10 + 8 = 30 articles
+240 + 300 + 320 = 860 €
+12 + 2×10 + 4×8 = 12 + 20 + 32 = 64 points ✓</div>
+        </details>
+      </div>
+
+      <div class="st gold">Exercice 3 — inverse d’une matrice (5 points)</div>
+      <div class="card gold">
+        <h3>Énoncé (résumé)</h3>
+        <p>On note I₃ la matrice identité d’ordre 3 et A = ( 0 1 1 ; 1 0 1 ; 1 1 0 ).</p>
+        <p>a. Montrer que A × (A − I₃) = 2I₃, en détaillant les calculs de la première ligne. b. En déduire que A est inversible et expliciter A⁻¹.</p>
+      </div>
+      <div class="card bl">
+        <h3>a — Produit A × (A − I₃)</h3>
+        <div class="code gold matrix-code">A − I₃ = ( −1  1  1 )
+         (  1 −1  1 )
+         (  1  1 −1 )</div>
+        <p>Première ligne de A × (A − I₃) :</p>
+        <div class="code gold">0×(−1) + 1×1 + 1×1 = 2
+0×1 + 1×(−1) + 1×1 = 0
+0×1 + 1×1 + 1×(−1) = 0</div>
+        <p>Les lignes 2 et 3 donnent de même (0 2 0) et (0 0 2) : <b>A × (A − I₃) = 2I₃</b>.</p>
+      </div>
+      <div class="card bl">
+        <h3>b — Inversibilité et A⁻¹</h3>
+        <p>On pose B = ½ (A − I₃). D’après la question a, A × B = I₃ : la matrice A est donc inversible et <b>A⁻¹ = ½ (A − I₃)</b>.</p>
+        <div class="code gold matrix-code">A⁻¹ = ( −1/2  1/2  1/2 )
+     (  1/2 −1/2  1/2 )
+     (  1/2  1/2 −1/2 )</div>
+        <p>Vérification possible à la calculatrice : A × A⁻¹ = I₃.</p>
+      </div>
+      <div class="card am">
+        <h3>Erreurs fréquentes au DST</h3>
+        <ul>
+          <li>Oublier que les coefficients de Nᵏ comptent des chemins de longueur k.</li>
+          <li>Inverser l’ordre d’un produit matriciel, ou multiplier à droite au lieu de multiplier à gauche.</li>
+          <li>Ne pas mettre les prix dans la même unité avant de résoudre le système (ici ÷ 10).</li>
+          <li>Donner une matrice sans indiquer sa dimension, ou sans justifier qu’un produit existe.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="source-note">Correction DST n°1 (jeudi 15 octobre 2026) : exercices 1 à 3 avec les calculs détaillés et les vérifications.</div>
+  </main>
+  <div class="footer lesson-nav">
+<a class="lesson-nav-btn" href="corrections-controle.html">← Précédent</a>
+<a class="lesson-nav-btn" href="index.html">Sommaire Maths 2e</a>
+<a class="lesson-nav-btn" href="index.html">↩ Retour au sommaire</a>
+</div>
+</div>
+<script src="../../assets/js/common.js?v=20261010-1"></script>
+</body>
+</html>

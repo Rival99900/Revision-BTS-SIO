@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+  <meta content="Cours d’arithmétique, chapitre 5 partie 1/2 : divisibilité, nombres premiers et décomposition en facteurs premiers." name="description"/>
+  <title>🧮 Maths 2e — Cours : Arithmétique</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&amp;family=VT323&amp;family=Orbitron:wght@700;900&amp;display=swap" rel="stylesheet"/>
+  <link href="../../assets/css/style.css?v=20261117-tabs" rel="stylesheet"/>
+  <link href="../../assets/css/style-graphes.css?v=20261010-1" rel="stylesheet"/>
+  <link href="../../assets/css/style-maths-notation.css?v=20261112-1" rel="stylesheet"/>
+  <link href="../../assets/img/site-logo.svg" rel="icon" type="image/svg+xml"/>
+  <link href="../../assets/img/site-logo.svg" rel="shortcut icon"/>
+</head>
+<body data-review-id="2-maths-cours-arithmetique">
+<div class="container">
+  <div class="site-header">
+    <div class="bbar"></div>
+    <h1>BTS SIO — RÉVISIONS</h1>
+    <div class="sub">2E ANNÉE — MATHS — COURS — ARITHMÉTIQUE</div>
+    <div class="tags">
+      <span class="tag tg">BTS SIO</span>
+      <span class="tag tp">2e année</span>
+      <span class="tag tli">Maths</span>
+      <span class="tag tgold">Arithmétique</span>
+    </div>
+    <div class="prompt">C:\BTS-SIO\REVISION&gt; <span>█</span></div>
+  </div>
+
+  <div class="topnav">
+    <a class="navbtn" href="../../index.html">⌂ Accueil</a>
+    <a class="navbtn" href="index.html">🧮 Sommaire Maths 2e</a>
+    <a class="navbtn quiz" href="../../quiz.html?year=2&amp;module=maths2">🎯 Quiz Maths 2e</a>
+    <a class="navbtn" href="../../code-lab.html">&lt;/&gt; Code Lab</a>
+  </div>
+
+  <main class="page-panel gold">
+    <div class="hero">
+      <div>
+        <div class="hero-kicker">2E ANNÉE // MATHS</div>
+        <h2>Cours — Arithmétique</h2>
+        <p>Chapitre 5, partie 1/2 : divisibilité, nombres premiers et décomposition en facteurs premiers.</p>
+      </div>
+      <div class="hero-actions">
+        <button class="smallbtn" id="reviewBtn" onclick="setReviewed('2-maths-cours-arithmetique')">○ Marquer révisé</button>
+        <button class="smallbtn" onclick="printPage()">🖨 Imprimer</button>
+        <a class="smallbtn alt" href="../../quiz.html?year=2&amp;module=maths2">🎯 Quiz ciblé</a>
+      </div>
+    </div>
+
+
+<div class="sc a" id="ca-arith">
+      <div class="alert ag">Les exercices 1 à 9 de ce chapitre se trouvent dans la fiche Exercices arithmétiques.</div>
+
+      <div class="st gold">Arithmétique — chapitre 5, partie 1/2 : divisibilité et nombres premiers</div>
+      <div class="card gold">
+        <h3>Définition — divisibilité</h3>
+        <p>Soient a et b deux entiers relatifs, avec a non nul. On dit que <b>a divise b</b>, ou que a est un diviseur de b, s’il existe un entier relatif c tel que a × c = b. On note a | b, et d(b) désigne l’ensemble des diviseurs de b.</p>
+        <p>En langage mathématique : ∀(a, b) ∈ ℤ* × ℤ, a | b ⟺ ∃c ∈ ℤ, a × c = b.</p>
+        <p><b>Exemples.</b> −3 divise 6, car (−3) × (−2) = 6. d(5) = {1 ; −1 ; 5 ; −5}. d(6) = {1 ; −1 ; 2 ; −2 ; 3 ; −3 ; 6 ; −6}.</p>
+      </div>
+      <div class="cg">
+        <div class="card bl">
+          <h3>Remarques</h3>
+          <ul>
+            <li>Tout entier a différent de 1 et −1 possède au moins 4 diviseurs distincts : 1, −1, a et −a.</li>
+            <li>La division par 0 n’existe pas. Tout entier non nul divise 0 : 0 possède une infinité de diviseurs.</li>
+            <li>Les diviseurs se trouvent deux par deux : si d divise n, alors n ÷ d divise aussi n.</li>
+          </ul>
+        </div>
+        <div class="card bl">
+          <h3>Exemple — diviseurs naturels de 48</h3>
+          <p>1 ; 2 ; 3 ; 4 ; 6 ; 8 ; 12 ; 16 ; 24 ; 48, soit dix diviseurs. Deux par deux : 1 × 48, 2 × 24, 3 × 16, 4 × 12, 6 × 8.</p>
+        </div>
+      </div>
+      <div class="card gold">
+        <h3>Premiers entre eux</h3>
+        <p><b>Définition.</b> Deux entiers naturels sont dits <b>premiers entre eux</b> si et seulement si leur plus grand commun diviseur est 1. Pour un entier naturel n, d⁺(n) désigne l’ensemble de ses diviseurs positifs.</p>
+        <p><b>Exemple.</b> d⁺(6) = {1 ; 2 ; 3 ; 6} et d⁺(5) = {1 ; 5}. Leur seul diviseur commun est 1 : 5 et 6 sont premiers entre eux.</p>
+      </div>
+      <div class="card gold">
+        <h3>Multiples</h3>
+        <p><b>Définition.</b> Soient a et b deux entiers relatifs, avec a non nul. b est un <b>multiple</b> de a si et seulement si a divise b.</p>
+        <p>Multiples positifs ou nuls de 5 : 0 ; 5 ; 10 ; 15 ; 20 ; … Multiples positifs ou nuls de 6 : 0 ; 6 ; 12 ; 18 ; …</p>
+      </div>
+
+      <div class="st gold">Nombres premiers</div>
+      <div class="card gold">
+        <h3>Définition</h3>
+        <p>Un entier naturel est <b>premier</b> si et seulement si il possède exactement deux diviseurs distincts.</p>
+      </div>
+      <div class="card bl">
+        <h3>Les nombres premiers jusqu’à 60</h3>
+        <p>2 ; 3 ; 5 ; 7 ; 11 ; 13 ; 17 ; 19 ; 23 ; 29 ; 31 ; 37 ; 41 ; 43 ; 47 ; 53 ; 59, soit 17 nombres.</p>
+        <ul>
+          <li>0 n’est pas premier : il possède une infinité de diviseurs.</li>
+          <li>1 n’est pas premier : il ne possède qu’un seul diviseur.</li>
+          <li>2 est le seul entier naturel pair premier : les autres entiers pairs possèdent au moins 3 diviseurs (1, 2 et eux-mêmes).</li>
+        </ul>
+      </div>
+      <div class="card am">
+        <h3>Critère pour savoir si un nombre est premier</h3>
+        <p><b>Théorème.</b> Soit n un entier naturel supérieur ou égal à 2. Si aucun nombre premier dont le carré est <b>inférieur ou égal à</b> n ne divise n, alors n est premier.</p>
+        <div class="alert ar"><b>Coquille du manuel :</b> le manuel écrit « inférieur à n ». Avec cette version, 4 serait premier : aucun premier p ne vérifie p² &lt; 4, donc rien ne divise 4, alors que 4 = 2 × 2. La bonne version est « inférieur ou égal à n », le cas p² = n devant compter.</div>
+      </div>
+      <div class="cg">
+        <div class="card gold">
+          <h3>Exemple 1 — 397</h3>
+          <p>√397 ≈ 19,9 : on teste les premiers dont le carré est inférieur ou égal à 397, soit 2 ; 3 ; 5 ; 7 ; 11 ; 13 ; 17 ; 19 (23² = 529 est trop grand).</p>
+          <p>Aucun ne divise 397 : <b>397 est premier</b>.</p>
+        </div>
+        <div class="card gold">
+          <h3>Exemple 2 — 533</h3>
+          <p>√533 ≈ 23,1 : on teste 2 ; 3 ; 5 ; 7 ; 11 ; 13 ; 17 ; 19 ; 23.</p>
+          <p>13 divise 533, car 533 = 13 × 41 : <b>533 n’est pas premier</b>. Il possède au moins 4 diviseurs : 1, 13, 41 et 533.</p>
+          <p>Le manuel s’arrête à 19 dans sa liste, mais 23² = 529 ≤ 533 : 23 doit y figurer. Cela ne change pas la conclusion.</p>
+        </div>
+      </div>
+
+      <div class="st gold">Décomposition en facteurs premiers (suite de la partie 1/2)</div>
+      <div class="card gold">
+        <h3>Définition — décomposition en facteurs premiers</h3>
+        <p>Soient k un entier naturel non nul, p<sub>1</sub> &lt; p<sub>2</sub> &lt; … &lt; p<sub>k</sub> des nombres premiers et α<sub>1</sub>, …, α<sub>k</sub> des entiers naturels non nuls. Tout entier n ≥ 2 s’écrit de manière unique sous la forme :</p>
+        <p><b>n = p<sub>1</sub><sup>α<sub>1</sub></sup> × p<sub>2</sub><sup>α<sub>2</sub></sup> × … × p<sub>k</sub><sup>α<sub>k</sub></sup></b></p>
+        <p>Cette égalité est la <b>décomposition en facteurs premiers</b> de n. Les facteurs premiers sont rangés par ordre croissant, et les facteurs identiques sont regroupés en puissances. Un nombre premier p a pour décomposition p = p¹.</p>
+      </div>
+      <div class="cg">
+        <div class="card bl">
+          <h3>Exemple 1 — 240</h3>
+          <p>240 = 2 × 120 = 2² × 60 = 2³ × 30 = 2⁴ × 15 = 2⁴ × 3 × 5.</p>
+          <p>Donc <b>240 = 2⁴ × 3 × 5</b>.</p>
+        </div>
+        <div class="card bl">
+          <h3>Exemple 2 — 126</h3>
+          <p>126 = 2 × 63 = 2 × 3 × 21 = 2 × 3 × 3 × 7.</p>
+          <p>Donc <b>126 = 2 × 3² × 7</b>.</p>
+        </div>
+      </div>
+      <div class="card gold">
+        <h3>Méthode</h3>
+        <ul>
+          <li>Diviser n par le plus petit nombre premier qui le divise (2, puis 3, 5, 7, 11…).</li>
+          <li>Recommencer avec le quotient, jusqu’à obtenir 1.</li>
+          <li>Regrouper les facteurs identiques en puissances et ranger les nombres premiers par ordre croissant.</li>
+          <li>Pour s’arrêter, tester les premiers jusqu’à la racine carrée du nombre restant.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="source-note">Arithmétique : chapitre 5, partie 1/2 (divisibilité, nombres premiers, décomposition en facteurs premiers).</div>
+  </main>
+  <div class="footer lesson-nav">
+<a class="lesson-nav-btn" href="cours-karnaugh.html">← Précédent</a>
+<a class="lesson-nav-btn" href="index.html">Sommaire Maths 2e</a>
+<a class="lesson-nav-btn" href="exercices-matrices.html">Suivant →</a>
+</div>
+</div>
+<script src="../../assets/js/common.js?v=20261010-1"></script>
+</body>
+</html>

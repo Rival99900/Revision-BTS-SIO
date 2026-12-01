@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+  <meta content="Cours sur les tableaux de Karnaugh : définition et tableaux à trois variables." name="description"/>
+  <title>🧮 Maths 2e — Cours : Karnaugh</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&amp;family=VT323&amp;family=Orbitron:wght@700;900&amp;display=swap" rel="stylesheet"/>
+  <link href="../../assets/css/style.css?v=20261117-tabs" rel="stylesheet"/>
+  <link href="../../assets/css/style-graphes.css?v=20261010-1" rel="stylesheet"/>
+  <link href="../../assets/css/style-maths-notation.css?v=20261112-1" rel="stylesheet"/>
+  <link href="../../assets/img/site-logo.svg" rel="icon" type="image/svg+xml"/>
+  <link href="../../assets/img/site-logo.svg" rel="shortcut icon"/>
+</head>
+<body data-review-id="2-maths-cours-karnaugh">
+<div class="container">
+  <div class="site-header">
+    <div class="bbar"></div>
+    <h1>BTS SIO — RÉVISIONS</h1>
+    <div class="sub">2E ANNÉE — MATHS — COURS — KARNAUGH</div>
+    <div class="tags">
+      <span class="tag tg">BTS SIO</span>
+      <span class="tag tp">2e année</span>
+      <span class="tag tli">Maths</span>
+      <span class="tag tgold">Karnaugh</span>
+    </div>
+    <div class="prompt">C:\BTS-SIO\REVISION&gt; <span>█</span></div>
+  </div>
+
+  <div class="topnav">
+    <a class="navbtn" href="../../index.html">⌂ Accueil</a>
+    <a class="navbtn" href="index.html">🧮 Sommaire Maths 2e</a>
+    <a class="navbtn quiz" href="../../quiz.html?year=2&amp;module=maths2">🎯 Quiz Maths 2e</a>
+    <a class="navbtn" href="../../code-lab.html">&lt;/&gt; Code Lab</a>
+  </div>
+
+  <main class="page-panel gold">
+    <div class="hero">
+      <div>
+        <div class="hero-kicker">2E ANNÉE // MATHS</div>
+        <h2>Cours — Karnaugh</h2>
+        <p>Définition des tableaux de Karnaugh et tableaux à trois variables.</p>
+      </div>
+      <div class="hero-actions">
+        <button class="smallbtn" id="reviewBtn" onclick="setReviewed('2-maths-cours-karnaugh')">○ Marquer révisé</button>
+        <button class="smallbtn" onclick="printPage()">🖨 Imprimer</button>
+        <a class="smallbtn alt" href="../../quiz.html?year=2&amp;module=maths2">🎯 Quiz ciblé</a>
+      </div>
+    </div>
+
+
+<div class="sc a" id="ck-karnaugh">
+  <div class="st gold">Les tableaux de Karnaugh — définition</div>
+  <div class="card gold">
+    <h3>Définition</h3>
+    <p>Un tableau de Karnaugh pour trois variables <b>a</b>, <b>b</b> et <b>c</b> se présente de la façon ci-dessous.</p>
+    <p>On écrit <b>1</b> dans la (les) case(s) où l’expression vaut 1, ou encore où l’expression est vraie.</p>
+    <p>On n’écrit rien dans la (les) case(s) où elle vaut 0, ou encore où l’expression est fausse.</p>
+    <div class="table-scroll"><table class="tbl gold">
+      <caption>Tableau de Karnaugh vierge pour trois variables a, b, c</caption>
+      <thead><tr>
+        <th scope="col" style="position:relative;min-width:4.2em;height:2.6em;background:linear-gradient(to top right,transparent 47%,currentColor 49%,currentColor 51%,transparent 53%)"><span style="position:absolute;top:.2em;right:.4em">bc</span><span style="position:absolute;bottom:.2em;left:.4em">a</span></th>
+        <th scope="col">00</th><th scope="col">01</th><th scope="col">11</th><th scope="col">10</th>
+      </tr></thead>
+      <tbody>
+        <tr><th scope="row">0</th><td></td><td></td><td></td><td></td></tr>
+        <tr><th scope="row">1</th><td></td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="st gold">Exemple</div>
+  <div class="card bl">
+    <h3>Exemple 1 : ā • b • c</h3>
+    <p>On cherche à « placer » l’expression <b>ā • b • c</b>. On résout l’équation <b>ā • b • c = 1</b>.</p>
+    <p><b>ā • b • c = 1</b> ⇔ <b>{ ā = 1 ; b = 1 ; c = 1 }</b> ⇔ <b>{ a = 0 ; b = 1 ; c = 1 }</b></p>
+    <div class="table-scroll"><table class="tbl gold">
+      <caption>Tableau de Karnaugh de ā • b • c</caption>
+      <thead><tr>
+        <th scope="col" style="position:relative;min-width:4.2em;height:2.6em;background:linear-gradient(to top right,transparent 47%,currentColor 49%,currentColor 51%,transparent 53%)"><span style="position:absolute;top:.2em;right:.4em">bc</span><span style="position:absolute;bottom:.2em;left:.4em">a</span></th>
+        <th scope="col">00</th><th scope="col">01</th><th scope="col">11</th><th scope="col">10</th>
+      </tr></thead>
+      <tbody>
+        <tr><th scope="row">0</th><td></td><td></td><td><b>1</b></td><td></td></tr>
+        <tr><th scope="row">1</th><td></td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="card bl">
+    <h3>Exemple 2 : ā • c</h3>
+    <p>On cherche à « placer » l’expression <b>ā • c</b>. On cherche à résoudre l’équation <b>ā • c = 1</b>.</p>
+    <p>On a <b>ā • c = 1</b> ⇔ <b>{ ā = 1 ; c = 1 }</b> ⇔ <b>{ a = 0 ; c = 1 }</b></p>
+    <div class="table-scroll"><table class="tbl gold">
+      <caption>Tableau de Karnaugh de ā • c</caption>
+      <thead><tr>
+        <th scope="col" style="position:relative;min-width:4.2em;height:2.6em;background:linear-gradient(to top right,transparent 47%,currentColor 49%,currentColor 51%,transparent 53%)"><span style="position:absolute;top:.2em;right:.4em">bc</span><span style="position:absolute;bottom:.2em;left:.4em">a</span></th>
+        <th scope="col">00</th><th scope="col">01</th><th scope="col">11</th><th scope="col">10</th>
+      </tr></thead>
+      <tbody>
+        <tr><th scope="row">0</th><td></td><td><b>1</b></td><td><b>1</b></td><td></td></tr>
+        <tr><th scope="row">1</th><td></td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</div>
+
+    <div class="source-note">Tableaux de Karnaugh : définition et tableaux à trois variables. Les exercices 1 à 7 se trouvent dans la fiche Exercices Karnaugh.</div>
+  </main>
+  <div class="footer lesson-nav">
+<a class="lesson-nav-btn" href="cours-boole.html">← Précédent</a>
+<a class="lesson-nav-btn" href="index.html">Sommaire Maths 2e</a>
+<a class="lesson-nav-btn" href="cours-arithmetique.html">Suivant →</a>
+</div>
+</div>
+<script src="../../assets/js/common.js?v=20261010-1"></script>
+</body>
+</html>

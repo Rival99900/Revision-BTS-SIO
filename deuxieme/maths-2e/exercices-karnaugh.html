@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+  <meta content="Exercices 1 à 7 sur les tableaux de Karnaugh, avec tableaux complétés et corrections." name="description"/>
+  <title>🧮 Maths 2e — Exercices : Karnaugh</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&amp;family=VT323&amp;family=Orbitron:wght@700;900&amp;display=swap" rel="stylesheet"/>
+  <link href="../../assets/css/style.css?v=20261117-tabs" rel="stylesheet"/>
+  <link href="../../assets/css/style-graphes.css?v=20261010-1" rel="stylesheet"/>
+  <link href="../../assets/css/style-maths-notation.css?v=20261112-1" rel="stylesheet"/>
+  <link href="../../assets/img/site-logo.svg" rel="icon" type="image/svg+xml"/>
+  <link href="../../assets/img/site-logo.svg" rel="shortcut icon"/>
+</head>
+<body data-review-id="2-maths-exercices-karnaugh">
+<div class="container">
+  <div class="site-header">
+    <div class="bbar"></div>
+    <h1>BTS SIO — RÉVISIONS</h1>
+    <div class="sub">2E ANNÉE — MATHS — EXERCICES — KARNAUGH</div>
+    <div class="tags">
+      <span class="tag tg">BTS SIO</span>
+      <span class="tag tp">2e année</span>
+      <span class="tag tli">Maths</span>
+      <span class="tag tgold">Exercices Karnaugh</span>
+    </div>
+    <div class="prompt">C:\BTS-SIO\REVISION&gt; <span>█</span></div>
+  </div>
+
+  <div class="topnav">
+    <a class="navbtn" href="../../index.html">⌂ Accueil</a>
+    <a class="navbtn" href="index.html">🧮 Sommaire Maths 2e</a>
+    <a class="navbtn quiz" href="../../quiz.html?year=2&amp;module=maths2">🎯 Quiz Maths 2e</a>
+    <a class="navbtn" href="../../code-lab.html">&lt;/&gt; Code Lab</a>
+  </div>
+
+  <main class="page-panel gold">
+    <div class="hero">
+      <div>
+        <div class="hero-kicker">2E ANNÉE // MATHS</div>
+        <h2>Exercices — Karnaugh</h2>
+        <p>Exercices 1 à 7 : tableaux complétés et corrections détaillées.</p>
+      </div>
+      <div class="hero-actions">
+        <button class="smallbtn" id="reviewBtn" onclick="setReviewed('2-maths-exercices-karnaugh')">○ Marquer révisé</button>
+        <button class="smallbtn" onclick="printPage()">🖨 Imprimer</button>
+        <a class="smallbtn alt" href="../../quiz.html?year=2&amp;module=maths2">🎯 Quiz ciblé</a>
+      </div>
+    </div>
+
+
+<div class="sc a" id="ek-kexo">
+  <div class="st gold">Exercice 1 — compléter les tableaux de Karnaugh</div>
+  <div class="card gold">
+    <h3>Énoncé</h3>
+    <p>Compléter les tableaux de Karnaugh relatifs aux expressions booléennes données.</p>
+    <p>On écrit <b>1</b> dans les cases où l’expression vaut 1 ; les autres cases restent vides.</p>
+
+    <p><b>1. E = a · <span class="ov">b</span> · c</b></p>
+    <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">a \ bc</th><th scope="col">00</th><th scope="col">01</th><th scope="col">11</th><th scope="col">10</th></tr></thead><tbody><tr><th scope="row">0</th><td></td><td></td><td></td><td></td></tr><tr><th scope="row">1</th><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+
+    <p><b>2. E = a · <span class="ov">b</span> · <span class="ov">c</span></b></p>
+    <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">a \ bc</th><th scope="col">00</th><th scope="col">01</th><th scope="col">11</th><th scope="col">10</th></tr></thead><tbody><tr><th scope="row">0</th><td></td><td></td><td></td><td></td></tr><tr><th scope="row">1</th><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+
+    <p><b>3. E = b · <span class="ov">c</span></b></p>
+    <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">a \ bc</th><th scope="col">00</th><th scope="col">01</th><th scope="col">11</th><th scope="col">10</th></tr></thead><tbody><tr><th scope="row">0</th><td></td><td></td><td></td><td></td></tr><tr><th scope="row">1</th><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+
+    <p><b>4. E = <span class="ov">a</span> · <span class="ov">c</span></b></p>
+    <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">a \ bc</th><th scope="col">00</th><th scope="col">01</th><th scope="col">11</th><th scope="col">10</th></tr></thead><tbody><tr><th scope="row">0</th><td></td><td></td><td></td><td></td></tr><tr><th scope="row">1</th><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+
+    <p><b>5. E = b · c</b></p>
+    <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">a \ bc</th><th scope="col">00</th><th scope="col">01</th><th scope="col">11</th><th scope="col">10</th></tr></thead><tbody><tr><th scope="row">0</th><td></td><td></td><td></td><td></td></tr><tr><th scope="row">1</th><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+
+    <p><b>6. E = <span class="ov">a</span></b></p>
+    <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">a \ bc</th><th scope="col">00</th><th scope="col">01</th><th scope="col">11</th><th scope="col">10</th></tr></thead><tbody><tr><th scope="row">0</th><td></td><td></td><td></td><td></td></tr><tr><th scope="row">1</th><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+
+    <p><b>7. E = b</b></p>
+    <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">a \ bc</th><th scope="col">00</th><th scope="col">01</th><th scope="col">11</th><th scope="col">10</th></tr></thead><tbody><tr><th scope="row">0</th><td></td><td></td><td></td><td></td></tr><tr><th scope="row">1</th><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+
+    <p><b>8. E = a + <span class="ov">c</span></b></p>
+    <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">a \ bc</th><th scope="col">00</th><th scope="col">01</th><th scope="col">11</th><th scope="col">10</th></tr></thead><tbody><tr><th scope="row">0</th><td></td><td></td><td></td><td></td></tr><tr><th scope="row">1</th><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+
+    <p><b>9. E = b + a · <span class="ov">c</span></b></p>
+    <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">a \ bc</th><th scope="col">00</th><th scope="col">01</th><th scope="col">11</th><th scope="col">10</th></tr></thead><tbody><tr><th scope="row">0</th><td></td><td></td><td></td><td></td></tr><tr><th scope="row">1</th><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+  </div>
+
+  <div class="card gold">
+    <h3>Correction</h3>
+    <details class="math-details"><summary>Voir les tableaux complétés</summary>
+      <p><b>1. E = a · <span class="ov">b</span> · c</b> vaut 1 seulement pour a = 1, b = 0, c = 1.</p>
+      <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">a \ bc</th><th scope="col">00</th><th scope="col">01</th><th scope="col">11</th><th scope="col">10</th></tr></thead><tbody><tr><th scope="row">0</th><td></td><td></td><td></td><td></td></tr><tr><th scope="row">1</th><td></td><td><span class="hl">1</span></td><td></td><td></td></tr></tbody></table></div>
+
+      <p><b>2. E = a · <span class="ov">b</span> · <span class="ov">c</span></b> vaut 1 seulement pour a = 1, b = 0, c = 0.</p>
+      <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">a \ bc</th><th scope="col">00</th><th scope="col">01</th><th scope="col">11</th><th scope="col">10</th></tr></thead><tbody><tr><th scope="row">0</th><td></td><td></td><td></td><td></td></tr><tr><th scope="row">1</th><td><span class="hl">1</span></td><td></td><td></td><td></td></tr></tbody></table></div>
+
+      <p><b>3. E = b · <span class="ov">c</span></b> vaut 1 pour b = 1, c = 0, quel que soit a.</p>
+      <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">a \ bc</th><th scope="col">00</th><th scope="col">01</th><th scope="col">11</th><th scope="col">10</th></tr></thead><tbody><tr><th scope="row">0</th><td></td><td></td><td></td><td><span class="hl">1</span></td></tr><tr><th scope="row">1</th><td></td><td></td><td></td><td><span class="hl">1</span></td></tr></tbody></table></div>
+
+      <p><b>4. E = <span class="ov">a</span> · <span class="ov">c</span></b> vaut 1 pour a = 0, c = 0, quel que soit b.</p>
+      <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">a \ bc</th><th scope="col">00</th><th scope="col">01</th><th scope="col">11</th><th scope="col">10</th></tr></thead><tbody><tr><th scope="row">0</th><td><span class="hl">1</span></td><td></td><td></td><td><span class="hl">1</span></td></tr><tr><th scope="row">1</th><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+
+      <p><b>5. E = b · c</b> vaut 1 pour b = 1, c = 1, quel que soit a.</p>
+      <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">a \ bc</th><th scope="col">00</th><th scope="col">01</th><th scope="col">11</th><th scope="col">10</th></tr></thead><tbody><tr><th scope="row">0</th><td></td><td></td><td><span class="hl">1</span></td><td></td></tr><tr><th scope="row">1</th><td></td><td></td><td><span class="hl">1</span></td><td></td></tr></tbody></table></div>
+
+      <p><b>6. E = <span class="ov">a</span></b> vaut 1 pour a = 0, quel que soit (b, c).</p>
+      <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">a \ bc</th><th scope="col">00</th><th scope="col">01</th><th scope="col">11</th><th scope="col">10</th></tr></thead><tbody><tr><th scope="row">0</th><td><span class="hl">1</span></td><td><span class="hl">1</span></td><td><span class="hl">1</span></td><td><span class="hl">1</span></td></tr><tr><th scope="row">1</th><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+
+      <p><b>7. E = b</b> vaut 1 pour b = 1, quel que soit a et c.</p>
+      <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">a \ bc</th><th scope="col">00</th><th scope="col">01</th><th scope="col">11</th><th scope="col">10</th></tr></thead><tbody><tr><th scope="row">0</th><td></td><td></td><td><span class="hl">1</span></td><td><span class="hl">1</span></td></tr><tr><th scope="row">1</th><td></td><td></td><td><span class="hl">1</span></td><td><span class="hl">1</span></td></tr></tbody></table></div>
+
+      <p><b>8. E = a + <span class="ov">c</span></b> vaut 1 si a = 1 ou c = 0.</p>
+      <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">a \ bc</th><th scope="col">00</th><th scope="col">01</th><th scope="col">11</th><th scope="col">10</th></tr></thead><tbody><tr><th scope="row">0</th><td><span class="hl">1</span></td><td></td><td></td><td><span class="hl">1</span></td></tr><tr><th scope="row">1</th><td><span class="hl">1</span></td><td><span class="hl">1</span></td><td><span class="hl">1</span></td><td><span class="hl">1</span></td></tr></tbody></table></div>
+
+      <p><b>9. E = b + a · <span class="ov">c</span></b> vaut 1 si b = 1 ou (a = 1 et c = 0).</p>
+      <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">a \ bc</th><th scope="col">00</th><th scope="col">01</th><th scope="col">11</th><th scope="col">10</th></tr></thead><tbody><tr><th scope="row">0</th><td></td><td></td><td><span class="hl">1</span></td><td><span class="hl">1</span></td></tr><tr><th scope="row">1</th><td><span class="hl">1</span></td><td></td><td><span class="hl">1</span></td><td><span class="hl">1</span></td></tr></tbody></table></div>
+    </details>
+  </div>
+
+  <div class="st gold">Exercice 2 — déterminer l’expression booléenne</div>
+  <div class="card gold">
+    <h3>Énoncé</h3>
+    <p>Déterminer l’expression booléenne dont le tableau de Karnaugh est donné.</p>
+
+    <p><b>1.</b></p>
+    <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">a \ bc</th><th scope="col">00</th><th scope="col">01</th><th scope="col">11</th><th scope="col">10</th></tr></thead><tbody><tr><th scope="row">0</th><td></td><td></td><td></td><td></td></tr><tr><th scope="row">1</th><td>1</td><td></td><td></td><td></td></tr></tbody></table></div>
+
+    <p><b>2.</b></p>
+    <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">a \ bc</th><th scope="col">00</th><th scope="col">01</th><th scope="col">11</th><th scope="col">10</th></tr></thead><tbody><tr><th scope="row">0</th><td></td><td></td><td>1</td><td></td></tr><tr><th scope="row">1</th><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+
+    <p><b>3.</b></p>
+    <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">a \ bc</th><th scope="col">00</th><th scope="col">01</th><th scope="col">11</th><th scope="col">10</th></tr></thead><tbody><tr><th scope="row">0</th><td></td><td></td><td></td><td></td></tr><tr><th scope="row">1</th><td></td><td>1</td><td>1</td><td></td></tr></tbody></table></div>
+
+    <p><b>4.</b></p>
+    <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">a \ bc</th><th scope="col">00</th><th scope="col">01</th><th scope="col">11</th><th scope="col">10</th></tr></thead><tbody><tr><th scope="row">0</th><td></td><td></td><td></td><td></td></tr><tr><th scope="row">1</th><td>1</td><td></td><td></td><td>1</td></tr></tbody></table></div>
+
+    <p><b>5.</b></p>
+    <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">a \ bc</th><th scope="col">00</th><th scope="col">01</th><th scope="col">11</th><th scope="col">10</th></tr></thead><tbody><tr><th scope="row">0</th><td>1</td><td></td><td></td><td>1</td></tr><tr><th scope="row">1</th><td>1</td><td></td><td></td><td>1</td></tr></tbody></table></div>
+
+    <p><b>6.</b></p>
+    <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">a \ bc</th><th scope="col">00</th><th scope="col">01</th><th scope="col">11</th><th scope="col">10</th></tr></thead><tbody><tr><th scope="row">0</th><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><th scope="row">1</th><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+
+    <p><b>7.</b></p>
+    <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">a \ bc</th><th scope="col">00</th><th scope="col">01</th><th scope="col">11</th><th scope="col">10</th></tr></thead><tbody><tr><th scope="row">0</th><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><th scope="row">1</th><td></td><td></td><td></td><td>1</td></tr></tbody></table></div>
+
+    <p><b>8.</b></p>
+    <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">a \ bc</th><th scope="col">00</th><th scope="col">01</th><th scope="col">11</th><th scope="col">10</th></tr></thead><tbody><tr><th scope="row">0</th><td>1</td><td></td><td></td><td>1</td></tr><tr><th scope="row">1</th><td>1</td><td>1</td><td>1</td><td>1</td></tr></tbody></table></div>
+
+    <p><b>9.</b></p>
+    <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">a \ bc</th><th scope="col">00</th><th scope="col">01</th><th scope="col">11</th><th scope="col">10</th></tr></thead><tbody><tr><th scope="row">0</th><td>1</td><td>1</td><td></td><td></td></tr><tr><th scope="row">1</th><td>1</td><td>1</td><td>1</td><td>1</td></tr></tbody></table></div>
+  </div>
+
+  <div class="card gold">
+    <h3>Correction</h3>
+    <details class="math-details"><summary>Voir les expressions</summary>
+      <ul>
+        <li><b>1.</b> E = a · <span class="ov">b</span> · <span class="ov">c</span></li>
+        <li><b>2.</b> E = <span class="ov">a</span> · b · c</li>
+        <li><b>3.</b> E = c · a</li>
+        <li><b>4.</b> E = a · c</li>
+        <li><b>5.</b> E = <span class="ov">c</span></li>
+        <li><b>6.</b> E = <span class="ov">a</span></li>
+        <li><b>7.</b> E = <span class="ov">a</span> + b · c</li>
+        <li><b>8.</b> E = a + <span class="ov">c</span>. Regroupement tracé : la ligne a = 1 (quatre cases).</li>
+        <li><b>9.</b> E = a + <span class="ov">b</span>. Regroupements tracés : le bloc <span class="ov">b</span> (colonnes 00 et 01, quatre cases) et la ligne a = 1.</li>
+      </ul>
+    </details>
+  </div>
+
+  <div class="st gold">Exercice 3 — Nouvelle-Calédonie, novembre 2007</div>
+  <div class="card gold">
+    <h3>Énoncé — droits d’écriture sur le site du lycée</h3>
+    <p>Un lycéen, selon ses activités, peut avoir des droits d’écriture sur le site Internet du lycée. On définit les critères suivants :</p>
+    <ul>
+      <li><b>t</b> : « l’élève est dans une filière d’enseignement tertiaire » ;</li>
+      <li><b>d</b> : « l’élève participe au bureau des délégués » ;</li>
+      <li><b>s</b> : « l’élève est dans une section de techniciens supérieurs ».</li>
+    </ul>
+    <p>Un élève a des droits d’écriture sur le site du lycée si :</p>
+    <ul>
+      <li>il est dans une filière tertiaire et participe au bureau des délégués, ou</li>
+      <li>il n’est pas dans une filière tertiaire et il est en section de technicien supérieur, ou</li>
+      <li>il ne participe pas au bureau des délégués et il est en section de technicien supérieur dans une filière tertiaire.</li>
+    </ul>
+    <p><b>1.</b> Déterminer l’expression booléenne D traduisant les conditions qui donnent un droit d’écriture sur le site.</p>
+    <p><b>2.</b> Donner le tableau de Karnaugh (en mettant en évidence les regroupements utilisés) de l’expression booléenne D.</p>
+    <p><b>3.</b> En utilisant un autre tableau de Karnaugh (on mettra alors en évidence les regroupements utilisés), simplifier l’expression D sous la forme d’une somme de deux termes.</p>
+    <p><b>4.</b> Retrouver cette simplification par le calcul booléen.</p>
+    <p><b>5.</b> Traduire cette simplification par une phrase.</p>
+    <p><b>6.</b> Marianne est en première dans une filière tertiaire et ne participe pas au bureau des délégués. A-t-elle des droits d’écriture sur le site Internet ?</p>
+    <p><b>7.</b> Donner l’expression booléenne simplifiée d’un élève n’ayant pas les droits d’écriture. Le tableau de Karnaugh de <span class="ov">D</span> est donné.</p>
+    <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">t \ ds</th><th scope="col">00</th><th scope="col">01</th><th scope="col">11</th><th scope="col">10</th></tr></thead><tbody><tr><th scope="row">1</th><td>1</td><td></td><td></td><td></td></tr><tr><th scope="row">0</th><td>1</td><td></td><td></td><td>1</td></tr></tbody></table></div>
+  </div>
+
+  <div class="card gold">
+    <h3>Correction</h3>
+    <details class="math-details"><summary>Question 1 — expression de D</summary>
+      <p>La première phrase de contrainte se traduit ainsi : « il est dans une filière tertiaire » correspond à la variable t, puis « et » correspond à l’opération multiplication notée « · » et enfin « il participe au bureau des délégués » correspond à la variable d. La première phrase correspond donc à t · d. On procède de même pour les autres phrases de contrainte.</p>
+      <div class="code gold">D = t · d + <span class="ov">t</span> · s + <span class="ov">d</span> · s · t</div>
+    </details>
+    <details class="math-details"><summary>Question 2 — tableau de Karnaugh de D</summary>
+      <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">t \ ds</th><th scope="col">00</th><th scope="col">01</th><th scope="col">11</th><th scope="col">10</th></tr></thead><tbody><tr><th scope="row">1</th><td></td><td><span class="hl">1</span></td><td><span class="hl">1</span></td><td><span class="hl">1</span></td></tr><tr><th scope="row">0</th><td></td><td><span class="hl">1</span></td><td><span class="hl">1</span></td><td></td></tr></tbody></table></div>
+      <p>Regroupements : <span class="ov">d</span> · s · t (case isolée t = 1, d = 0, s = 1), t · d (ligne t = 1, colonnes 11 et 10) et <span class="ov">t</span> · s (ligne t = 0, colonnes 01 et 11).</p>
+      <div class="code gold">D = <span class="ov">d</span> · s · t + <span class="ov">t</span> · s + t · d</div>
+    </details>
+    <details class="math-details"><summary>Question 3 — simplification par un second tableau</summary>
+      <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">t \ ds</th><th scope="col">00</th><th scope="col">01</th><th scope="col">11</th><th scope="col">10</th></tr></thead><tbody><tr><th scope="row">1</th><td></td><td><span class="hl">1</span></td><td><span class="hl">1</span></td><td><span class="hl">1</span></td></tr><tr><th scope="row">0</th><td></td><td><span class="hl">1</span></td><td><span class="hl">1</span></td><td></td></tr></tbody></table></div>
+      <p>Regroupements : s (colonnes 01 et 11, sur les deux lignes) et t · d (ligne t = 1, colonnes 11 et 10).</p>
+      <div class="code gold">D = s + t · d</div>
+    </details>
+    <details class="math-details"><summary>Question 4 — calcul booléen</summary>
+      <div class="code gold">D = t · d + <span class="ov">t</span> · s + <span class="ov">d</span> · s · t          or    t · d = t · d + t · d · s
+D = t · d + t · d · s + <span class="ov">t</span> · s + <span class="ov">d</span> · s · t          on factorise par s
+D = t · d + s (t · d + <span class="ov">t</span> + <span class="ov">d</span> · t)          puis par t
+D = t · d + s (t (d + <span class="ov">d</span>) + <span class="ov">t</span>)
+D = s + t · d</div>
+    </details>
+    <details class="math-details"><summary>Question 5 — traduction en phrase</summary>
+      <p>Un lycéen peut avoir des droits d’écriture sur le site Internet s’il est dans une section de techniciens supérieurs, ou s’il participe au bureau des délégués et qu’il est dans une filière d’enseignement tertiaire.</p>
+    </details>
+    <details class="math-details"><summary>Question 6 — cas de Marianne</summary>
+      <p>Être en première dans une filière tertiaire et ne pas participer au bureau des délégués correspond à l’expression booléenne t · <span class="ov">d</span> = t · <span class="ov">d</span> · s + t · <span class="ov">d</span> · <span class="ov">s</span>, dont le tableau de Karnaugh est donné ci-dessous :</p>
+      <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">t \ ds</th><th scope="col">00</th><th scope="col">01</th><th scope="col">11</th><th scope="col">10</th></tr></thead><tbody><tr><th scope="row">1</th><td><span class="hl">1</span></td><td><span class="hl">1</span></td><td></td><td></td></tr><tr><th scope="row">0</th><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+      <p>Si Marianne est dans une section de technicien supérieur (t · <span class="ov">d</span> · s), elle aura des droits d’écriture, sinon non.</p>
+    </details>
+    <details class="math-details"><summary>Question 7 — expression de <span class="ov">D</span></summary>
+      <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">t \ ds</th><th scope="col">00</th><th scope="col">01</th><th scope="col">11</th><th scope="col">10</th></tr></thead><tbody><tr><th scope="row">1</th><td><span class="hl">1</span></td><td></td><td></td><td></td></tr><tr><th scope="row">0</th><td><span class="hl">1</span></td><td></td><td></td><td><span class="hl">1</span></td></tr></tbody></table></div>
+      <p>Regroupements : <span class="ov">d</span> · <span class="ov">s</span> (colonne 00 sur les deux lignes) et <span class="ov">t</span> · <span class="ov">s</span> (ligne t = 0, colonnes 00 et 10).</p>
+      <div class="code gold"><span class="ov">D</span> = <span class="ov">d</span> · <span class="ov">s</span> + <span class="ov">t</span> · <span class="ov">s</span></div>
+    </details>
+  </div>
+
+  <div class="st gold">Exercice 4 — Métropole 2015</div>
+  <div class="card gold">
+    <h3>Énoncé — recrutement pour le site de l’association</h3>
+    <p>Une association sportive souhaite recruter une personne pour animer son site internet et dynamiser son image. Le candidat recruté devra remplir l’une au moins des quatre conditions suivantes :</p>
+    <ul>
+      <li>avoir des connaissances en informatique et être sous contrat avec la mairie ;</li>
+      <li>ne pas avoir de connaissances particulières en informatique, mais être membre de l’association et être sous contrat avec la mairie ;</li>
+      <li>ne pas être membre de l’association mais être sous contrat avec la mairie ;</li>
+      <li>ne pas être sous contrat avec la mairie, mais être membre de l’association.</li>
+    </ul>
+    <p>On définit les trois variables booléennes a, b et c de la manière suivante :</p>
+    <ul>
+      <li>a = 1 si la personne est membre de l’association et a = 0 sinon ;</li>
+      <li>b = 1 si la personne a des connaissances en informatique, et b = 0 sinon ;</li>
+      <li>c = 1 si la personne est en contrat avec la mairie, et c = 0 sinon.</li>
+    </ul>
+    <p><b>1.</b> Écrire une expression booléenne E traduisant globalement les conditions de recrutement.</p>
+    <p><b>2.</b> Donner le tableau de Karnaugh associé à l’expression booléenne E.</p>
+    <p><b>3.</b> À l’aide d’un second tableau de Karnaugh, simplifier l’expression E sous la forme d’une somme de deux termes, puis l’interpréter à l’aide d’une phrase.</p>
+    <p><b>4.</b> Retrouver à l’aide d’un calcul booléen la simplification de l’expression booléenne E.</p>
+    <p><b>5.</b> Un candidat ayant des connaissances en informatique se présente, mais il est écarté car il ne correspond pas aux critères de recrutement. Que peut-on en déduire sur le profil de ce candidat ?</p>
+    <p><b>6.</b> Donner une expression de l’expression booléenne Ē, puis son interprétation.</p>
+  </div>
+
+  <div class="card gold">
+    <h3>Correction</h3>
+    <details class="math-details"><summary>Question 1 — expression de E</summary>
+      <div class="code gold">E = b · c + a · <span class="ov">b</span> · c + <span class="ov">a</span> · c + a · <span class="ov">c</span></div>
+    </details>
+    <details class="math-details"><summary>Question 2 — tableau de Karnaugh de E</summary>
+      <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">a \ bc</th><th scope="col">00</th><th scope="col">01</th><th scope="col">11</th><th scope="col">10</th></tr></thead><tbody><tr><th scope="row">0</th><td></td><td><span class="hl">1</span></td><td><span class="hl">1</span></td><td></td></tr><tr><th scope="row">1</th><td><span class="hl">1</span></td><td><span class="hl">1</span></td><td><span class="hl">1</span></td><td><span class="hl">1</span></td></tr></tbody></table></div>
+    </details>
+    <details class="math-details"><summary>Question 3 — simplification par un second tableau</summary>
+      <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">a \ bc</th><th scope="col">00</th><th scope="col">01</th><th scope="col">11</th><th scope="col">10</th></tr></thead><tbody><tr><th scope="row">0</th><td></td><td><span class="hl">1</span></td><td><span class="hl">1</span></td><td></td></tr><tr><th scope="row">1</th><td><span class="hl">1</span></td><td><span class="hl">1</span></td><td><span class="hl">1</span></td><td><span class="hl">1</span></td></tr></tbody></table></div>
+      <p>Regroupements : c (colonnes 01 et 11, sur les deux lignes) et a (ligne a = 1).</p>
+      <div class="code gold">E = a + c</div>
+    </details>
+    <details class="math-details"><summary>Question 4 — calcul booléen</summary>
+      <div class="code gold">or  b · c = b · c + a · b · c          (absorption)
+E = b · c + a · b · c + a · <span class="ov">b</span> · c + <span class="ov">a</span> · c + a · <span class="ov">c</span>
+  = a (b · c + <span class="ov">b</span> · c + <span class="ov">c</span>) + b · c + <span class="ov">a</span> · c          (mise en facteur de a)
+  = a (c (b + <span class="ov">b</span>) + <span class="ov">c</span>) + b · c + <span class="ov">a</span> · c              (mise en facteur de c)
+  = a (c · 1 + <span class="ov">c</span>) + b · c + <span class="ov">a</span> · c                  (b + <span class="ov">b</span> = 1)
+  = a (c + <span class="ov">c</span>) + b · c + <span class="ov">a</span> · c                      (c · 1 = c)
+  = a · 1 + b · c + <span class="ov">a</span> · c                          (c + <span class="ov">c</span> = 1)
+  = a + b · c + <span class="ov">a</span> · c                              (a · 1 = a)
+  = a + c + b · c                                   (a + <span class="ov">a</span> · c = a + c)
+  = a + c                                           (c + b · c = c)
+On retrouve E = a + c.</div>
+    </details>
+    <details class="math-details"><summary>Question 5 — profil d'un candidat compétent mais écarté</summary>
+      <p>Ce candidat a des connaissances en informatique, donc b = 1. Il est écarté, donc E = 0. Avec la simplification de la question 3, E = a + c, donc a + c = 0, ce qui impose <strong>a = 0</strong> et <strong>c = 0</strong>.</p>
+      <p>On peut le vérifier avec l'expression de départ. Si b = 1, la première condition donne c, la deuxième est nulle (elle exige de ne pas avoir de connaissances), la troisième donne <span class="ov">a</span> · c et la quatrième donne a · <span class="ov">c</span>. Donc E = c + <span class="ov">a</span> · c + a · <span class="ov">c</span> = c + a · <span class="ov">c</span> = a + c.</p>
+      <p>Conclusion : ce candidat n'est ni membre de l'association, ni sous contrat avec la mairie. Ses connaissances en informatique ne suffisent pas, car chaque condition exige au moins un de ces deux liens.</p>
+    </details>
+    <details class="math-details"><summary>Question 6 — expression et interprétation de <span class="ov">E</span></summary>
+      <p>Ē est le complément de E = a + c. Par la loi de De Morgan, le complément d'une somme est le produit des compléments :</p>
+      <div class="code gold"><span class="ov">E</span> = <span class="ov">a</span> · <span class="ov">c</span>          (complément de a + c)</div>
+      <p><b>Interprétation :</b> Ē vaut 1 si et seulement si a = 0 et c = 0, c'est-à-dire si la personne n'est ni membre de l'association, ni sous contrat avec la mairie. Ce sont les candidats écartés. Ce résultat ne dépend pas de leurs connaissances en informatique, ce qui confirme la question 5.</p>
+    </details>
+  </div>
+
+  <div class="st gold">Exercice 5 — Polynésie 2014</div>
+  <div class="card gold">
+    <h3>Énoncé — renouvellement du parc informatique</h3>
+    <p>Une société de création de jeux vidéo commercialise un nouveau produit. Avec les bénéfices escomptés, elle souhaite renouveler son parc informatique. Les ordinateurs envisagés offrent les composants suivants :</p>
+    <ul>
+      <li>un processeur quad-core ou dual-core ;</li>
+      <li>une carte graphique avec 4 Go ou 2 Go de mémoire ;</li>
+      <li>un disque dur SATA ou SSD.</li>
+    </ul>
+    <p>Pour un ordinateur quelconque, on définit les variables booléennes suivantes :</p>
+    <ul>
+      <li>a = 1 s’il possède un processeur quad-core, a = 0 sinon ;</li>
+      <li>b = 1 si la carte graphique a 4 Go de mémoire, b = 0 sinon ;</li>
+      <li>c = 1 si l’ordinateur possède un disque dur SATA, c = 0 sinon.</li>
+    </ul>
+    <p>Le responsable informatique a pu tester différentes combinaisons de composants. Il décide de retenir, pour les équipements informatiques futurs, des ordinateurs satisfaisant aux critères suivants :</p>
+    <ul>
+      <li>être équipé d’un processeur quad-core et d’un disque dur SSD ;</li>
+      <li>ou être équipé d’un processeur dual-core et d’une carte graphique de 4 Go ;</li>
+      <li>ou être équipé d’un processeur quad-core, d’une carte graphique de 4 Go et d’un disque dur SATA.</li>
+    </ul>
+    <p><b>1.</b> Traduire par une expression booléenne E les critères de choix du responsable informatique.</p>
+    <p><b>2.</b> Donner le tableau de Karnaugh associé à l’expression booléenne E.</p>
+    <p><b>3.</b> À l’aide d’un second tableau de Karnaugh, simplifier l’expression E sous la forme d’une somme de deux termes, puis l’interpréter à l’aide d’une phrase.</p>
+    <p><b>4.</b> Retrouver à l’aide d’un calcul booléen la simplification de l’expression booléenne E.</p>
+    <p><b>5.</b> Donner une expression de l’expression booléenne Ē.</p>
+  </div>
+
+  <div class="card gold">
+    <h3>Correction</h3>
+    <details class="math-details"><summary>Question 1 — expression de E</summary>
+      <p>Chaque critère donne un terme produit : « quad-core et SSD » donne a · <span class="ov">c</span> (c = 0 pour un SSD), « dual-core et 4 Go » donne <span class="ov">a</span> · b, et « quad-core, 4 Go et SATA » donne a · b · c. Les critères sont reliés par « ou », donc par une somme.</p>
+      <div class="code gold">E = a · <span class="ov">c</span> + <span class="ov">a</span> · b + a · b · c</div>
+    </details>
+    <details class="math-details"><summary>Question 2 — tableau de Karnaugh de E</summary>
+      <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">a \ bc</th><th scope="col">00</th><th scope="col">01</th><th scope="col">11</th><th scope="col">10</th></tr></thead><tbody><tr><th scope="row">0</th><td></td><td></td><td><span class="hl">1</span></td><td><span class="hl">1</span></td></tr><tr><th scope="row">1</th><td><span class="hl">1</span></td><td></td><td><span class="hl">1</span></td><td><span class="hl">1</span></td></tr></tbody></table></div>
+    </details>
+    <details class="math-details"><summary>Question 3 — simplification par un second tableau</summary>
+      <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">a \ bc</th><th scope="col">00</th><th scope="col">01</th><th scope="col">11</th><th scope="col">10</th></tr></thead><tbody><tr><th scope="row">0</th><td></td><td></td><td><span class="hl">1</span></td><td><span class="hl">1</span></td></tr><tr><th scope="row">1</th><td><span class="hl">1</span></td><td></td><td><span class="hl">1</span></td><td><span class="hl">1</span></td></tr></tbody></table></div>
+      <p>Regroupements : b (colonnes 11 et 10, sur les deux lignes) et a · <span class="ov">c</span> (ligne a = 1, colonnes 00 et 10).</p>
+      <div class="code gold">E = a · <span class="ov">c</span> + b</div>
+      <p><b>Interprétation :</b> un ordinateur est retenu s’il possède une carte graphique de 4 Go, ou s’il possède un processeur quad-core et un disque dur SSD.</p>
+    </details>
+    <details class="math-details"><summary>Question 4 — calcul booléen</summary>
+      <div class="code gold">or  a · <span class="ov">c</span> = a · <span class="ov">c</span> + a · b · <span class="ov">c</span>          (absorption : x + x · y = x)
+E = a · <span class="ov">c</span> + a · b · <span class="ov">c</span> + <span class="ov">a</span> · b + a · b · c
+  = a · <span class="ov">c</span> + b (a · <span class="ov">c</span> + <span class="ov">a</span> + a · c)                  (mise en facteur de b)
+  = a · <span class="ov">c</span> + b (a (c + <span class="ov">c</span>) + <span class="ov">a</span>)                      (mise en facteur de a)
+  = a · <span class="ov">c</span> + b (a · 1 + <span class="ov">a</span>)                          (c + <span class="ov">c</span> = 1)
+  = a · <span class="ov">c</span> + b (a + <span class="ov">a</span>)                              (a · 1 = a)
+  = a · <span class="ov">c</span> + b · 1                                  (a + <span class="ov">a</span> = 1)
+  = a · <span class="ov">c</span> + b                                      (b · 1 = b)
+On retrouve E = a · <span class="ov">c</span> + b.</div>
+    </details>
+    <details class="math-details"><summary>Question 5 — expression de Ē</summary>
+      <p>Ē est le complément de a · <span class="ov">c</span> + b. Par la loi de De Morgan, le complément d’une somme est le produit des compléments, donc Ē = (complément de a · <span class="ov">c</span>) · <span class="ov">b</span>.</p>
+      <div class="code gold">Ē = (ā + c) · <span class="ov">b</span>                    (complément de a · <span class="ov">c</span> : ā + c)
+  = ā · <span class="ov">b</span> + <span class="ov">b</span> · c                    (distributivité)</div>
+    </details>
+  </div>
+
+  <div class="st gold">Exercice 6 — Nouvelle-Calédonie décembre 2019</div>
+  <div class="card gold">
+    <h3>Énoncé — modération des commentaires</h3>
+    <p>Afin de limiter l’espace de stockage, un commentaire n’est conservé que s’il répond à au moins un des critères suivants :</p>
+    <ul>
+      <li>il a strictement moins de 100 vues et il est daté de strictement moins de 6 mois ;</li>
+      <li>ou il a été écrit par un anonyme et il a 100 vues ou plus ;</li>
+      <li>ou il est daté de 6 mois ou plus et il a 100 vues ou plus ;</li>
+      <li>ou il est daté de strictement moins de 6 mois et il n’a pas été écrit par un anonyme.</li>
+    </ul>
+    <p>On définit les variables booléennes suivantes :</p>
+    <ul>
+      <li>a = 1 si le commentaire est daté de strictement moins de 6 mois, a = 0 sinon ;</li>
+      <li>b = 1 si le commentaire a 100 vues ou plus, b = 0 sinon ;</li>
+      <li>c = 1 si l’auteur du commentaire est anonyme, c = 0 sinon.</li>
+    </ul>
+    <p>On admet que l’expression booléenne traduisant la conservation d’un commentaire est E = a · <span class="ov">b</span> + b · c + <span class="ov">a</span> · b + a · <span class="ov">c</span>.</p>
+    <p><b>1.</b> À quel critère correspond l’expression b · c ?</p>
+    <p><b>2.</b> Donner le tableau de Karnaugh associé à E, en plaçant chacun des termes.</p>
+    <p><b>3.</b> À l’aide d’un second tableau de Karnaugh, simplifier E sous la forme d’une somme de deux termes, puis interpréter.</p>
+    <p><b>4.</b> Retrouver cette simplification par un calcul booléen.</p>
+    <p><b>5.</b> Un commentaire est daté de 6 mois ou plus et son auteur est anonyme. Est-il toujours conservé ?</p>
+    <p><b>6.</b> Donner une expression simple de Ē. À quelle condition un commentaire est-il supprimé ?</p>
+  </div>
+  <div class="alert agold"><b>Attention :</b> dans l’énoncé source, la définition de b est écrite « strictement moins de 100 vues ». Elle ne colle pas avec le critère 2 (b · c = « anonyme et 100 vues ou plus », réponse à la question 1) : la convention b = 1 pour 100 vues ou plus est donc retenue ici.</div>
+
+  <div class="card gold">
+    <h3>Correction</h3>
+    <details class="math-details"><summary>Question 1 — critère associé à b · c</summary>
+      <p>b · c correspond au deuxième critère : « écrit par un anonyme (c = 1) et 100 vues ou plus (b = 1) ».</p>
+    </details>
+    <details class="math-details"><summary>Question 2 — tableau de Karnaugh de E</summary>
+      <p>Chaque terme se place là où il vaut 1 : a · <span class="ov">b</span> en a = 1, b = 0 (cases 00 et 01) ; <span class="ov">a</span> · b en a = 0, b = 1 (cases 11 et 10) ; b · c en b = 1, c = 1 (case 11, sur les deux lignes) ; a · <span class="ov">c</span> en a = 1, c = 0 (cases 00 et 10).</p>
+      <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">a \ bc</th><th scope="col">00</th><th scope="col">01</th><th scope="col">11</th><th scope="col">10</th></tr></thead><tbody><tr><th scope="row">0</th><td></td><td></td><td><span class="hl">1</span></td><td><span class="hl">1</span></td></tr><tr><th scope="row">1</th><td><span class="hl">1</span></td><td><span class="hl">1</span></td><td><span class="hl">1</span></td><td><span class="hl">1</span></td></tr></tbody></table></div>
+    </details>
+    <details class="math-details"><summary>Question 3 — simplification et interprétation</summary>
+      <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">a \ bc</th><th scope="col">00</th><th scope="col">01</th><th scope="col">11</th><th scope="col">10</th></tr></thead><tbody><tr><th scope="row">0</th><td></td><td></td><td><span class="hl">1</span></td><td><span class="hl">1</span></td></tr><tr><th scope="row">1</th><td><span class="hl">1</span></td><td><span class="hl">1</span></td><td><span class="hl">1</span></td><td><span class="hl">1</span></td></tr></tbody></table></div>
+      <p>Regroupements : a (ligne a = 1) et b (colonnes 11 et 10, sur les deux lignes).</p>
+      <div class="code gold">E = a + b</div>
+      <p><b>Interprétation :</b> un commentaire est conservé s’il est daté de strictement moins de 6 mois, ou s’il a 100 vues ou plus.</p>
+    </details>
+    <details class="math-details"><summary>Question 4 — calcul booléen</summary>
+      <div class="code gold">E = a · <span class="ov">b</span> + <span class="ov">a</span> · b + b · c + a · <span class="ov">c</span>
+  = a · <span class="ov">b</span> + <span class="ov">a</span> · b + a · b + a · <span class="ov">c</span> + b · c    (consensus : a · <span class="ov">c</span> + b · c = a · <span class="ov">c</span> + b · c + a · b)
+  = a (<span class="ov">b</span> + b) + <span class="ov">a</span> · b + a · <span class="ov">c</span> + b · c            (mise en facteur de a)
+  = a + <span class="ov">a</span> · b + a · <span class="ov">c</span> + b · c                          (b̄ + b = 1)
+  = a + <span class="ov">a</span> · b + b · c                                  (absorption : a + a · c̄ = a)
+  = a + b + b · c                                      (a + ā · b = a + b)
+  = a + b                                              (absorption : b + b · c = b)</div>
+    </details>
+    <details class="math-details"><summary>Question 5 — commentaire daté de 6 mois ou plus, auteur anonyme</summary>
+      <p>Avec a = 0 et c = 1, on obtient E = b. Le commentaire n’est conservé que s’il a 100 vues ou plus : <b>il n’est pas toujours conservé</b> (il est supprimé s’il a moins de 100 vues).</p>
+    </details>
+    <details class="math-details"><summary>Question 6 — expression de Ē et condition de suppression</summary>
+      <div class="code gold">Ē = (a + b)‾ = <span class="ov">a</span> · <span class="ov">b</span>          (loi de De Morgan)</div>
+      <p>Un commentaire est <b>supprimé</b> s’il est daté de 6 mois ou plus <b>et</b> qu’il a moins de 100 vues. L’anonymat n’intervient pas.</p>
+    </details>
+  </div>
+
+  <div class="st gold">Exercice 7 — Polynésie mai 2019</div>
+  <div class="card gold">
+    <h3>Énoncé — coffre-fort d’un jeu vidéo</h3>
+    <p>Le coffre-fort d’un jeu vidéo s’ouvre si l’une au moins des conditions suivantes est réalisée :</p>
+    <ul>
+      <li>le joueur a trouvé la clé et le chronomètre marque 30 minutes ou plus ;</li>
+      <li>l’énigme est résolue et le chronomètre marque strictement moins de 30 minutes ;</li>
+      <li>le joueur a trouvé la clé et l’énigme n’est pas résolue.</li>
+    </ul>
+    <p>On définit les variables : a = 1 si le joueur a trouvé la clé, a = 0 sinon ; b = 1 si l’énigme est résolue, b = 0 sinon ; c = 1 si le chronomètre marque strictement moins de 30 minutes, c = 0 sinon.</p>
+    <p><b>1.</b> Écrire une expression booléenne E qui traduit les critères d’ouverture du coffre-fort.</p>
+    <p><b>2.</b> Représenter E dans un tableau de Karnaugh.</p>
+    <p><b>3.</b> À l’aide d’un second tableau de Karnaugh, simplifier E sous la forme d’une somme de deux termes, puis interpréter.</p>
+    <p><b>4.</b> Retrouver cette simplification par un calcul booléen.</p>
+  </div>
+
+  <div class="card gold">
+    <h3>Correction</h3>
+    <details class="math-details"><summary>Question 1 — expression de E</summary>
+      <p>Chaque critère donne un terme produit : « clé trouvée et chronomètre ≥ 30 min » donne a · <span class="ov">c</span> ; « énigme résolue et chronomètre &lt; 30 min » donne b · c ; « clé trouvée et énigme non résolue » donne a · <span class="ov">b</span>. Les critères sont reliés par « ou », donc par une somme.</p>
+      <div class="code gold">E = a · <span class="ov">c</span> + b · c + a · <span class="ov">b</span></div>
+    </details>
+    <details class="math-details"><summary>Question 2 — tableau de Karnaugh de E</summary>
+      <p>a · <span class="ov">c</span> couvre les cases 00 et 10 (a = 1) ; b · c couvre la case 11 (sur les deux lignes) ; a · <span class="ov">b</span> couvre les cases 00 et 01 (a = 1).</p>
+      <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">a \ bc</th><th scope="col">00</th><th scope="col">01</th><th scope="col">11</th><th scope="col">10</th></tr></thead><tbody><tr><th scope="row">0</th><td></td><td></td><td><span class="hl">1</span></td><td></td></tr><tr><th scope="row">1</th><td><span class="hl">1</span></td><td><span class="hl">1</span></td><td><span class="hl">1</span></td><td><span class="hl">1</span></td></tr></tbody></table></div>
+    </details>
+    <details class="math-details"><summary>Question 3 — simplification et interprétation</summary>
+      <p>Regroupements : a (ligne a = 1, quatre cases) et b · c (colonne 11, sur les deux lignes).</p>
+      <div class="code gold">E = a + b · c</div>
+      <p><b>Interprétation :</b> le coffre s’ouvre si le joueur a trouvé la clé, ou si l’énigme est résolue en strictement moins de 30 minutes.</p>
+    </details>
+    <details class="math-details"><summary>Question 4 — calcul booléen</summary>
+      <div class="code gold">E = a · <span class="ov">c</span> + b · c + a · <span class="ov">b</span>
+  = a (<span class="ov">b</span> + <span class="ov">c</span>) + b · c                (mise en facteur de a)
+  = a · <span class="ov">b · c</span> + b · c                              (loi de De Morgan)
+  = a + b · c                                            (x · ȳ + y = x + y)</div>
+    </details>
+  </div>
+</div>
+
+    <div class="source-note">Tableaux de Karnaugh : exercices 1 à 7 avec les tableaux complétés et les corrections détaillées.</div>
+  </main>
+  <div class="footer lesson-nav">
+<a class="lesson-nav-btn" href="exercices-graphes.html">← Précédent</a>
+<a class="lesson-nav-btn" href="index.html">Sommaire Maths 2e</a>
+<a class="lesson-nav-btn" href="exercices-arithmetique.html">Suivant →</a>
+</div>
+</div>
+<script src="../../assets/js/common.js?v=20261010-1"></script>
+</body>
+</html>

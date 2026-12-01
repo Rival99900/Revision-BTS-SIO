@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+  <meta content="Exercices corrigés de calcul matriciel 2e année." name="description"/>
+  <title>🧮 Maths 2e — Exercices : Matrices</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&amp;family=VT323&amp;family=Orbitron:wght@700;900&amp;display=swap" rel="stylesheet"/>
+  <link href="../../assets/css/style.css?v=20261117-tabs" rel="stylesheet"/>
+  <link href="../../assets/css/style-graphes.css?v=20261010-1" rel="stylesheet"/>
+  <link href="../../assets/css/style-maths-notation.css?v=20261112-1" rel="stylesheet"/>
+  <link href="../../assets/img/site-logo.svg" rel="icon" type="image/svg+xml"/>
+  <link href="../../assets/img/site-logo.svg" rel="shortcut icon"/>
+</head>
+<body data-review-id="2-maths-exercices-matrices">
+<div class="container">
+  <div class="site-header">
+    <div class="bbar"></div>
+    <h1>BTS SIO — RÉVISIONS</h1>
+    <div class="sub">2E ANNÉE — MATHS — EXERCICES — MATRICES</div>
+    <div class="tags">
+      <span class="tag tg">BTS SIO</span>
+      <span class="tag tp">2e année</span>
+      <span class="tag tli">Maths</span>
+      <span class="tag tb">Exercices matrices</span>
+    </div>
+    <div class="prompt">C:\BTS-SIO\REVISION&gt; <span>█</span></div>
+  </div>
+
+  <div class="topnav">
+    <a class="navbtn" href="../../index.html">⌂ Accueil</a>
+    <a class="navbtn" href="index.html">🧮 Sommaire Maths 2e</a>
+    <a class="navbtn quiz" href="../../quiz.html?year=2&amp;module=maths2">🎯 Quiz Maths 2e</a>
+    <a class="navbtn" href="../../code-lab.html">&lt;/&gt; Code Lab</a>
+  </div>
+
+  <main class="page-panel gold">
+    <div class="hero">
+      <div>
+        <div class="hero-kicker">2E ANNÉE // MATHS</div>
+        <h2>Exercices — Matrices</h2>
+        <p>Exercices corrigés de calcul matriciel. Choisis un exercice dans la liste, ou avance avec Précédent et Suivant.</p>
+      </div>
+      <div class="hero-actions">
+        <button class="smallbtn" id="reviewBtn" onclick="setReviewed('2-maths-exercices-matrices')">○ Marquer révisé</button>
+        <button class="smallbtn" onclick="printPage()">🖨 Imprimer</button>
+        <a class="smallbtn alt" href="../../quiz.html?year=2&amp;module=maths2">🎯 Quiz ciblé</a>
+      </div>
+    </div>
+
+    <div class="section-stepper" data-prefix="em" data-sections="exercises,exo14,exo58,exo9,exo11,exo13,exo17,exo18,exo20,exo21,exo22,exo23">
+      <button class="smallbtn step-prev" onclick="stepSection(this,-1)" type="button">← Précédent</button>
+      <span aria-live="polite" class="step-status">1 / 12</span>
+      <button class="smallbtn alt step-next" onclick="stepSection(this,1)" type="button">Suivant →</button>
+    </div>
+<div class="sc a" id="em-exercises">
+      <div class="st gold">Exercices — accès rapide</div>
+      <p class="exercise-intro">Sélectionnez une série pour afficher directement les énoncés et corrections, sur le même principe que les chapitres CEJM.</p>
+      <div class="chapter-grid math-exercise-grid">
+        <a class="chapter-card" href="#em-exo14" onclick="event.preventDefault(); showSub('em','exo14');">
+          <span class="chapter-num">01–04</span>
+          <h3>Opérations et coefficients</h3>
+          <p>Construction de matrices, sommes, combinaisons linéaires et calculs vérifiés.</p>
+          <span class="module-link">Ouvrir les exercices →</span>
+        </a>
+        <a class="chapter-card" href="#em-exo58" onclick="event.preventDefault(); showSub('em','exo58');">
+          <span class="chapter-num">05–08</span>
+          <h3>Produits matriciels</h3>
+          <p>Conditions d’existence, dimensions et produits de matrices.</p>
+          <span class="module-link">Ouvrir les exercices →</span>
+        </a>
+        <a class="chapter-card" href="#em-exo9" onclick="event.preventDefault(); showSub('em','exo9');">
+          <span class="chapter-num">09</span>
+          <h3>QCM p.12 — nouvelles notions</h3>
+          <p>Dimensions, somme de coefficients, calcul d’un coefficient et recherche d’une inconnue.</p>
+          <span class="module-link">Ouvrir l’exercice →</span>
+        </a>
+        <a class="chapter-card" href="#em-exo11" onclick="event.preventDefault(); showSub('em','exo11');">
+          <span class="chapter-num">11</span>
+          <h3>Matrice nilpotente</h3>
+          <p>Construire une matrice carrée A d’ordre 2 telle que A² = O₂.</p>
+          <span class="module-link">Ouvrir l’exercice →</span>
+        </a>
+        <a class="chapter-card" href="#em-exo13" onclick="event.preventDefault(); showSub('em','exo13');">
+          <span class="chapter-num">13</span>
+          <h3>Puissances et matrice inverse</h3>
+          <p>Calculer A² et A³, vérifier une relation matricielle, déterminer A⁻¹ puis simplifier A² + A⁻¹.</p>
+          <span class="module-link">Ouvrir l’exercice →</span>
+        </a>
+        <a class="chapter-card" href="#em-exo17" onclick="event.preventDefault(); showSub('em','exo17');">
+          <span class="chapter-num">17</span>
+          <h3>Circuit touristique — type BTS</h3>
+          <p>Dimensions, produit matriciel, coûts selon la saison et matrice inverse.</p>
+          <span class="module-link">Ouvrir l’exercice →</span>
+        </a>
+        <a class="chapter-card" href="#em-exo18" onclick="event.preventDefault(); showSub('em','exo18');">
+          <span class="chapter-num">18</span>
+          <h3>Production de calculatrices</h3>
+          <p>Traduction matricielle, coût, heures de travail et quantités produites.</p>
+          <span class="module-link">Ouvrir l’exercice →</span>
+        </a>
+        <a class="chapter-card" href="#em-exo20" onclick="event.preventDefault(); showSub('em','exo20');">
+          <span class="chapter-num">20</span>
+          <h3>Forfaits mobiles — chiffre d’affaires</h3>
+          <p>Produits de matrices, égalité matricielle, matrice inverse arrondie et nombre de clients par offre.</p>
+          <span class="module-link">Ouvrir l’exercice →</span>
+        </a>
+        <a class="chapter-card" href="#em-exo21" onclick="event.preventDefault(); showSub('em','exo21');">
+          <span class="chapter-num">21</span>
+          <h3>Planches de surf — coûts horaires</h3>
+          <p>Produit HC, prix de revient, système, inverse et nouveaux tarifs horaires.</p>
+          <span class="module-link">Ouvrir l’exercice →</span>
+        </a>
+        <a class="chapter-card" href="#em-exo22" onclick="event.preventDefault(); showSub('em','exo22');">
+          <span class="chapter-num">22</span>
+          <h3>Production de fibres optiques</h3>
+          <p>Système, produit matriciel, masse de silice, temps et quantités produites.</p>
+          <span class="module-link">Ouvrir l’exercice →</span>
+        </a>
+        <a class="chapter-card" href="#em-exo23" onclick="event.preventDefault(); showSub('em','exo23');">
+          <span class="chapter-num">23</span>
+          <h3>Codes des clients — système x + ny + n²z</h3>
+          <p>Mise en système, produit P × M = I₃, puis détermination de x, y et z.</p>
+          <span class="module-link">Ouvrir l’exercice →</span>
+        </a>
+      </div>
+    </div>
+<div class="sc" id="em-exo14">
+      <div class="st gold">Exercice 1</div>
+      <div class="card gold">
+        <p><b>A ∈ M₂₂, aᵢⱼ = i + j</b> et <b>B ∈ M₂₂, bᵢⱼ = i × j</b>.</p>
+        <div class="code gold matrix-code">A = ( 2  3 )    B = ( 1  2 )
+    ( 3  4 )        ( 2  4 )
+
+Σ aₖ₁ = 5    Σ a₁ₖ = 5    Σ aₖₖ = 6</div>
+      </div>
+
+      <div class="st gold">Exercice 2</div>
+      <div class="card gold">
+        <div class="code gold matrix-code">A = ( 0  1  4 )    B = ( 0  −3  −8 )
+    ( 1  0  1 )        ( 3   0  −5 )
+    ( 4  1  0 )        ( 8   5   0 )
+
+Σ aₖ₁ = 5
+Σ a₁ₖ = 5
+Σ aₖₖ = 0
+Σ aₖ₁bₖ₂ = 20
+Σ aₖₖb₁ₖ = 0</div>
+      </div>
+
+      <div class="st gold">Exercice 3 — calculs vérifiés</div>
+      <div class="code gold matrix-code">3A = (  0   3  12 )     −B = (  0   3  8 )
+     (  3   0   3 )          ( −3   0  5 )
+     ( 12   3   0 )          ( −8  −5  0 )
+
+3A − B = ( 0   6  20 )
+         ( 0   0   8 )
+         ( 4  −2   0 )
+
+2A − 4B = (   0   14   40 )
+          ( −10    0   22 )
+          ( −24  −18    0 )</div>
+
+      <div class="st gold">Exercice 4 — calculs vérifiés</div>
+      <div class="code gold matrix-code">A = ( 0   1  −1 )    B = ( 0  1  2 )
+    ( 1  −1   0 )        ( 2  0  1 )
+    ( 1   0  −1 )        ( 1  2  0 )
+
+2A + 3B = ( 0   5   4 )
+          ( 8  −2   3 )
+          ( 5   6  −2 )
+
+4A − 2B = ( 0   2  −8 )
+          ( 0  −4  −2 )
+          ( 2  −4  −4 )</div>
+    </div>
+<div class="sc" id="em-exo58">
+      <div class="st gold">Exercice 5 — existence des produits</div>
+      <div class="card gold">
+        <p>A ∈ M₁₃ et B ∈ M₃₂.</p>
+        <ul>
+          <li><b>A × B existe</b> : 3 colonnes pour A et 3 lignes pour B. Le résultat appartient à M₁₂.</li>
+          <li><b>B × A n’existe pas</b> : B possède 2 colonnes alors que A possède 1 ligne.</li>
+        </ul>
+      </div>
+
+      <div class="st gold">Exercice 6</div>
+      <div class="code gold matrix-code">A = ( 0   1  −1 )    B = ( 1  2 )
+    ( 1  −1   0 )        ( 0  1 )
+                         ( 1  2 )
+
+A × B = ( −1  −1 ) ∈ M₂₂
+        (  1   1 )
+
+B × A = ( 2  −1  −1 )
+        ( 1  −1   0 ) ∈ M₃₃
+        ( 2  −1  −1 )</div>
+
+      <div class="st gold">Exercice 7</div>
+      <div class="code gold matrix-code">A = ( 1  1  1 )    B = ( 1    1/2  1/3 )
+    ( 2  4  8 )        ( 1/2  1/4  1/6 )</div>
+      <div class="alert aa"><strong>Conclusion :</strong> A × B et B × A n’existent pas : les deux matrices sont de dimension 2 × 3 et 3 ≠ 2.</div>
+
+      <div class="st gold">Exercice 8</div>
+      <div class="code gold matrix-code">A = ( 0  −1  −2 )    B = ( 1  1  1 )
+    ( 1   0  −1 )        ( 2  4  8 )
+
+B − A = ( 1  2  3 )
+        ( 1  4  9 )
+
+3A + 2B = ( 2  −1  −4 )
+          ( 7   8  13 )
+
+C = ( 0  0 )
+    ( 2  3 )
+    ( 4  6 )
+
+C × A = ( 0   0    0 )
+        ( 3  −2   −7 ) ∈ M₃₃
+        ( 6  −4  −14 )</div>
+      <p>A × B n’existe pas, car A possède 3 colonnes et B seulement 2 lignes.</p>
+    </div>
+<div class="sc" id="em-exo9">
+      <div class="st gold">Exercice 9 p.12 — QCM et méthode</div>
+      <div class="cg">
+        <div class="card gold">
+          <h3>1 — Dimension d’un produit</h3>
+          <p>Si <b>B ∈ M₆₄</b> et <b>A ∈ M₄₅</b>, le nombre de colonnes de B est égal au nombre de lignes de A. Le produit <b>B × A existe</b> et appartient à <b>M₆₅</b>.</p>
+        </div>
+        <div class="card bl">
+          <h3>2 — Somme d’une colonne</h3>
+          <div class="code gold">Σᵢ₌₁³ aᵢ₃ = a₁₃ + a₂₃ + a₃₃
+= 1/3 + 2/3 + 3/3
+= 2</div>
+        </div>
+        <div class="card am">
+          <h3>3 — Coefficient d’un produit</h3>
+          <p>Un coefficient du produit se calcule en faisant le produit scalaire de la ligne et de la colonne correspondantes.</p>
+          <div class="code gold">α₁₃ = 1 × a + 0 × 0 + a × 0 = a</div>
+        </div>
+        <div class="card">
+          <h3>4 — Retrouver une inconnue</h3>
+          <p>Pour le coefficient <b>α₂₂ = −18</b>, la note utilise la ligne <b>(−2, 1, 2)</b> et la colonne <b>(4, n, −2)</b>.</p>
+          <div class="code gold">−2 × 4 + 1 × n + 2 × (−2) = −18
+−8 + n − 4 = −18
+n = −6</div>
+        </div>
+      </div>
+      <div class="alert ag"><strong>Méthode :</strong> pour chaque coefficient d’un produit matriciel, associez une ligne de la première matrice à une colonne de la seconde, multipliez terme à terme puis additionnez.</div>
+    </div>
+<div class="sc" id="em-exo11">
+      <div class="st gold">Exercice 11 — matrice carrée telle que A² = O₂</div>
+      <div class="card gold">
+        <p>Pour A = ((a, b), (c, d)), on obtient :</p>
+        <div class="code gold matrix-code">A² = ( a² + bc    b(a + d) )
+     ( c(a + d)  bc + d²   )</div>
+        <p>Pour obtenir O₂ avec des coefficients entiers non nuls, on peut imposer <b>a + d = 0</b> et <b>a² + bc = 0</b>.</p>
+        <div class="code gold matrix-code">Choix : a = 1, d = −1, b = 1, c = −1
+
+A = (  1   1 )
+    ( −1  −1 )
+
+A² = O₂</div>
+      </div>
+      <div class="alert ag"><strong>À retenir :</strong> avant de multiplier deux matrices, vérifiez toujours « colonnes de la première = lignes de la seconde ».</div>
+    </div>
+<div class="sc" id="em-exo13">
+      <div class="st gold">Exercice 13 — puissances et matrice inverse</div>
+      <div class="card gold">
+        <p>Dans l’ensemble des matrices carrées d’ordre 3, on pose :</p>
+        <div class="code gold matrix-code">A =
+( 0  1  1 )
+( 0  1  0 )
+( 1  1  1 )</div>
+        <ol>
+          <li>Calculer, sans justifier, les produits matriciels <b>A²</b> et <b>A³</b>.</li>
+          <li>Vérifier, en détaillant les calculs, que <b>A³ = 2A² − I₃</b>.</li>
+          <li>Donner, à l’aide de la calculatrice, la matrice inverse de A.</li>
+          <li>En déduire une écriture de <b>A² + A⁻¹</b> en fonction de A.</li>
+        </ol>
+      </div>
+
+      <div class="st gold">1 — Calcul de A² et A³</div>
+      <div class="cmp">
+        <div class="cmpc">
+          <h4 class="gold">A²</h4>
+          <div class="code gold matrix-code">A² =
+( 1  2  1 )
+( 0  1  0 )
+( 1  3  2 )</div>
+        </div>
+        <div class="cmpc">
+          <h4 class="gold">A³</h4>
+          <div class="code gold matrix-code">A³ =
+( 1  4  2 )
+( 0  1  0 )
+( 2  6  3 )</div>
+        </div>
+      </div>
+
+      <div class="st gold">2 — Vérification de A³ = 2A² − I₃</div>
+      <div class="code gold matrix-code">2A² =
+( 2  4  2 )
+( 0  2  0 )
+( 2  6  4 )
+
+2A² − I₃ =
+( 1  4  2 )
+( 0  1  0 )
+( 2  6  3 )
+= A³</div>
+      <p>Par exemple, le coefficient de la première ligne et deuxième colonne de A³ vaut <b>4</b> : 1 × 1 + 2 × 1 + 1 × 1 = 4.</p>
+
+      <div class="st gold">3 — Matrice inverse de A</div>
+      <div class="code gold matrix-code">A⁻¹ =
+( −1   0   1 )
+(  0   1   0 )
+(  1  −1   0 )</div>
+      <div class="alert agold"><strong>Contrôle :</strong> A × A⁻¹ = I₃, donc cette matrice est bien l’inverse de A.</div>
+
+      <div class="st gold">4 — Écriture de A² + A⁻¹ en fonction de A</div>
+      <div class="card gold">
+        <p>À partir de <b>A³ = 2A² − I₃</b>, on multiplie la relation par A⁻¹ :</p>
+        <div class="code gold">A² = 2A − A⁻¹
+A⁻¹ = 2A − A²
+
+Donc A² + A⁻¹ = 2A</div>
+        <div class="code gold matrix-code">A² + A⁻¹ = 2A =
+( 0  2  2 )
+( 0  2  0 )
+( 2  2  2 )</div>
+      </div>
+    </div>
+<div class="sc" id="em-exo17">
+      <div class="st gold">Exercice 17 — Nouvelle-Calédonie, novembre 2015</div>
+      <div class="alert agold"><strong>Correction type BTS :</strong> vérifier les dimensions, détailler les produits, utiliser la matrice inverse puis interpréter les résultats avec leurs unités.</div>
+      <div class="card gold">
+        <h3>Énoncé — circuit touristique</h3>
+        <p>Une agence propose un circuit dans les villes A, B et C. Le client choisit le nombre de jours dans chaque ville. Les tarifs journaliers sont donnés <b>en centaines d’euros par personne</b>.</p>
+        <table class="tbl">
+          <thead><tr><th>Pour une journée</th><th>Ville A</th><th>Ville B</th><th>Ville C</th></tr></thead>
+          <tbody>
+            <tr><td>Nombre de jours</td><td>1</td><td>1</td><td>1</td></tr>
+            <tr><td>Haute saison</td><td>2</td><td>2,5</td><td>1,5</td></tr>
+            <tr><td>Basse saison</td><td>1</td><td>2</td><td>1</td></tr>
+          </tbody>
+        </table>
+        <div class="cmp">
+          <div class="cmpc"><h4 class="gold">Données du circuit</h4><div class="code gold matrix-code">P =
+( 1   1    1   )
+( 2   2,5  1,5 )
+( 1   2    1   )
+
+M =
+( 3 )
+( 2 )
+( 5 )</div></div>
+          <div class="cmpc"><h4 class="gold">Matrice de l’énoncé</h4><div class="code gold matrix-code">Q =
+( −1   2  −2 )
+( −1   0   1 )
+(  3  −2   1 )
+
+I₃ =
+( 1  0  0 )
+( 0  1  0 )
+( 0  0  1 )</div></div>
+        </div>
+        <ol>
+          <li>M. Lebled choisit 3 jours dans A, 2 dans B et 5 dans C. Justifier l’existence de PM, le calculer, interpréter ses coefficients et comparer les coûts à son budget de 1 500 €.</li>
+          <li>Calculer QP, en déduire la matrice inverse de P et montrer que PX = Y implique X = QY.</li>
+          <li>Retrouver la répartition d’un circuit de 12 jours coûtant 2 250 € en haute saison et 1 400 € en basse saison.</li>
+        </ol>
+      </div>
+
+      <div class="st gold">1a — Justifier l’existence du produit PM</div>
+      <div class="card gold"><p>P a pour dimension <b>3 × 3</b> et M a pour dimension <b>3 × 1</b>. Le nombre de colonnes de P est égal au nombre de lignes de M : <b>3 = 3</b>. Le produit PM existe donc et sa dimension est <b>3 × 1</b>.</p></div>
+
+      <div class="st gold">1b — Calculer le produit</div>
+      <div class="code gold matrix-code">PM =
+( 1 × 3 + 1 × 2 + 1 × 5     )
+( 2 × 3 + 2,5 × 2 + 1,5 × 5 )
+( 1 × 3 + 2 × 2 + 1 × 5     )
+
+PM =
+( 10   )
+( 18,5 )
+( 12   )</div>
+
+      <div class="st gold">1c et 1d — Interpréter et conclure</div>
+      <div class="cg">
+        <div class="card gold"><h3>Durée</h3><p>Le premier coefficient représente <b>10 jours</b> de voyage au total.</p></div>
+        <div class="card gold"><h3>Haute saison</h3><p>18,5 centaines d’euros correspondent à <b>1 850 €</b> par personne.</p></div>
+        <div class="card gold"><h3>Basse saison</h3><p>12 centaines d’euros correspondent à <b>1 200 €</b> par personne.</p></div>
+      </div>
+      <div class="alert ag"><strong>Budget de 1 500 € :</strong> le voyage est possible uniquement en basse saison, car 1 200 € ≤ 1 500 €, alors que 1 850 € &gt; 1 500 €.</div>
+
+      <div class="st gold">2a — Vérifier que Q est l’inverse de P</div>
+      <div class="card gold">
+        <p>On calcule les neuf coefficients de QP, ligne par colonne :</p>
+        <div class="code gold matrix-code">Ligne 1 :
+−1 × 1 + 2 × 2 − 2 × 1 = 1
+−1 × 1 + 2 × 2,5 − 2 × 2 = 0
+−1 × 1 + 2 × 1,5 − 2 × 1 = 0
+
+Ligne 2 :
+−1 × 1 + 0 × 2 + 1 × 1 = 0
+−1 × 1 + 0 × 2,5 + 1 × 2 = 1
+−1 × 1 + 0 × 1,5 + 1 × 1 = 0
+
+Ligne 3 :
+3 × 1 − 2 × 2 + 1 × 1 = 0
+3 × 1 − 2 × 2,5 + 1 × 2 = 0
+3 × 1 − 2 × 1,5 + 1 × 1 = 1
+
+QP =
+( 1  0  0 )
+( 0  1  0 )
+( 0  0  1 )
+= I₃</div>
+        <p>P et Q sont carrées de même ordre et <b>QP = I₃</b>. Donc P est inversible et <b>Q = P⁻¹</b>.</p>
+      </div>
+
+      <div class="st gold">2b — Passer de PX = Y à X = QY</div>
+      <div class="card gold">
+        <p>On multiplie les deux membres <b>à gauche par Q</b>, puis on utilise l’associativité :</p>
+        <div class="code gold">PX = Y
+Q(PX) = QY
+(QP)X = QY
+I₃X = QY
+X = QY</div>
+      </div>
+      <div class="alert aa"><strong>Attention à l’ordre :</strong> on multiplie à gauche pour placer Q à côté de P. Les matrices ne se multiplient pas dans n’importe quel ordre.</div>
+
+      <div class="st gold">3 — Retrouver le circuit de 12 jours</div>
+      <div class="card gold">
+        <p>On note x, y et z les nombres de jours dans A, B et C. Les coûts doivent être convertis en centaines d’euros : <b>2 250 € → 22,5</b> et <b>1 400 € → 14</b>.</p>
+        <div class="code gold matrix-code">X = ( x )      Y = ( 12   )
+    ( y )          ( 22,5 )
+    ( z )          ( 14   )
+
+PX = Y, donc X = QY.
+
+X =
+( −1 × 12 + 2 × 22,5 − 2 × 14 )
+( −1 × 12 + 0 × 22,5 + 1 × 14 )
+(  3 × 12 − 2 × 22,5 + 1 × 14 )
+
+X =
+( 5 )
+( 2 )
+( 5 )</div>
+        <p>Le circuit comprend <b>5 jours dans la ville A, 2 jours dans la ville B et 5 jours dans la ville C</b>.</p>
+        <div class="code gold">Vérification :
+5 + 2 + 5 = 12 jours
+2 × 5 + 2,5 × 2 + 1,5 × 5 = 22,5 → 2 250 €
+1 × 5 + 2 × 2 + 1 × 5 = 14 → 1 400 €</div>
+      </div>
+      <div class="alert agold"><strong>Méthode type BTS à réutiliser :</strong> définir les inconnues et leurs unités → écrire l’égalité matricielle → justifier et calculer → utiliser l’inverse si nécessaire → conclure par une phrase dans le contexte.</div>
+    </div>
+<div class="sc" id="em-exo18">
+      <div class="st gold">Exercice 18 p.16 — Polynésie 2006</div>
+      <div class="card gold">
+        <h3>Énoncé — production de calculatrices</h3>
+        <p>Une entreprise produit chaque semaine <b>x calculatrices C₁</b> et <b>y calculatrices C₂</b>. On note <b>c</b> le coût total des éléments, en euros, et <b>t</b> le nombre total d’heures de travail.</p>
+        <table class="tbl">
+          <thead><tr><th>Pour une calculatrice</th><th>C₁</th><th>C₂</th></tr></thead>
+          <tbody><tr><td>Coût des éléments</td><td>6 €</td><td>8 €</td></tr><tr><td>Heures de travail</td><td>1 h</td><td>1,5 h</td></tr></tbody>
+        </table>
+        <div class="code gold matrix-code">X = ( x )      Y = ( c )
+    ( y )          ( t )
+
+A = ( 6   8   )
+    ( 1   1,5 )
+
+B = (  1,5  −8 )
+    ( −1     6 )</div>
+        <p><b>Partie A :</b> justifier Y = AX, puis déterminer le coût et le temps nécessaires pour produire 200 calculatrices C₁ et 800 calculatrices C₂.</p>
+        <p><b>Partie B :</b> calculer BA, montrer que BY = X, puis retrouver les quantités produites pour un coût de 8 400 € et 1 450 heures de travail.</p>
+      </div>
+
+      <div class="st gold">Partie A — 1. Justifier Y = AX</div>
+      <div class="card gold">
+        <p>Une calculatrice C₁ nécessite 6 € et 1 heure ; une C₂ nécessite 8 € et 1,5 heure. Pour x calculatrices C₁ et y calculatrices C₂ :</p>
+        <div class="code gold">c = 6x + 8y
+t = x + 1,5y</div>
+        <div class="code gold matrix-code">AX = ( 6   8   ) ( x )
+     ( 1   1,5 ) ( y )
+
+   = ( 6x + 8y  )
+     ( x + 1,5y )
+   = Y</div>
+        <p>A est de dimension <b>2 × 2</b> et X de dimension <b>2 × 1</b> : AX existe et donne une matrice colonne de dimension <b>2 × 1</b>, comme Y.</p>
+      </div>
+      <div class="alert aa"><strong>À retenir :</strong> le coefficient du temps pour C₂ est <b>1,5</b>, comme dans le tableau de l’énoncé. On écrit donc t = x + 1,5y.</div>
+
+      <div class="st gold">Partie A — 2. Calculer le coût et le temps</div>
+      <div class="code gold matrix-code">X =
+( 200 )
+( 800 )
+
+Y = AX =
+( 6 × 200 + 8 × 800   )
+( 1 × 200 + 1,5 × 800 )
+
+Y =
+( 7 600 )
+( 1 400 )</div>
+      <div class="alert ag"><strong>Conclusion :</strong> produire 200 calculatrices C₁ et 800 calculatrices C₂ nécessite <b>7 600 €</b> d’éléments et <b>1 400 heures</b> de travail.</div>
+
+      <div class="st gold">Partie B — 1. Calculer BA</div>
+      <div class="card gold">
+        <div class="code gold matrix-code">BA =
+( 1,5 × 6 − 8 × 1   1,5 × 8 − 8 × 1,5 )
+( −1 × 6 + 6 × 1    −1 × 8 + 6 × 1,5  )
+
+BA =
+( 9 − 8   12 − 12 )
+( −6 + 6  −8 + 9  )
+
+BA =
+( 1  0 )
+( 0  1 )
+= I₂</div>
+        <p>Donc <b>B est la matrice inverse de A</b> : B = A⁻¹.</p>
+      </div>
+
+      <div class="st gold">Partie B — 2. Montrer que BY = X</div>
+      <div class="card gold">
+        <p>On reprend la méthode de l’exercice 17 : multiplier l’égalité à gauche par la matrice inverse.</p>
+        <div class="code gold">Y = AX
+BY = B(AX)
+BY = (BA)X
+BY = I₂X
+BY = X</div>
+      </div>
+
+      <div class="st gold">Partie B — 3. Retrouver les quantités produites</div>
+      <div class="card gold">
+        <p>Cette fois, <b>c = 8 400 €</b> et <b>t = 1 450 heures</b>. On calcule X = BY :</p>
+        <div class="code gold matrix-code">Y =
+( 8 400 )
+( 1 450 )
+
+X = BY =
+( 1,5 × 8 400 − 8 × 1 450 )
+( −1 × 8 400 + 6 × 1 450  )
+
+X =
+( 12 600 − 11 600 )
+( −8 400 + 8 700  )
+
+X =
+( 1 000 )
+(   300 )</div>
+        <p>L’entreprise a produit <b>1 000 calculatrices C₁ et 300 calculatrices C₂</b> au cours de cette semaine.</p>
+        <div class="code gold">Vérification dans les données de départ :
+6 × 1 000 + 8 × 300 = 8 400 €
+1 × 1 000 + 1,5 × 300 = 1 450 heures</div>
+      </div>
+      <div class="alert agold"><strong>Méthode :</strong> à partir des quantités, calculer Y = AX ; à partir du coût et du temps, retrouver les quantités avec X = BY. Toujours terminer avec les unités et une phrase de conclusion.</div>
+    </div>
+<div class="sc" id="em-exo20">
+      <div class="st gold">Exercice 20 — Nouvelle-Calédonie, novembre 2017</div>
+      <div class="card gold">
+        <h3>Énoncé — forfaits mensuels d’un opérateur mobile</h3>
+        <p>Un opérateur de téléphonie mobile propose trois offres de forfait mensuel sans engagement. Chaque offre donne une durée de communication mensuelle et un accès à l’Internet 4G avec un volume de données prédéfini.</p>
+        <div class="table-scroll"><table class="tbl"><thead><tr><th></th><th>Offre n°1</th><th>Offre n°2</th><th>Offre n°3</th></tr></thead><tbody><tr><td>Montant mensuel du forfait (€)</td><td>6</td><td>10</td><td>18</td></tr><tr><td>Durée de communication (h)</td><td>2</td><td>2</td><td>6</td></tr><tr><td>Données Internet (Go)</td><td>0,2</td><td>2</td><td>20</td></tr></tbody></table></div>
+        <p><b>1.</b> On considère les matrices :</p>
+        <div class="code gold matrix-code">M = (  6     10    18 )
+    (  2      2     6 )
+    (  0,2    2    20 )
+
+A = (  350 )        B = ( 350  120  70 )
+    (  120 )
+    (   70 )</div>
+        <p><b>a.</b> Lequel de ces deux produits est-il défini : M × A ou M × B ? Justifier.</p>
+        <p><b>b.</b> Effectuer le produit défini à la calculatrice et interpréter le résultat.</p>
+        <p><b>2.</b> On admet que la matrice inverse de M, arrondie à la quatrième décimale, est :</p>
+        <div class="code gold matrix-code">P = ( −0,1804    1,0567   −0,1546 )
+    (  0,25     −0,75      0      )
+    ( −0,0232    0,0644    0,0515 )</div>
+        <p>Pour un mois donné, l’opérateur a réalisé un chiffre d’affaires de 26 540 € pour les trois offres, correspondant à 7 780 h de communication et à 14 440 Go de données. On pose C = (26 540 ; 7 780 ; 14 440) en colonne, et X = (x ; y ; z) où x, y et z désignent le nombre de clients ayant choisi les offres 1, 2 et 3.</p>
+        <p><b>a.</b> Écrire une égalité matricielle reliant M, X et C.</p>
+        <p><b>b.</b> Montrer que X = P × C.</p>
+        <p><b>c.</b> En déduire le nombre (arrondi à la dizaine) de clients ayant choisi chacune des trois offres.</p>
+      </div>
+      <div class="st gold">Corrections</div>
+      <div class="card gold">
+        <h3>1.a — Produit défini ?</h3>
+        <p>M est de taille 3×3, A de taille 3×1 et B de taille 1×3. Le produit U × V existe si le nombre de colonnes de U est égal au nombre de lignes de V.</p>
+        <ul>
+          <li><b>M × A</b> existe : M a 3 colonnes et A a 3 lignes. Il est de taille 3×1.</li>
+          <li><b>M × B</b> n’existe pas : M a 3 colonnes, B n’a qu’une ligne.</li>
+        </ul>
+      </div>
+      <div class="card bl">
+        <h3>1.b — Calcul et interprétation de M × A</h3>
+        <div class="code gold matrix-code">M × A = ( 6×350 + 10×120 + 18×70 )   ( 4 560 )
+          ( 2×350 +  2×120 +  6×70 )  = ( 1 360 )
+          ( 0,2×350 + 2×120 + 20×70 ) ( 1 710 )</div>
+        <p>La matrice A signifie que 350 clients ont choisi l’offre n°1, 120 l’offre n°2 et 70 l’offre n°3. Le résultat donne alors :</p>
+        <ul>
+          <li><b>4 560 €</b> : le chiffre d’affaires mensuel de l’opérateur ;</li>
+          <li><b>1 360 h</b> : la durée totale de communication mise à disposition ;</li>
+          <li><b>1 710 Go</b> : le volume total de données Internet mis à disposition.</li>
+        </ul>
+      </div>
+      <div class="card am">
+        <h3>2.a — Égalité matricielle</h3>
+        <p>Le chiffre d’affaires vaut 6x + 10y + 18z, la durée de communication 2x + 2y + 6z et le volume de données 0,2x + 2y + 20z. On obtient donc :</p>
+        <div class="code gold">6x + 10y + 18z = 26 540
+2x +  2y +  6z =  7 780
+0,2x + 2y + 20z = 14 440      ⟺      M × X = C</div>
+      </div>
+      <div class="card am">
+        <h3>2.b — Montrer que X = P × C</h3>
+        <p>On multiplie les deux membres à gauche par P : P × M × X = P × C. Comme P est l’inverse de M, P × M = I₃, donc I₃ × X = P × C, soit <b>X = P × C</b>.</p>
+      </div>
+      <div class="card gold">
+        <h3>2.c — Nombre de clients par offre</h3>
+        <div class="code gold matrix-code">X = P × C ≈ ( 1 200,89 )
+            (   800,00 )
+            (   628,96 )</div>
+        <p>Arrondi à la dizaine : environ <b>1 200 clients</b> ont choisi l’offre n°1, <b>800</b> l’offre n°2 et <b>630</b> l’offre n°3.</p>
+        <details class="math-details"><summary>Voir le détail des calculs et la vérification</summary>
+          <div class="code gold">Ligne 1 : −0,1804 × 26 540 + 1,0567 × 7 780 − 0,1546 × 14 440 ≈ 1 200,89
+Ligne 2 : 0,25 × 26 540 − 0,75 × 7 780 + 0 × 14 440 = 800
+Ligne 3 : −0,0232 × 26 540 + 0,0644 × 7 780 + 0,0515 × 14 440 ≈ 628,96
+
+Contrôle avec x = 1 200, y = 800, z = 630 :
+6 × 1 200 + 10 × 800 + 18 × 630 = 26 540 ✓
+2 × 1 200 + 2 × 800 + 6 × 630 = 7 780 ✓
+0,2 × 1 200 + 2 × 800 + 20 × 630 = 14 440 ✓</div>
+          <p>Les petits écarts de la matrice P viennent de son arrondi à la quatrième décimale.</p>
+        </details>
+      </div>
+      <div class="source-note">Énoncé et corrigé repris du sujet de Nouvelle-Calédonie, novembre 2017 (calcul matriciel et application), avec recalcul des résultats.</div>
+    </div>
+<div class="sc" id="em-exo21">
+      <div class="st gold">Exercice 21 p.17 — Polynésie, juin 2015, BAC ES modifié</div>
+      <div class="card gold">
+        <h3>Énoncé — fabrication de planches de surf</h3>
+        <p>Un constructeur fabrique trois modèles de planches de surf. Chaque modèle passe par trois postes de travail. Le premier tableau donne les heures nécessaires pour une planche ; le second donne les coûts horaires.</p>
+        <div class="table-scroll"><table class="tbl"><thead><tr><th>Heures par planche</th><th>Poste 1</th><th>Poste 2</th><th>Poste 3</th></tr></thead><tbody>
+          <tr><td>Modèle 1</td><td>8 h</td><td>10 h</td><td>14 h</td></tr>
+          <tr><td>Modèle 2</td><td>6 h</td><td>6 h</td><td>10 h</td></tr>
+          <tr><td>Modèle 3</td><td>12 h</td><td>10 h</td><td>18 h</td></tr>
+        </tbody></table></div>
+        <div class="table-scroll"><table class="tbl"><thead><tr><th>Poste</th><th>Coût horaire initial</th></tr></thead><tbody>
+          <tr><td>Poste 1</td><td>25 €/h</td></tr><tr><td>Poste 2</td><td>20 €/h</td></tr><tr><td>Poste 3</td><td>15 €/h</td></tr>
+        </tbody></table></div>
+        <div class="code gold matrix-code">H = (  8  10  14 )       C = ( 25 )
+    (  6   6  10 )           ( 20 )
+    ( 12  10  18 )           ( 15 )
+
+M = (  2  −10   4 )
+    (  3   −6   1 )
+    ( −3   10  −3 )</div>
+        <ol>
+          <li><b>a.</b> Donner, en détaillant les calculs, la matrice produit P = H × C. <b>b.</b> Que représentent les coefficients de la matrice P = H × C ?</li>
+          <li>Le fabricant souhaite obtenir les prix de revient suivants : <b>500 €</b> pour le modèle 1, <b>350 €</b> pour le modèle 2 et <b>650 €</b> pour le modèle 3. Les nouveaux coûts horaires des postes 1, 2 et 3 sont notés a, b et c.
+            <p><b>a.</b> Montrer que les réels a, b et c doivent être solutions du système ci-dessous :</p><div class="code gold matrix-code">H × ( a ) = ( 500 )
+    ( b )   ( 350 )
+    ( c )   ( 650 )</div>
+            <p><b>b. i.</b> Calculer, sans justification, la matrice produit M × H. <b>ii.</b> En déduire la matrice inverse de H. <b>iii.</b> Démontrer que si P = H × C, alors <span class="math-frac" role="math" aria-label="1 sur 4"><span>1</span><span>4</span></span> M × P = C.</p>
+            <p><b>c.</b> Déterminer a, b et c.</p>
+          </li>
+        </ol>
+      </div>
+
+<div class="st gold">1.a — Donner, en détaillant les calculs, la matrice produit P = H × C</div>
+<div class="card gold"><p>H est de dimension <b>3 × 3</b> et C de dimension <b>3 × 1</b>. Le nombre de colonnes de H est égal au nombre de lignes de C : H × C existe et est de dimension <b>3 × 1</b>.</p><div class="code gold matrix-code">P = H × C = ( 610 )
+            ( 420 )
+            ( 770 )</div><p>On détaille le premier coefficient :</p><div class="code gold">α₁₁ = 8 × 25 + 10 × 20 + 14 × 15 = 610</div><details class="math-details"><summary>Voir le détail des calculs</summary><div class="code gold">α₁₁ = 200 + 200 + 210 = 610
+
+α₂₁ = 6 × 25 + 6 × 20 + 10 × 15
+    = 150 + 120 + 150 = 420
+
+α₃₁ = 12 × 25 + 10 × 20 + 18 × 15
+    = 300 + 200 + 270 = 770</div></details></div>
+<div class="st gold">1.b — Que représentent les coefficients de la matrice P = H × C ?</div>
+<div class="card gold"><p>Le coût total de fabrication du modèle 1 est de <b>610 €</b>, celui du modèle 2 est de <b>420 €</b> et celui du modèle 3 est de <b>770 €</b>.</p></div>
+<div class="st gold">2.a — Montrer que les réels a, b et c sont solutions du système</div>
+<div class="card gold"><p>Pour le modèle 1, il faut 8 heures à a euros par heure, 10 heures à b euros par heure et 14 heures à c euros par heure. Le prix de revient souhaité est de 500 €. De même pour les modèles 2 et 3 :</p><div class="code gold">8a + 10b + 14c = 500
+6a +  6b + 10c = 350
+12a + 10b + 18c = 650</div><p>Donc, sous forme matricielle :</p><div class="code gold matrix-code">(  8  10  14 ) ( a )   ( 500 )
+(  6   6  10 ) ( b ) = ( 350 )
+( 12  10  18 ) ( c )   ( 650 )
+
+H × ( a ) = ( 500 )
+    ( b )   ( 350 )
+    ( c )   ( 650 )</div></div>
+<div class="st gold">2.b.i — Calculer, sans justification, la matrice produit M × H</div>
+<div class="card gold"><div class="code gold matrix-code">M × H = ( 4  0  0 )
+        ( 0  4  0 )
+        ( 0  0  4 )
+      = 4I₃</div><details class="math-details"><summary>Voir le détail des calculs</summary><div class="code gold">Ligne 1 :
+2 × 8 − 10 × 6 + 4 × 12 = 4
+2 × 10 − 10 × 6 + 4 × 10 = 0
+2 × 14 − 10 × 10 + 4 × 18 = 0
+
+Ligne 2 :
+3 × 8 − 6 × 6 + 1 × 12 = 0
+3 × 10 − 6 × 6 + 1 × 10 = 4
+3 × 14 − 6 × 10 + 1 × 18 = 0
+
+Ligne 3 :
+−3 × 8 + 10 × 6 − 3 × 12 = 0
+−3 × 10 + 10 × 6 − 3 × 10 = 0
+−3 × 14 + 10 × 10 − 3 × 18 = 4</div></details></div>
+<div class="st gold">2.b.ii — En déduire la matrice inverse de H</div>
+<div class="card gold"><div class="math-formula">M × H = 4I₃ &nbsp; ⇔ &nbsp; <span class="math-frac" role="math" aria-label="1 sur 4"><span>1</span><span>4</span></span> M × H = I₃</div><p>Donc <b><span class="math-frac" role="math" aria-label="1 sur 4"><span>1</span><span>4</span></span> M est la matrice inverse de H</b>.</p><details class="math-details"><summary>Voir le détail des calculs</summary><p>Le facteur <span class="math-frac" role="math" aria-label="1 sur 4"><span>1</span><span>4</span></span> multiplie chaque coefficient de M :</p><div class="code gold matrix-code">(1/4) M = (  1/2  −5/2    1  )
+          (  3/4  −3/2   1/4 )
+          ( −3/4   5/2  −3/4 )</div></details></div>
+<div class="st gold">2.b.iii — Démontrer que si P = H × C, alors <span class="math-frac" role="math" aria-label="1 sur 4"><span>1</span><span>4</span></span> M × P = C</div>
+<div class="card gold"><p>On multiplie l’égalité P = H × C <b>à gauche</b> par <span class="math-frac" role="math" aria-label="1 sur 4"><span>1</span><span>4</span></span> M :</p><div class="math-formula"><span class="math-frac" role="math" aria-label="1 sur 4"><span>1</span><span>4</span></span> M × P = <span class="math-frac" role="math" aria-label="1 sur 4"><span>1</span><span>4</span></span> M × H × C</div><p>Or <span class="math-frac" role="math" aria-label="1 sur 4"><span>1</span><span>4</span></span> M × H = I₃, donc :</p><div class="math-formula"><span class="math-frac" role="math" aria-label="1 sur 4"><span>1</span><span>4</span></span> M × P = I₃ × C = C</div><details class="math-details"><summary>Voir le détail des calculs</summary><p>On regroupe les facteurs sans modifier leur ordre :</p><div class="code gold">(1/4) M × P = ((1/4) M × H) × C
+            = I₃ × C
+            = C</div></details></div>
+<div class="st gold">2.c — Déterminer les réels a, b et c</div>
+<div class="card gold"><p>On reprend <b>P</b> pour la colonne des prix souhaités dans cette question :</p><div class="code gold matrix-code">P = ( 500 )
+    ( 350 )
+    ( 650 )</div><div class="math-formula"><span class="math-frac" role="math" aria-label="1 sur 4"><span>1</span><span>4</span></span> M × P =</div><div class="code gold matrix-code">(  1/2  −5/2    1  ) ( 500 )   ( 25   )
+(  3/4  −3/2   1/4 ) ( 350 ) = ( 12,5 )
+( −3/4   5/2  −3/4 ) ( 650 )   ( 12,5 )</div><p>Premier coefficient, comme sur la correction :</p><div class="math-formula">a = <span class="math-frac" role="math" aria-label="1 sur 2"><span>1</span><span>2</span></span> × 500 + (−<span class="math-frac" role="math" aria-label="5 sur 2"><span>5</span><span>2</span></span>) × 350 + 650 = <b>25 €/h</b></div><p>Ainsi, <b>a = 25 €/h, b = 12,50 €/h et c = 12,50 €/h</b>.</p><details class="math-details"><summary>Voir le détail des calculs</summary><div class="code gold">a = (1/2) × 500 − (5/2) × 350 + 650
+  = 250 − 875 + 650 = 25
+
+b = (3/4) × 500 − (3/2) × 350 + (1/4) × 650
+  = 375 − 525 + 162,5 = 12,5
+
+c = −(3/4) × 500 + (5/2) × 350 − (3/4) × 650
+  = −375 + 875 − 487,5 = 12,5</div><p><b>Vérification dans les trois équations :</b></p><div class="code gold">8 × 25 + 10 × 12,5 + 14 × 12,5 = 500 €
+6 × 25 + 6 × 12,5 + 10 × 12,5 = 350 €
+12 × 25 + 10 × 12,5 + 18 × 12,5 = 650 €</div></details></div>
+    </div>
+<div class="sc" id="em-exo22">
+<div class="st gold">Exercice 22 p.18 — Polynésie, juin 2018</div>
+<div class="card gold"><h3>Énoncé — production de fibres optiques</h3><p>La société produit trois types de fibres optiques à partir de silice, forme naturelle du dioxyde de silicium (SiO₂), qui entre dans la composition de nombreux minéraux. Elle produit :</p><ul><li><b>x pièces du type A</b>, dont le débit supporté vaut 1 gigabit par seconde ;</li><li><b>y pièces du type B</b>, dont le débit supporté vaut 10 gigabits par seconde ;</li><li><b>z pièces du type C</b>, dont le débit supporté vaut 100 gigabits par seconde.</li></ul><p>Pour une pièce, la masse de silice utilisée et le temps de production sont les suivants :</p><div class="table-scroll"><table class="tbl"><thead><tr><th>Type de fibre</th><th>A</th><th>B</th><th>C</th></tr></thead><tbody><tr><td>Masse de silice en kg par pièce</td><td>3</td><td>4</td><td>7</td></tr><tr><td>Temps de production en h par pièce</td><td>2</td><td>3</td><td>5</td></tr></tbody></table></div><p>La société modélise cette fabrication pour envisager différents scénarios sur une période donnée. On note <b>N</b> le nombre total de pièces produites, <b>S</b> la masse totale de silice utilisée en kg et <b>H</b> le temps total de production en heures.</p><p><b>1.</b> Justifier le fait que x, y et z vérifient le système :</p><div class="code gold">x + y + z = N
+3x + 4y + 7z = S
+2x + 3y + 5z = H</div><p><b>2.</b> On considère les matrices colonnes X et Y ci-dessous. Déterminer la matrice carrée M qui traduit le système par l’équation matricielle M × X = Y.</p><div class="code gold matrix-code">X = ( x )       Y = ( N )
+    ( y )           ( S )
+    ( z )           ( H )</div><p><b>3.</b> Calculer Y lorsque :</p><div class="code gold matrix-code">X = ( 20 )
+    ( 10 )
+    ( 30 )</div><p>Interpréter les résultats obtenus dans le contexte de l’exercice.</p><p><b>4.</b> On considère la matrice carrée :</p><div class="code gold matrix-code">P = (  1   2  −3 )
+    (  1  −3   4 )
+    ( −1   1  −1 )</div><p><b>a.</b> Calculer le produit matriciel P × M.</p><p><b>b.</b> Montrer que si M × X = Y, alors X = P × Y.</p><p><b>c.</b> Pour une période donnée, l’entreprise dispose de <b>94 kg de silice</b> et de <b>67 heures de production</b>. Elle souhaite fabriquer <b>21 pièces</b> de fibres. Combien de pièces de chaque type peut-elle fabriquer ?</p></div>
+<div class="st gold">1 — Justifier le système vérifié par x, y et z</div>
+<div class="card gold"><p>Une pièce de type A nécessite 3 kg de silice : x pièces nécessitent donc 3x kg. De même, y pièces de type B nécessitent 4y kg et z pièces de type C nécessitent 7z kg. La masse totale vaut donc <b>S = 3x + 4y + 7z</b>.</p><p>Pour le temps de production, les pièces de types A, B et C demandent respectivement 2x, 3y et 5z heures : <b>H = 2x + 3y + 5z</b>. Enfin, le nombre total de pièces est <b>N = x + y + z</b>.</p><div class="code gold">x + y + z = N
+3x + 4y + 7z = S
+2x + 3y + 5z = H</div></div>
+<div class="st gold">2 — Déterminer la matrice carrée M telle que M × X = Y</div>
+<div class="card gold"><p>On reprend les coefficients des trois équations, dans l’ordre x, y, z :</p><div class="code gold matrix-code">M = ( 1  1  1 )
+    ( 3  4  7 )
+    ( 2  3  5 )
+
+( 1  1  1 ) ( x )   ( N )
+( 3  4  7 ) ( y ) = ( S )
+( 2  3  5 ) ( z )   ( H )
+
+M × X = Y</div><p>M est une matrice carrée d’ordre 3. Chaque ligne correspond, dans l’ordre, au nombre de pièces, à la masse de silice et au temps de production.</p></div>
+<div class="st gold">3 — Calculer Y et interpréter les résultats</div>
+<div class="card gold"><div class="code gold matrix-code">X = ( 20 )
+    ( 10 )
+    ( 30 )
+
+Y = M × X = (  60 )
+            ( 310 )
+            ( 220 )</div><p>La production de <b>20 pièces de type A, 10 pièces de type B et 30 pièces de type C</b> représente <b>60 pièces</b> au total. Elle nécessite <b>310 kg de silice</b> et <b>220 heures de production</b>.</p><details class="math-details"><summary>Voir le détail des calculs</summary><div class="code gold">N = 20 + 10 + 30 = 60
+S = 3 × 20 + 4 × 10 + 7 × 30
+  = 60 + 40 + 210 = 310
+H = 2 × 20 + 3 × 10 + 5 × 30
+  = 40 + 30 + 150 = 220</div></details></div>
+<div class="st gold">4.a — Calculer le produit matriciel P × M</div>
+<div class="card gold"><div class="code gold matrix-code">P × M = ( 1  0  0 )
+        ( 0  1  0 )
+        ( 0  0  1 )
+      = I₃</div><p>Donc <b>P est la matrice inverse de M</b>. On calcule bien <b>P × M</b>, dans l’ordre demandé par l’énoncé.</p><details class="math-details"><summary>Voir le détail des calculs</summary><div class="code gold">Ligne 1 :
+1 × 1 + 2 × 3 − 3 × 2 = 1
+1 × 1 + 2 × 4 − 3 × 3 = 0
+1 × 1 + 2 × 7 − 3 × 5 = 0
+
+Ligne 2 :
+1 × 1 − 3 × 3 + 4 × 2 = 0
+1 × 1 − 3 × 4 + 4 × 3 = 1
+1 × 1 − 3 × 7 + 4 × 5 = 0
+
+Ligne 3 :
+−1 × 1 + 1 × 3 − 1 × 2 = 0
+−1 × 1 + 1 × 4 − 1 × 3 = 0
+−1 × 1 + 1 × 7 − 1 × 5 = 1</div></details></div>
+<div class="st gold">4.b — Montrer que si M × X = Y, alors X = P × Y</div>
+<div class="card gold"><p>On multiplie les deux membres <b>à gauche par P</b> :</p><div class="code gold">M × X = Y
+P × M × X = P × Y
+I₃ × X = P × Y
+X = P × Y</div><p>On utilise P × M = I₃, obtenu à la question précédente.</p></div>
+<div class="st gold">4.c — Combien de pièces de chaque type peut-elle fabriquer ?</div>
+<div class="card gold"><p>On a <b>N = 21, S = 94 et H = 67</b>. On cherche X :</p><div class="code gold matrix-code">Y = ( 21 )
+    ( 94 )
+    ( 67 )
+
+X = P × Y
+
+X = (  1   2  −3 ) ( 21 )   ( 8 )
+    (  1  −3   4 ) ( 94 ) = ( 7 )
+    ( −1   1  −1 ) ( 67 )   ( 6 )</div><p>Premier coefficient :</p><div class="code gold">x = 1 × 21 + 2 × 94 + (−3) × 67 = 8</div><p>L’entreprise peut fabriquer <b>8 pièces de type A, 7 pièces de type B et 6 pièces de type C</b>.</p><details class="math-details"><summary>Voir le détail des calculs</summary><div class="code gold">x = 21 + 188 − 201 = 8
+y = 21 − 282 + 268 = 7
+z = −21 + 94 − 67 = 6</div><p><b>Vérification :</b></p><div class="code gold">8 + 7 + 6 = 21 pièces
+3 × 8 + 4 × 7 + 7 × 6 = 94 kg
+2 × 8 + 3 × 7 + 5 × 6 = 67 heures</div></details></div>
+    </div>
+<div class="sc" id="em-exo23">
+      <div class="st gold">Exercice 23 — Nouvelle-Calédonie, 2014</div>
+      <div class="card gold">
+        <h3>Énoncé — codes des clients</h3>
+        <p>Pour permettre aux clients d’accéder à leurs factures, le service comptable attribue un code à chacun d’eux. Pour tout entier naturel n, le code du client numéro n se calcule par la formule <b>x + n·y + n²·z</b>, où x, y et z sont trois nombres à déterminer. Le client numéro 1 a pour code 12, le numéro 2 a pour code 27 et le numéro 3 a pour code 50.</p>
+        <p><b>1.</b> Écrire un système de trois équations vérifié par x, y et z.</p>
+        <p><b>2.</b> On donne les matrices X = (x ; y ; z), M = (1 1 1 ; 1 2 4 ; 1 3 9) et Y = (12 ; 27 ; 50). Le système s’écrit alors M × X = Y.</p>
+        <div class="code gold matrix-code">M = ( 1  1  1 )      Y = ( 12 )
+    ( 1  2  4 )          ( 27 )
+    ( 1  3  9 )          ( 50 )</div>
+        <p><b>a.</b> Soit P = (3 −3 1 ; −2,5 4 −1,5 ; 0,5 −1 0,5). Calculer le produit P × M.</p>
+        <p><b>b.</b> En déduire que si M × X = Y alors X = P × Y.</p>
+        <p><b>c.</b> Déterminer alors les nombres x, y et z.</p>
+      </div>
+      <div class="st gold">Corrections</div>
+      <div class="card bl">
+        <h3>1 — Mise en système</h3>
+        <p>On remplace n par 1, 2 puis 3 dans x + ny + n²z :</p>
+        <div class="code gold">Client 1 : x + y + z = 12
+Client 2 : x + 2y + 4z = 27
+Client 3 : x + 3y + 9z = 50</div>
+      </div>
+      <div class="card gold">
+        <h3>2.a — Produit P × M</h3>
+        <div class="code gold matrix-code">P × M = ( 1  0  0 )
+        ( 0  1  0 )  = I₃
+        ( 0  0  1 )</div>
+        <details class="math-details"><summary>Voir le détail des calculs</summary>
+          <div class="code gold">Ligne 1 de P (3 ; −3 ; 1) :
+  colonne 1 : 3 − 3 + 1 = 1       colonne 2 : 3 − 6 + 3 = 0       colonne 3 : 3 − 12 + 9 = 0
+Ligne 2 de P (−2,5 ; 4 ; −1,5) :
+  colonne 1 : −2,5 + 4 − 1,5 = 0  colonne 2 : −2,5 + 8 − 4,5 = 1   colonne 3 : −2,5 + 16 − 13,5 = 0
+Ligne 3 de P (0,5 ; −1 ; 0,5) :
+  colonne 1 : 0,5 − 1 + 0,5 = 0   colonne 2 : 0,5 − 2 + 1,5 = 0    colonne 3 : 0,5 − 4 + 4,5 = 1</div>
+        </details>
+        <p>Donc P × M = I₃ : <b>P est la matrice inverse de M</b>.</p>
+      </div>
+      <div class="card gold">
+        <h3>2.b — Montrer que X = P × Y</h3>
+        <p>On multiplie les deux membres à gauche par P : P × M × X = P × Y. Comme P × M = I₃, on obtient I₃ × X = P × Y, donc <b>X = P × Y</b>.</p>
+      </div>
+      <div class="card gold">
+        <h3>2.c — Valeurs de x, y et z</h3>
+        <div class="code gold matrix-code">X = P × Y = ( 3×12 − 3×27 + 1×50 )   ( 5 )
+                   ( −2,5×12 + 4×27 − 1,5×50 ) = ( 3 )
+                   ( 0,5×12 − 27 + 0,5×50 )    ( 4 )</div>
+        <p>On a donc <b>x = 5, y = 3 et z = 4</b>. Le code du client numéro n est 5 + 3n + 4n².</p>
+        <div class="code gold">Contrôle : n = 1 : 5 + 3 + 4 = 12 ✓   n = 2 : 5 + 6 + 16 = 27 ✓   n = 3 : 5 + 9 + 36 = 50 ✓</div>
+      </div>
+      <div class="source-note">Énoncé et corrigé repris du sujet de Nouvelle-Calédonie, 2014 (calcul matriciel et application), avec recalcul des résultats.</div>
+    </div>
+
+    <div class="source-note">Exercices de calcul matriciel 2e année : exercices 1 à 9, 11, 13, 17, 18, 20, 21, 22 et 23, avec calculs vérifiés.</div>
+  </main>
+  <div class="footer lesson-nav">
+<a class="lesson-nav-btn" href="cours-arithmetique.html">← Précédent</a>
+<a class="lesson-nav-btn" href="index.html">Sommaire Maths 2e</a>
+<a class="lesson-nav-btn" href="exercices-graphes.html">Suivant →</a>
+</div>
+</div>
+<script src="../../assets/js/common.js?v=20261010-1"></script>
+</body>
+</html>

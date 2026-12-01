@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+  <meta content="Cours de calcul matriciel 2e année : définitions, opérations et matrices carrées." name="description"/>
+  <title>🧮 Maths 2e — Cours : Matrices</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&amp;family=VT323&amp;family=Orbitron:wght@700;900&amp;display=swap" rel="stylesheet"/>
+  <link href="../../assets/css/style.css?v=20261117-tabs" rel="stylesheet"/>
+  <link href="../../assets/css/style-graphes.css?v=20261010-1" rel="stylesheet"/>
+  <link href="../../assets/css/style-maths-notation.css?v=20261112-1" rel="stylesheet"/>
+  <link href="../../assets/img/site-logo.svg" rel="icon" type="image/svg+xml"/>
+  <link href="../../assets/img/site-logo.svg" rel="shortcut icon"/>
+</head>
+<body data-review-id="2-maths-cours-matrices">
+<div class="container">
+  <div class="site-header">
+    <div class="bbar"></div>
+    <h1>BTS SIO — RÉVISIONS</h1>
+    <div class="sub">2E ANNÉE — MATHS — COURS — MATRICES</div>
+    <div class="tags">
+      <span class="tag tg">BTS SIO</span>
+      <span class="tag tp">2e année</span>
+      <span class="tag tli">Maths</span>
+      <span class="tag tb">Matrices</span>
+    </div>
+    <div class="prompt">C:\BTS-SIO\REVISION&gt; <span>█</span></div>
+  </div>
+
+  <div class="topnav">
+    <a class="navbtn" href="../../index.html">⌂ Accueil</a>
+    <a class="navbtn" href="index.html">🧮 Sommaire Maths 2e</a>
+    <a class="navbtn quiz" href="../../quiz.html?year=2&amp;module=maths2">🎯 Quiz Maths 2e</a>
+    <a class="navbtn" href="../../code-lab.html">&lt;/&gt; Code Lab</a>
+  </div>
+
+  <main class="page-panel gold">
+    <div class="hero">
+      <div>
+        <div class="hero-kicker">2E ANNÉE // MATHS</div>
+        <h2>Cours — Matrices</h2>
+        <p>Définitions, opérations et matrices carrées de référence, avec les exemples et les méthodes.</p>
+      </div>
+      <div class="hero-actions">
+        <button class="smallbtn" id="reviewBtn" onclick="setReviewed('2-maths-cours-matrices')">○ Marquer révisé</button>
+        <button class="smallbtn" onclick="printPage()">🖨 Imprimer</button>
+        <a class="smallbtn alt" href="../../quiz.html?year=2&amp;module=maths2">🎯 Quiz ciblé</a>
+      </div>
+    </div>
+
+    <div class="stabs stabs-scroll">
+      <button class="sb a" onclick="showSub('cm','definition',this)">Définitions</button>
+      <button class="sb" onclick="showSub('cm','operations',this)">Opérations</button>
+      <button class="sb" onclick="showSub('cm','square',this)">Matrices carrées</button>
+    </div>
+
+<div class="sc a" id="cm-definition">
+      <div class="st gold">2.1 — Définition d’une matrice</div>
+      <div class="cg">
+        <div class="card gold">
+          <h3>Matrice n × p</h3>
+          <p>Une matrice de dimension <b>n × p</b> est un tableau rectangulaire composé de <b>n lignes</b> et <b>p colonnes</b>. Le coefficient situé à la ligne <i>i</i> et à la colonne <i>j</i> se note <b>aᵢⱼ</b>.</p>
+        </div>
+        <div class="card bl">
+          <h3>Cas particuliers</h3>
+          <ul>
+            <li>p = 1 : matrice colonne.</li>
+            <li>n = 1 : matrice ligne.</li>
+            <li>n = p : matrice carrée d’ordre n.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="st gold">Exemples vérifiés</div>
+      <div class="cmp">
+        <div class="cmpc">
+          <h4 class="gold">A ∈ M₃₂, aᵢⱼ = i / j</h4>
+          <div class="code gold matrix-code">A =
+( 1   1/2 )
+( 2    1  )
+( 3   3/2 )</div>
+        </div>
+        <div class="cmpc">
+          <h4 class="gold">B ∈ M₃₂, bᵢⱼ = (i − j)²</h4>
+          <div class="code gold matrix-code">B =
+( 0   1 )
+( 1   0 )
+( 4   1 )</div>
+        </div>
+      </div>
+      <div class="cmp">
+        <div class="cmpc">
+          <h4 class="gold">C ∈ M₂₂, cᵢⱼ = i + j − 1</h4>
+          <div class="code gold matrix-code">C =
+( 1   2 )
+( 2   3 )</div>
+        </div>
+        <div class="cmpc">
+          <h4 class="gold">Lecture d’un coefficient</h4>
+          <p>Dans A, <b>a₃₂ = 3/2</b> : troisième ligne, deuxième colonne.</p>
+        </div>
+      </div>
+    </div>
+<div class="sc" id="cm-operations">
+      <div class="st gold">2.2.1 — Addition</div>
+      <div class="alert agold"><strong>Condition :</strong> deux matrices peuvent être additionnées uniquement si elles ont exactement la même dimension.</div>
+      <div class="code gold matrix-code">A + B =
+( 1   3/2 )
+( 3    1  )
+( 7   5/2 )</div>
+      <div class="cg">
+        <div class="card gold"><h3>Commutativité</h3><p>A + B = B + A</p></div>
+        <div class="card gold"><h3>Associativité</h3><p>(A + B) + C = A + (B + C)</p></div>
+        <div class="card gold"><h3>Matrice nulle</h3><p>A + Oₙₚ = A</p></div>
+        <div class="card gold"><h3>Matrice opposée</h3><p>A + (−A) = Oₙₚ</p></div>
+      </div>
+      <div class="code gold matrix-code">−A =
+( −1   −1/2 )
+( −2    −1  )
+( −3   −3/2 )</div>
+
+      <div class="st gold">2.2.2 — Multiplication par un réel</div>
+      <p>Pour un réel k, chaque coefficient de A est multiplié par k. La dimension ne change pas.</p>
+      <div class="cmp">
+        <div class="cmpc"><h4 class="gold">2A</h4><div class="code gold matrix-code">( 2   1 )
+( 4   2 )
+( 6   3 )</div></div>
+        <div class="cmpc"><h4 class="gold">−3B</h4><div class="code gold matrix-code">(  0  −3 )
+( −3   0 )
+(−12  −3 )</div></div>
+      </div>
+
+      <div class="st gold">2.2.3 — Multiplication de deux matrices</div>
+      <div class="alert abl"><strong>Condition :</strong> si A est de dimension n × m et B de dimension m × p, alors A × B existe et sa dimension est n × p.</div>
+      <div class="code gold">αᵢⱼ = Σₖ₌₁ᵐ aᵢₖ × bₖⱼ</div>
+      <ul>
+        <li>La multiplication matricielle n’est généralement pas commutative : A × B ≠ B × A.</li>
+        <li>Elle est associative : (A × B) × C = A × (B × C).</li>
+        <li>Elle est distributive par rapport à l’addition.</li>
+      </ul>
+      <div class="code gold matrix-code">A × C =
+( 2   7/2  )
+( 4    7   )
+( 6   21/2 )</div>
+    </div>
+<div class="sc" id="cm-square">
+      <div class="st gold">2.4 — Matrices carrées de référence</div>
+
+      <div class="st gold">2.4.1 — La matrice identité</div>
+      <div class="card gold">
+        <h3>Définition</h3>
+        <p>Pour un entier naturel non nul <b>n</b>, la matrice identité d’ordre <b>n</b>, notée <b>Iₙ</b>, est la matrice carrée dont les coefficients vérifient :</p>
+        <div class="code gold">aᵢⱼ = 1 si i = j
+aᵢⱼ = 0 si i ≠ j</div>
+        <p>Autrement dit, les coefficients de la diagonale principale valent <b>1</b> et tous les autres valent <b>0</b>.</p>
+      </div>
+
+      <div class="st gold">Exemples de matrices identité</div>
+      <div class="cg">
+        <div class="card gold">
+          <h3>I₂</h3>
+          <div class="code gold matrix-code">I₂ =
+( 1  0 )
+( 0  1 )</div>
+        </div>
+        <div class="card gold">
+          <h3>I₃</h3>
+          <div class="code gold matrix-code">I₃ =
+( 1  0  0 )
+( 0  1  0 )
+( 0  0  1 )</div>
+        </div>
+        <div class="card gold">
+          <h3>I₄</h3>
+          <div class="code gold matrix-code">I₄ =
+( 1  0  0  0 )
+( 0  1  0  0 )
+( 0  0  1  0 )
+( 0  0  0  1 )</div>
+        </div>
+      </div>
+
+      <div class="alert agold">
+        <strong>Théorème — élément neutre :</strong> si A ∈ Mₙₚ, alors <b>A × Iₚ = A</b> et <b>Iₙ × A = A</b>.
+      </div>
+
+      <div class="st gold">Exemple avec A ∈ M₃₂</div>
+      <div class="alert aa">
+        <strong>Dimensions :</strong> comme A possède 3 lignes et 2 colonnes, les produits compatibles sont <b>A × I₂</b> et <b>I₃ × A</b>.
+      </div>
+      <div class="cmp">
+        <div class="cmpc">
+          <h4 class="gold">Matrice A</h4>
+          <div class="code gold matrix-code">A =
+( 1    1  )
+( 1   1/2 )
+( 1   1/3 )</div>
+        </div>
+        <div class="cmpc">
+          <h4 class="gold">Produit à droite</h4>
+          <div class="code gold matrix-code">A × I₂ =
+( 1    1  )
+( 1   1/2 )
+( 1   1/3 )
+= A</div>
+        </div>
+        <div class="cmpc">
+          <h4 class="gold">Produit à gauche</h4>
+          <div class="code gold matrix-code">I₃ × A =
+( 1    1  )
+( 1   1/2 )
+( 1   1/3 )
+= A</div>
+        </div>
+      </div>
+
+      <div class="st gold">2.4.2 — Les matrices puissances</div>
+      <div class="card gold">
+        <h3>Définition</h3>
+        <p>Si <b>A ∈ Mₙₙ</b> est une matrice carrée d’ordre n et si <b>p ∈ ℕ*</b>, alors :</p>
+        <div class="code gold">Aᵖ = A × A × … × A   (p facteurs)
+A⁰ = Iₙ</div>
+        <p>La puissance d’une matrice est donc obtenue par des <b>produits matriciels successifs</b>.</p>
+      </div>
+
+      <div class="st gold">Exemple avec D</div>
+      <div class="cmp">
+        <div class="cmpc">
+          <h4 class="gold">Matrice de départ</h4>
+          <div class="code gold matrix-code">D =
+( −1   1 )
+(  1   1 )</div>
+        </div>
+        <div class="cmpc">
+          <h4 class="gold">D² = D × D</h4>
+          <div class="code gold matrix-code">D² =
+( 2  0 )
+( 0  2 )</div>
+        </div>
+        <div class="cmpc">
+          <h4 class="gold">D³ = D² × D</h4>
+          <div class="code gold matrix-code">D³ =
+( −2   2 )
+(  2   2 )</div>
+        </div>
+      </div>
+
+      <div class="alert ar">
+        <strong>Attention :</strong> élever une matrice à une puissance ne signifie pas élever séparément chacun de ses coefficients. Par exemple, D² n’est pas la matrice obtenue en calculant (−1)², 1², 1² et 1² coefficient par coefficient : <b>D² = ((2,0),(0,2))</b>.
+      </div>
+
+      <div class="st gold">2.4.3 — Les matrices inversibles</div>
+      <div class="card gold">
+        <h3>Définition</h3>
+        <p>Soit <b>A ∈ Mₙₙ</b> une matrice carrée d’ordre n. S’il existe une matrice carrée <b>B</b> d’ordre n telle que <b>A × B = Iₙ</b> ou <b>B × A = Iₙ</b>, alors A est dite <b>inversible</b> et B est la matrice inverse de A.</p>
+        <div class="code gold">A⁻¹ = B</div>
+      </div>
+      <div class="alert aa">
+        <strong>Limite du programme :</strong> l’exemple ci-dessous utilise un cas particulier. La méthode générale de calcul d’une matrice inverse est hors programme dans ce cours.
+      </div>
+
+      <div class="st gold">Exemple — inverse de la matrice D</div>
+      <div class="cmp">
+        <div class="cmpc">
+          <h4 class="gold">Résultat déjà obtenu</h4>
+          <div class="code gold matrix-code">D =
+( −1   1 )
+(  1   1 )
+
+D² =
+( 2  0 )
+( 0  2 )
+= 2I₂</div>
+        </div>
+        <div class="cmpc">
+          <h4 class="gold">Déduction</h4>
+          <div class="code gold">D × D = 2I₂
+D × (1/2 D) = I₂
+
+Donc D⁻¹ = 1/2 D</div>
+        </div>
+        <div class="cmpc">
+          <h4 class="gold">Matrice inverse</h4>
+          <div class="code gold matrix-code">D⁻¹ =
+( −1/2   1/2 )
+(  1/2   1/2 )</div>
+        </div>
+      </div>
+      <div class="alert ag"><strong>À retenir :</strong> pour vérifier qu’une matrice B est l’inverse de A, il suffit ici de vérifier que leur produit donne la matrice identité de même ordre.</div>
+    </div>
+
+    <div class="source-note">Calcul matriciel 2e année : définitions, opérations, matrices carrées de référence et matrices inversibles. Les résultats numériques ont été vérifiés par recalcul.</div>
+  </main>
+  <div class="footer lesson-nav">
+<a class="lesson-nav-btn" href="index.html">← Précédent</a>
+<a class="lesson-nav-btn" href="index.html">Sommaire Maths 2e</a>
+<a class="lesson-nav-btn" href="cours-graphes.html">Suivant →</a>
+</div>
+</div>
+<script src="../../assets/js/common.js?v=20261010-1"></script>
+</body>
+</html>

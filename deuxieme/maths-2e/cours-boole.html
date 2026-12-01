@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+  <meta content="Cours sur l’algèbre de Boole : définition, propriétés et preuves des théorèmes de base." name="description"/>
+  <title>🧮 Maths 2e — Cours : Algèbre de Boole</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&amp;family=VT323&amp;family=Orbitron:wght@700;900&amp;display=swap" rel="stylesheet"/>
+  <link href="../../assets/css/style.css?v=20261117-tabs" rel="stylesheet"/>
+  <link href="../../assets/css/style-graphes.css?v=20261010-1" rel="stylesheet"/>
+  <link href="../../assets/css/style-maths-notation.css?v=20261112-1" rel="stylesheet"/>
+  <link href="../../assets/img/site-logo.svg" rel="icon" type="image/svg+xml"/>
+  <link href="../../assets/img/site-logo.svg" rel="shortcut icon"/>
+</head>
+<body data-review-id="2-maths-cours-boole">
+<div class="container">
+  <div class="site-header">
+    <div class="bbar"></div>
+    <h1>BTS SIO — RÉVISIONS</h1>
+    <div class="sub">2E ANNÉE — MATHS — COURS — ALGÈBRE DE BOOLE</div>
+    <div class="tags">
+      <span class="tag tg">BTS SIO</span>
+      <span class="tag tp">2e année</span>
+      <span class="tag tli">Maths</span>
+      <span class="tag tgold">Algèbre de Boole</span>
+    </div>
+    <div class="prompt">C:\BTS-SIO\REVISION&gt; <span>█</span></div>
+  </div>
+
+  <div class="topnav">
+    <a class="navbtn" href="../../index.html">⌂ Accueil</a>
+    <a class="navbtn" href="index.html">🧮 Sommaire Maths 2e</a>
+    <a class="navbtn quiz" href="../../quiz.html?year=2&amp;module=maths2">🎯 Quiz Maths 2e</a>
+    <a class="navbtn" href="../../code-lab.html">&lt;/&gt; Code Lab</a>
+  </div>
+
+  <main class="page-panel gold">
+    <div class="hero">
+      <div>
+        <div class="hero-kicker">2E ANNÉE // MATHS</div>
+        <h2>Cours — Algèbre de Boole</h2>
+        <p>Définition, propriétés et preuves des théorèmes de base.</p>
+      </div>
+      <div class="hero-actions">
+        <button class="smallbtn" id="reviewBtn" onclick="setReviewed('2-maths-cours-boole')">○ Marquer révisé</button>
+        <button class="smallbtn" onclick="printPage()">🖨 Imprimer</button>
+        <a class="smallbtn alt" href="../../quiz.html?year=2&amp;module=maths2">🎯 Quiz ciblé</a>
+      </div>
+    </div>
+
+
+<div class="sc a" id="cb-boole">
+      <div class="st gold">Algèbre de Boole — définition et propriétés</div>
+      <div class="card gold">
+        <h3>Définition</h3>
+        <p>Un ensemble <b>B</b> non vide, muni de deux lois de composition interne notées <b>+</b> et <b>•</b>, d’une application <b>a ↦ ā</b> de B dans B, et de deux éléments particuliers notés <b>0</b> et <b>1</b>, est une <b>algèbre de Boole</b> si et seulement si les huit propriétés suivantes sont vérifiées :</p>
+      </div>
+      <div class="cg">
+        <div class="card gold"><h3>1 — Commutativité de +</h3><p>∀(a, b) ∈ B² : a + b = b + a</p></div>
+        <div class="card gold"><h3>2 — Commutativité de •</h3><p>∀(a, b) ∈ B² : a • b = b • a</p></div>
+        <div class="card gold"><h3>3 — 0 neutre pour +</h3><p>∀a ∈ B : 0 + a = a</p></div>
+        <div class="card gold"><h3>4 — 1 neutre pour •</h3><p>∀a ∈ B : 1 • a = a</p></div>
+        <div class="card gold"><h3>5 — • distributif par rapport à +</h3><p>∀(a, b, c) ∈ B³ : a • (b + c) = a • b + a • c</p></div>
+        <div class="card gold"><h3>6 — + distributif par rapport à •</h3><p>∀(a, b, c) ∈ B³ : a + b • c = (a + b) • (a + c)</p></div>
+        <div class="card gold"><h3>7 — Tiers exclu</h3><p>∀a ∈ B, il existe un unique ā tel que : a + ā = 1</p></div>
+        <div class="card gold"><h3>8 — Non-contradiction</h3><p>∀a ∈ B, il existe un unique ā tel que : a • ā = 0</p></div>
+      </div>
+
+      <div class="st gold">Exemple</div>
+      <div class="card bl">
+        <h3>L’ensemble des propositions</h3>
+        <p>L’ensemble des propositions, muni des connecteurs binaires <b>∨</b> et <b>∧</b> et du connecteur négation <b>P ↦ P̄</b>, avec les propositions <b>V</b> et <b>F</b>, est une algèbre de Boole.</p>
+      </div>
+
+      <div class="st gold">Théorème d’associativité</div>
+      <div class="alert agold">
+        <strong>Théorème — associativité :</strong> ∀(a, b, c) ∈ B³ : <b>(a + b) + c = a + (b + c)</b> et <b>(a • b) • c = a • (b • c)</b>. La démonstration ne figure pas dans le cours.
+      </div>
+
+      <div class="st gold">Théorème d’idempotence</div>
+      <div class="alert agold">
+        <strong>Théorème — idempotence :</strong> ∀a ∈ B : <b>a + a = a</b> et <b>a • a = a</b>.
+      </div>
+      <p>Dans les tableaux ci-dessous, les numéros renvoient aux propriétés 1 à 8 de la définition.</p>
+
+      <div class="st gold">Preuve de a + a = a</div>
+      <div class="table-scroll"><table class="tbl gold">
+        <thead><tr><th scope="col">Égalité</th><th scope="col">Justification</th></tr></thead>
+        <tbody>
+          <tr><td>a = a + 0</td><td>(1) puis (3) : a + 0 = 0 + a = a</td></tr>
+          <tr><td>= a + a • ā</td><td>(8) : a • ā = 0, on remplace 0 par a • ā</td></tr>
+          <tr><td>= (a + a) • (a + ā)</td><td>(6) : + distributif par rapport à •</td></tr>
+          <tr><td>= (a + a) • 1</td><td>(7) : a + ā = 1</td></tr>
+          <tr><td>= a + a</td><td>(2) puis (4) : x • 1 = 1 • x = x</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="st gold">Preuve de a • a = a</div>
+      <div class="table-scroll"><table class="tbl gold">
+        <thead><tr><th scope="col">Égalité</th><th scope="col">Justification</th></tr></thead>
+        <tbody>
+          <tr><td>a = a • 1</td><td>(2) puis (4) : a • 1 = 1 • a = a</td></tr>
+          <tr><td>= a • (a + ā)</td><td>(7) : on remplace 1 par a + ā</td></tr>
+          <tr><td>= a • a + a • ā</td><td>(5) : • distributif par rapport à +</td></tr>
+          <tr><td>= a • a + 0</td><td>(8) : a • ā = 0</td></tr>
+          <tr><td>= a • a</td><td>(1) puis (3) : a • a + 0 = 0 + a • a = a • a</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="st gold">Théorème de l’élément absorbant</div>
+      <div class="alert agold">
+        <strong>Théorème — élément absorbant :</strong> ∀a ∈ B : <b>a + 1 = 1</b> et <b>a • 0 = 0</b>.
+      </div>
+
+      <div class="st gold">Preuve de a + 1 = 1</div>
+      <div class="table-scroll"><table class="tbl gold">
+        <thead><tr><th scope="col">Égalité</th><th scope="col">Justification</th></tr></thead>
+        <tbody>
+          <tr><td>a + 1 = a + (a + ā)</td><td>(7) : on remplace 1 par a + ā</td></tr>
+          <tr><td>= (a + a) + ā</td><td>Associativité de +</td></tr>
+          <tr><td>= a + ā</td><td>Idempotence : a + a = a</td></tr>
+          <tr><td>= 1</td><td>(7) : a + ā = 1</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="st gold">Preuve de a • 0 = 0</div>
+      <div class="table-scroll"><table class="tbl gold">
+        <thead><tr><th scope="col">Égalité</th><th scope="col">Justification</th></tr></thead>
+        <tbody>
+          <tr><td>a • 0 = a • (a • ā)</td><td>(8) : on remplace 0 par a • ā</td></tr>
+          <tr><td>= (a • a) • ā</td><td>Associativité de •</td></tr>
+          <tr><td>= a • ā</td><td>Idempotence : a • a = a</td></tr>
+          <tr><td>= 0</td><td>(8) : a • ā = 0</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="st gold">Théorème d’absorption</div>
+      <div class="alert agold">
+        <strong>Théorème — absorption :</strong> ∀(a, b) ∈ B² : <b>a + a • b = a</b> et <b>a • (a + b) = a</b>.
+      </div>
+
+      <div class="st gold">Preuve de a + a • b = a</div>
+      <div class="table-scroll"><table class="tbl gold">
+        <thead><tr><th scope="col">Égalité</th><th scope="col">Justification</th></tr></thead>
+        <tbody>
+          <tr><td>a + a • b = a • 1 + a • b</td><td>(2) puis (4) : a = a • 1</td></tr>
+          <tr><td>= a • (1 + b)</td><td>(5) lue de droite à gauche : a • 1 + a • b = a • (1 + b)</td></tr>
+          <tr><td>= a • 1</td><td>(1) : 1 + b = b + 1, puis élément absorbant : b + 1 = 1</td></tr>
+          <tr><td>= a</td><td>(2) puis (4) : a • 1 = 1 • a = a</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="st gold">Preuve de a • (a + b) = a</div>
+      <div class="table-scroll"><table class="tbl gold">
+        <thead><tr><th scope="col">Égalité</th><th scope="col">Justification</th></tr></thead>
+        <tbody>
+          <tr><td>a • (a + b) = a • a + a • b</td><td>(5) : • distributif par rapport à +</td></tr>
+          <tr><td>= a + a • b</td><td>Idempotence : a • a = a</td></tr>
+          <tr><td>= a</td><td>Première partie de l’absorption : a + a • b = a</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="source-note">Algèbre de Boole : définition, propriétés, théorèmes d’associativité, d’idempotence, de l’élément absorbant et d’absorption, avec leurs preuves.</div>
+  </main>
+  <div class="footer lesson-nav">
+<a class="lesson-nav-btn" href="cours-graphes.html">← Précédent</a>
+<a class="lesson-nav-btn" href="index.html">Sommaire Maths 2e</a>
+<a class="lesson-nav-btn" href="cours-karnaugh.html">Suivant →</a>
+</div>
+</div>
+<script src="../../assets/js/common.js?v=20261010-1"></script>
+</body>
+</html>

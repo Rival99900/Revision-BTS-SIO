@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+  <meta content="Exercices 1 à 5 sur les graphes orientés." name="description"/>
+  <title>🧮 Maths 2e — Exercices : Graphes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&amp;family=VT323&amp;family=Orbitron:wght@700;900&amp;display=swap" rel="stylesheet"/>
+  <link href="../../assets/css/style.css?v=20261117-tabs" rel="stylesheet"/>
+  <link href="../../assets/css/style-graphes.css?v=20261010-1" rel="stylesheet"/>
+  <link href="../../assets/css/style-maths-notation.css?v=20261112-1" rel="stylesheet"/>
+  <link href="../../assets/img/site-logo.svg" rel="icon" type="image/svg+xml"/>
+  <link href="../../assets/img/site-logo.svg" rel="shortcut icon"/>
+</head>
+<body data-review-id="2-maths-exercices-graphes">
+<div class="container">
+  <div class="site-header">
+    <div class="bbar"></div>
+    <h1>BTS SIO — RÉVISIONS</h1>
+    <div class="sub">2E ANNÉE — MATHS — EXERCICES — GRAPHES</div>
+    <div class="tags">
+      <span class="tag tg">BTS SIO</span>
+      <span class="tag tp">2e année</span>
+      <span class="tag tli">Maths</span>
+      <span class="tag ta">Exercices graphes</span>
+    </div>
+    <div class="prompt">C:\BTS-SIO\REVISION&gt; <span>█</span></div>
+  </div>
+
+  <div class="topnav">
+    <a class="navbtn" href="../../index.html">⌂ Accueil</a>
+    <a class="navbtn" href="index.html">🧮 Sommaire Maths 2e</a>
+    <a class="navbtn quiz" href="../../quiz.html?year=2&amp;module=maths2">🎯 Quiz Maths 2e</a>
+    <a class="navbtn" href="../../code-lab.html">&lt;/&gt; Code Lab</a>
+  </div>
+
+  <main class="page-panel gold">
+    <div class="hero">
+      <div>
+        <div class="hero-kicker">2E ANNÉE // MATHS</div>
+        <h2>Exercices — Graphes orientés</h2>
+        <p>Exercices 1 à 5 sur les graphes orientés.</p>
+      </div>
+      <div class="hero-actions">
+        <button class="smallbtn" id="reviewBtn" onclick="setReviewed('2-maths-exercices-graphes')">○ Marquer révisé</button>
+        <button class="smallbtn" onclick="printPage()">🖨 Imprimer</button>
+        <a class="smallbtn alt" href="../../quiz.html?year=2&amp;module=maths2">🎯 Quiz ciblé</a>
+      </div>
+    </div>
+
+    <div class="section-stepper" data-prefix="eg" data-sections="graph-exercises,exo-g1,exo-g2,exo-g3,exo-g4,exo-g5">
+      <button class="smallbtn step-prev" onclick="stepSection(this,-1)" type="button">← Précédent</button>
+      <span aria-live="polite" class="step-status">1 / 6</span>
+      <button class="smallbtn alt step-next" onclick="stepSection(this,1)" type="button">Suivant →</button>
+    </div>
+<div class="sc graphes-scope a" id="eg-graph-exercises">
+      <div class="st gold">Exercices graphes — accès rapide</div>
+      <p class="exercise-intro">Les exercices sur les graphes orientés sont regroupés dans cet onglet, séparés des exercices de matrices.</p>
+      <div class="chapter-grid math-exercise-grid">
+        <a class="chapter-card" href="#eg-exo-g1" onclick="event.preventDefault(); showSub('eg','exo-g1');">
+          <span class="chapter-num">Ch. 3 · p.23</span>
+          <h3>Graphe à cinq sommets</h3>
+          <p>Représentation, chemins de longueur 2 à 5, chemin hamiltonien et fermeture transitive.</p>
+          <span class="module-link">Ouvrir l’exercice →</span>
+        </a>
+        <a class="chapter-card" href="#eg-exo-g2" onclick="event.preventDefault(); showSub('eg','exo-g2');">
+          <span class="chapter-num">Sujet · Ex. 2</span>
+          <h3>Jeu pour téléphone — étapes A à D</h3>
+          <p>Matrice d’adjacence, chemins de longueur 2 à 4, chemin hamiltonien, fermeture transitive et interprétation.</p>
+          <span class="module-link">Ouvrir l’exercice →</span>
+        </a>
+        <a class="chapter-card" href="#eg-exo-g3" onclick="event.preventDefault(); showSub('eg','exo-g3');">
+          <span class="chapter-num">Sujet · Ex. 3</span>
+          <h3>Maintenance réseau — étapes A à E</h3>
+          <p>Graphe des successeurs, puissances de M jusqu’à M⁵, circuits de longueur 4, chemin hamiltonien et fermeture transitive.</p>
+          <span class="module-link">Ouvrir l’exercice →</span>
+        </a>
+        <a class="chapter-card" href="#eg-exo-g4" onclick="event.preventDefault(); showSub('eg','exo-g4');">
+          <span class="chapter-num">Sujet · Ex. 4</span>
+          <h3>Site internet — pages P1 à P5</h3>
+          <p>Matrice d’adjacence, chemins de longueur 2, fermeture transitive et pages accessibles depuis toutes les autres.</p>
+          <span class="module-link">Ouvrir l’exercice →</span>
+        </a>
+        <a class="chapter-card" href="#eg-exo-g5" onclick="event.preventDefault(); showSub('eg','exo-g5');">
+          <span class="chapter-num">Ch. 3 · p.25</span>
+          <h3>Graphe des victoires — Polynésie 2017</h3>
+          <p>Matrice d’adjacence, coefficient inconnu de M⁴, chemins vers E, fermeture transitive, circuit et chemin hamiltonien.</p>
+          <span class="module-link">Ouvrir l’exercice →</span>
+        </a>
+      </div>
+    </div>
+<div class="sc graphes-scope" id="eg-exo-g1">
+      <div class="st gold">Exercice 1 p.23 — graphe à cinq sommets</div>
+      <div class="card gold">
+        <h3>Énoncé</h3>
+        <p>On considère la matrice d’adjacence M d’un graphe G à cinq sommets (ordre A, B, C, D, E). On admet les puissances suivantes :</p>
+        <div class="cmp">
+          <div class="cmpc"><h4 class="gold">M</h4><div class="mx" style="--cols:5"><span>0</span><span>1</span><span>0</span><span>1</span><span>1</span><span>0</span><span>0</span><span>1</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span>1</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span></div></div>
+          <div class="cmpc"><h4 class="gold">M²</h4><div class="mx" style="--cols:5"><span>0</span><span>1</span><span>1</span><span>0</span><span>2</span><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span></div></div>
+        </div>
+        <div class="cmp">
+          <div class="cmpc"><h4 class="gold">M³</h4><div class="mx" style="--cols:5"><span>0</span><span>0</span><span>1</span><span>0</span><span>2</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span></div></div>
+          <div class="cmpc"><h4 class="gold">M⁴</h4><div class="mx" style="--cols:5"><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span></div></div>
+        </div>
+        <div class="cmp">
+          <div class="cmpc"><h4 class="gold">M⁵</h4><div class="mx" style="--cols:5"><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span></div><p>M⁵ est la matrice nulle, donc toutes les puissances suivantes sont nulles aussi.</p></div>
+        </div>
+        <ol>
+          <li>Donner une représentation géométrique du graphe G.</li>
+          <li>Combien de chemins de longueur 2 comporte ce graphe ?</li>
+          <li>(a) Combien de chemins de longueur 3 ont pour origine A ? (b) Combien ont pour extrémité finale B ?</li>
+          <li>(a) Combien de circuits de longueur 4 existe-t-il ? (b) Existe-t-il un chemin hamiltonien ? Si oui, en indiquer un.</li>
+          <li>Combien de chemins d’origine B et de longueur au plus égale à 5 existe-t-il ? Les citer.</li>
+          <li>(a) Déterminer M + M² + M³ + M⁴ + M⁵, puis en déduire M̂. (b) Compléter Ĝ d’une autre couleur. (c) Combien d’arcs supplémentaires Ĝ possède-t-il par rapport à G ?</li>
+        </ol>
+      </div>
+
+      <div class="st gold">Corrections</div>
+      <div class="cg">
+        <div class="card bl">
+          <h3>1 — Représentation géométrique</h3>
+          <figure class="graphes-figure">
+            <svg class="graphes-svg" viewBox="0 0 460 360" role="img" aria-labelledby="ex1-title ex1-desc">
+            <title id="ex1-title">Graphe de l’exercice 1 p.23 : sommets A, B, C, D et E</title>
+            <desc id="ex1-desc">Huit arcs : A vers B, D et E ; B vers C et E ; C vers E ; D vers B et E.</desc>
+            <defs><marker id="ex1-arrow" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M 0 0 L 8 4 L 0 8 Z"/></marker></defs>
+            <g class="graphes-arcs" marker-end="url(#ex1-arrow)">
+              <path data-from="A" data-to="B" d="M 102.0 60.0 L 308.0 60.0"/>
+              <path data-from="A" data-to="D" d="M 91.7 78.7 L 218.3 281.3"/>
+              <path data-from="A" data-to="E" d="M 79.0 82.0 L 71.0 268.0"/>
+              <path data-from="B" data-to="C" d="M 340.4 79.4 L 389.6 170.6"/>
+              <path data-from="B" data-to="E" d="M 313.5 74.6 L 86.5 275.4"/>
+              <path data-from="C" data-to="E" d="M 378.9 196.4 L 91.1 283.6"/>
+              <path data-from="D" data-to="B" d="M 238.5 279.7 L 321.5 80.3"/>
+              <path data-from="D" data-to="E" d="M 208.0 298.6 L 92.0 291.4"/>
+            </g>
+            <g class="graphes-nodes">
+              <circle cx="80" cy="60" r="22"/><text x="80" y="60">A</text>
+              <circle cx="330" cy="60" r="22"/><text x="330" y="60">B</text>
+              <circle cx="400" cy="190" r="22"/><text x="400" y="190">C</text>
+              <circle cx="230" cy="300" r="22"/><text x="230" y="300">D</text>
+              <circle cx="70" cy="290" r="22"/><text x="70" y="290">E</text>
+            </g></svg>
+            <figcaption>Graphe construit à partir de la matrice M : huit arcs.</figcaption>
+          </figure>
+          <p class="graphes-formula">Arcs : (A, B) (A, D) (A, E) (B, C) (B, E) (C, E) (D, B) (D, E)</p>
+        </div>
+        <div class="card am">
+          <h3>2 — Chemins de longueur 2</h3>
+          <p>La somme des coefficients de M² vaut 4 (ligne A) + 1 (ligne B) + 0 (ligne C) + 2 (ligne D) = <b>7</b>. Il y a donc <b>7 chemins de longueur 2</b>.</p>
+        </div>
+        <div class="card gold">
+          <h3>3 — Chemins de longueur 3</h3>
+          <p><b>(a)</b> Ligne A de M³ : 0 + 0 + 1 + 0 + 2 = <b>3</b> chemins d’origine A, à savoir <b>A → B → C → E</b>, <b>A → D → B → C</b> et <b>A → D → B → E</b>.</p>
+          <div class="mx" style="--cols:5"><span class="hl">0</span><span class="hl">0</span><span class="hl">1</span><span class="hl">0</span><span class="hl">2</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span></div>
+          <p><b>(b)</b> Colonne B de M³ (en surbrillance) : 0 + 0 + 0 + 0 + 0 = <b>0</b>. Aucun chemin de longueur 3 n’a pour extrémité B.</p>
+          <div class="mx" style="--cols:5"><span>0</span><span class="hl">0</span><span>1</span><span>0</span><span>2</span><span>0</span><span class="hl">0</span><span>0</span><span>0</span><span>0</span><span>0</span><span class="hl">0</span><span>0</span><span>0</span><span>0</span><span>0</span><span class="hl">0</span><span>0</span><span>0</span><span>1</span><span>0</span><span class="hl">0</span><span>0</span><span>0</span><span>0</span></div>
+        </div>
+        <div class="card bl">
+          <h3>4 — Circuits et chemin hamiltonien</h3>
+          <p><b>(a)</b> La diagonale de M⁴ (en surbrillance) ne contient que des 0 : il n’existe <b>aucun circuit de longueur 4</b>.</p>
+          <div class="mx" style="--cols:5"><span class="hl">0</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span class="hl">0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span class="hl">0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span class="hl">0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span class="hl">0</span></div>
+          <p><b>(b)</b> Oui : <b>A → D → B → C → E</b> passe une fois et une seule par chacun des cinq sommets. Il est de longueur 4 = n − 1.</p>
+        </div>
+        <div class="card am">
+          <h3>5 — Chemins d’origine B de longueur au plus 5</h3>
+          <p>On additionne les coefficients de la deuxième ligne de M, M², M³, M⁴ et M⁵ : 2 + 1 + 0 + 0 + 0 = <b>3</b>.</p>
+          <p>Ces chemins sont <b>B → C</b>, <b>B → E</b> et <b>B → C → E</b>.</p>
+        </div>
+        <div class="card gold">
+          <h3>6 — Fermeture transitive</h3>
+          <p><b>(a)</b> Somme des puissances :</p>
+          <div class="mxline"><span class="mxlabel">M + M² + M³ + M⁴ + M⁵ =</span><div class="mx" style="--cols:5"><span>0</span><span>2</span><span>2</span><span>1</span><span>6</span><span>0</span><span>0</span><span>1</span><span>0</span><span>2</span><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span>1</span><span>1</span><span>0</span><span>3</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span></div></div>
+          <p>En remplaçant tout coefficient non nul par 1 :</p>
+          <div class="mxline"><span class="mxlabel">M̂ =</span><div class="mx" style="--cols:5"><span>0</span><span>1</span><span>1</span><span>1</span><span>1</span><span>0</span><span>0</span><span>1</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span>1</span><span>1</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span></div></div>
+          <p><b>(b)</b> Dans Ĝ, il faut ajouter les arcs (A, C) et (D, C) : ils correspondent aux chemins A → B → C et D → B → C.</p>
+          <p><b>(c)</b> La somme des coefficients de M vaut 8 et celle de M̂ vaut 10 : <b>Ĝ possède 2 arcs supplémentaires</b>.</p>
+        </div>
+      </div>
+      <div class="source-note">Exercice 1 p.23 du cours « Les graphes orientés ». Réponses recalculées.</div>
+    </div>
+<div class="sc graphes-scope" id="eg-exo-g2">
+      <div class="st gold">Exercice 2 — jeu pour téléphone portable (Nouvelle-Calédonie, novembre 2014)</div>
+      <div class="card gold">
+        <h3>Énoncé</h3>
+        <p>Un étudiant en BTS SIO a développé un jeu pour téléphone portable comprenant quatre étapes, notées A, B, C et D. Le joueur commence à l’étape A, puis passe à une autre étape selon l’indice découvert. Les passages possibles sont donnés par le graphe orienté G.</p>
+        <ol>
+          <li>Donner la matrice d’adjacence M de ce graphe, en considérant les sommets dans l’ordre A, B, C, D.</li>
+          <li><p>On donne M² :</p><div class="cmp"><div class="cmpc"><h4 class="gold">M²</h4><div class="mx" style="--cols:5"><span class="mh"></span><span class="mh">A</span><span class="mh">B</span><span class="mh">C</span><span class="mh">D</span><span class="mh">A</span><span>0</span><span>1</span><span>0</span><span>1</span><span class="mh">B</span><span>0</span><span>0</span><span>0</span><span>0</span><span class="mh">C</span><span>0</span><span>0</span><span>0</span><span>1</span><span class="mh">D</span><span>0</span><span>0</span><span>0</span><span>0</span></div></div></div><p>(a) Citer tous les chemins de longueur 2. (b) Déterminer M⁴ à la calculatrice et interpréter le résultat dans le contexte du jeu.</p></li>
+          <li>Existe-t-il un chemin hamiltonien ? Si oui, le donner.</li>
+          <li>On note M[n] la n-ième puissance booléenne de M, et ⊕ l’addition booléenne. (a) Déterminer M̂ = M ⊕ M[2] ⊕ M[3] ⊕ M[4]. (b) Représenter le graphe Ĝ dont la matrice d’adjacence est M̂. (c) Interpréter dans le contexte du jeu la dernière ligne de M̂.</li>
+        </ol>
+      </div>
+      <div class="st gold">Corrections</div>
+      <div class="cg">
+        <div class="card bl">
+          <h3>1 — Matrice d’adjacence</h3>
+          <p>On lit les successeurs de chaque sommet, ligne par ligne : Γ⁺(A) = {B ; C ; D}, Γ⁺(B) = {D}, Γ⁺(C) = {B}, Γ⁺(D) = ∅.</p>
+          <div class="mx" style="--cols:5"><span class="mh"></span><span class="mh">A</span><span class="mh">B</span><span class="mh">C</span><span class="mh">D</span><span class="mh">A</span><span>0</span><span>1</span><span>1</span><span>1</span><span class="mh">B</span><span>0</span><span>0</span><span>0</span><span>1</span><span class="mh">C</span><span>0</span><span>1</span><span>0</span><span>0</span><span class="mh">D</span><span>0</span><span>0</span><span>0</span><span>0</span></div>
+        </div>
+        <div class="card am">
+          <h3>2.a — Chemins de longueur 2</h3>
+          <p>La somme des coefficients de M² vaut 1 + 1 + 1 = 3 : il y a trois chemins de longueur 2.</p>
+          <ul class="graphes-route-list">
+            <li data-graphes-path="A,C,B">A → C → B (coefficient (A, B) de M²)</li>
+            <li data-graphes-path="A,B,D">A → B → D (coefficient (A, D) de M²)</li>
+            <li data-graphes-path="C,B,D">C → B → D (coefficient (C, D) de M²)</li>
+          </ul>
+        </div>
+        <div class="card gold">
+          <h3>2.b — Matrice M⁴ et interprétation</h3>
+          <p>M³ :</p><div class="mx" style="--cols:5"><span class="mh"></span><span class="mh">A</span><span class="mh">B</span><span class="mh">C</span><span class="mh">D</span><span class="mh">A</span><span>0</span><span>0</span><span>0</span><span>1</span><span class="mh">B</span><span>0</span><span>0</span><span>0</span><span>0</span><span class="mh">C</span><span>0</span><span>0</span><span>0</span><span>0</span><span class="mh">D</span><span>0</span><span>0</span><span>0</span><span>0</span></div><p>et M⁴ est la matrice nulle.</p>
+          <p>La somme des coefficients de M⁴ vaut 0 : <b>aucun chemin de longueur 4</b>. Dans le jeu, un joueur ne peut donc jamais enchaîner 4 passages : une partie comporte au plus 3 passages, le seul chemin de longueur 3 étant A → C → B → D.</p>
+        </div>
+        <div class="card bl">
+          <h3>3 — Chemin hamiltonien</h3>
+          <p>Un chemin hamiltonien passe une fois et une seule par chacun des sommets. <b>A → C → B → D</b> en est un ; c’est le seul chemin de longueur 3 du graphe.</p>
+        </div>
+        <div class="card am">
+          <h3>4.a — Matrice de la fermeture transitive</h3>
+          <p>On calcule M + M² + M³ + M⁴ puis on remplace par 1 tout coefficient non nul :</p>
+          <div class="code gold">M + M² + M³ + M⁴ = (0 2 1 3 ; 0 0 0 1 ; 0 1 0 1 ; 0 0 0 0)</div>
+          <div class="mx" style="--cols:5"><span class="mh"></span><span class="mh">A</span><span class="mh">B</span><span class="mh">C</span><span class="mh">D</span><span class="mh">A</span><span>0</span><span>1</span><span>1</span><span>1</span><span class="mh">B</span><span>0</span><span>0</span><span>0</span><span>1</span><span class="mh">C</span><span>0</span><span>1</span><span>0</span><span>1</span><span class="mh">D</span><span>0</span><span>0</span><span>0</span><span>0</span></div>
+        </div>
+        <div class="card gn">
+          <h3>4.b — Représentation de Ĝ</h3>
+          <p>Par rapport à M, la matrice M̂ ne contient qu’un 1 de plus, en position (C, D) : on ajoute l’arc C → D, car D est accessible depuis C par le chemin C → B → D.</p>
+          <figure class="graphes-figure"><svg class="graphes-svg" viewBox="0 0 460 360" role="img" aria-labelledby="g2-title g2-desc"><title id="g2-title">Graphe Ĝ de l’exercice 2</title><desc id="g2-desc">Cinq arcs de G en trait plein et un arc ajouté de C vers D.</desc><defs><marker id="g2-arrow" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M 0 0 L 8 4 L 0 8 Z"/></marker></defs><g class="graphes-arcs" marker-end="url(#g2-arrow)"><path data-from="A" data-to="B" d="M 102.0 70.0 L 305.0 70.0"/><path data-from="A" data-to="C" d="M 80.0 92.0 L 80.0 245.0"/><path data-from="A" data-to="D" d="M 97.2 83.7 L 310.5 254.4"/><path data-from="B" data-to="D" d="M 330.0 92.0 L 330.0 245.0"/><path data-from="C" data-to="B" d="M 97.2 256.3 L 310.5 85.6"/><path data-from="C" data-to="D" d="M 102.0 270.0 L 305.0 270.0"/></g><g class="graphes-nodes"><circle cx="80" cy="70" r="22"/><text x="80" y="70">A</text><circle cx="330" cy="70" r="22"/><text x="330" y="70">B</text><circle cx="80" cy="270" r="22"/><text x="80" y="270">C</text><circle cx="330" cy="270" r="22"/><text x="330" y="270">D</text></g></svg></figure>
+        </div>
+        <div class="card pk">
+          <h3>4.c — Dernière ligne de M̂</h3>
+          <p>La dernière ligne de M̂ ne contient que des 0 : aucune étape n’est accessible depuis D. <b>D est l’étape finale</b> : quand le joueur y arrive, la partie est terminée.</p>
+        </div>
+      </div>
+      <div class="source-note">Sujet de Nouvelle-Calédonie, novembre 2014 (graphes orientés, partie 1/2). Réponses recalculées.</div>
+    </div>
+<div class="sc graphes-scope" id="eg-exo-g3">
+      <div class="st gold">Exercice 3 — maintenance réseau (Polynésie, mai 2016)</div>
+      <div class="card gold">
+        <h3>Énoncé</h3>
+        <p>Un administrateur réseau met en place une stratégie de maintenance en cinq étapes : A, B, C, D et E. Le tableau indique les étapes qui peuvent suivre immédiatement chacune d’elles.</p>
+        <div class="table-scroll"><table class="tbl"><thead><tr><th>Étape</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead><tbody><tr><td>Étapes qui peuvent suivre immédiatement</td><td>A, B</td><td>B, C</td><td>D</td><td>C</td><td>A, D, E</td></tr></tbody></table></div>
+        <ol>
+          <li>Dessiner le graphe orienté G de sommets A, B, C, D, E, dont les arcs sont donnés par le tableau.</li>
+          <li>Donner la matrice d’adjacence M associée à G.</li>
+          <li>On s’intéresse aux chemins de longueur 2. (a) Déterminer M² à la calculatrice. (b) Déterminer le nombre de chemins de longueur 2 d’origine E. (c) Déterminer le nombre de chemins de longueur 2 d’extrémité finale C.</li>
+          <li><p>On donne M³, M⁴ et M⁵ :</p><div class="cmp"><div class="cmpc"><h4 class="gold">M³</h4><div class="mx" style="--cols:6"><span class="mh"></span><span class="mh">A</span><span class="mh">B</span><span class="mh">C</span><span class="mh">D</span><span class="mh">E</span><span class="mh">A</span><span>1</span><span>3</span><span>2</span><span>1</span><span>0</span><span class="mh">B</span><span>0</span><span>1</span><span>2</span><span>1</span><span>0</span><span class="mh">C</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span class="mh">D</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span class="mh">E</span><span>3</span><span>3</span><span>2</span><span>2</span><span>1</span></div></div><div class="cmpc"><h4 class="gold">M⁴</h4><div class="mx" style="--cols:6"><span class="mh"></span><span class="mh">A</span><span class="mh">B</span><span class="mh">C</span><span class="mh">D</span><span class="mh">E</span><span class="mh">A</span><span>1</span><span>4</span><span>4</span><span>2</span><span>0</span><span class="mh">B</span><span>0</span><span>1</span><span>2</span><span>2</span><span>0</span><span class="mh">C</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span class="mh">D</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span class="mh">E</span><span>4</span><span>6</span><span>5</span><span>3</span><span>1</span></div></div></div><div class="cmp"><div class="cmpc"><h4 class="gold">M⁵</h4><div class="mx" style="--cols:6"><span class="mh"></span><span class="mh">A</span><span class="mh">B</span><span class="mh">C</span><span class="mh">D</span><span class="mh">E</span><span class="mh">A</span><span>1</span><span>5</span><span>6</span><span>4</span><span>0</span><span class="mh">B</span><span>0</span><span>1</span><span>3</span><span>2</span><span>0</span><span class="mh">C</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span class="mh">D</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span class="mh">E</span><span>5</span><span>10</span><span>9</span><span>6</span><span>1</span></div></div></div><p>Combien y a-t-il de circuits de longueur 4 dans le graphe ?</p></li>
+          <li>Citer un chemin hamiltonien.</li>
+          <li>On s’intéresse à la fermeture transitive de G. (a) Déterminer la matrice d’adjacence M̂ de cette fermeture. (b) Interpréter les coefficients de la ligne 1 et des colonnes 4 et 5. (c) Combien d’arcs supplémentaires Ĝ possède-t-il par rapport à G ?</li>
+        </ol>
+      </div>
+      <div class="st gold">Corrections</div>
+      <div class="cg">
+        <div class="card bl">
+          <h3>1 — Graphe G</h3>
+          <p>Chaque étape est reliée à celles qui peuvent la suivre. Les étapes A, B et E peuvent se suivre elles-mêmes : le graphe comporte donc trois boucles.</p>
+          <figure class="graphes-figure"><svg class="graphes-svg" viewBox="0 0 460 360" role="img" aria-labelledby="g3-title g3-desc"><title id="g3-title">Graphe G de l’exercice 3</title><desc id="g3-desc">Cinq sommets A à E, trois boucles en A, B et E, et les arcs du tableau des successeurs.</desc><defs><marker id="g3-arrow" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M 0 0 L 8 4 L 0 8 Z"/></marker></defs><g class="graphes-arcs" marker-end="url(#g3-arrow)"><path data-from="A" data-to="A" d="M 218.0 75.2 C 204.0 33.0 256.0 33.0 242.0 75.2"/><path data-from="A" data-to="B" d="M 250.1 104.1 L 362.2 154.7"/><path data-from="B" data-to="B" d="M 403.6 151.1 C 444.2 133.1 449.2 184.9 405.9 175.0"/><path data-from="B" data-to="C" d="M 377.0 185.5 L 339.1 281.7"/><path data-from="C" data-to="D" d="M 308.0 296.0 L 155.0 296.0"/><path data-from="D" data-to="C" d="M 152.0 314.0 L 305.0 314.0"/><path data-from="E" data-to="A" d="M 95.1 155.9 L 207.2 105.3"/><path data-from="E" data-to="D" d="M 83.0 185.5 L 120.9 281.7"/><path data-from="E" data-to="E" d="M 54.1 175.0 C 10.8 184.9 15.8 133.1 56.4 151.1"/></g><g class="graphes-nodes"><circle cx="230" cy="95" r="22"/><text x="230" y="95">A</text><circle cx="385" cy="165" r="22"/><text x="385" y="165">B</text><circle cx="330" cy="305" r="22"/><text x="330" y="305">C</text><circle cx="130" cy="305" r="22"/><text x="130" y="305">D</text><circle cx="75" cy="165" r="22"/><text x="75" y="165">E</text></g></svg></figure>
+        </div>
+        <div class="card gold">
+          <h3>2 — Matrice d’adjacence</h3>
+          <p>Sommets rangés dans l’ordre A, B, C, D, E :</p>
+          <div class="mx" style="--cols:6"><span class="mh"></span><span class="mh">A</span><span class="mh">B</span><span class="mh">C</span><span class="mh">D</span><span class="mh">E</span><span class="mh">A</span><span>1</span><span>1</span><span>0</span><span>0</span><span>0</span><span class="mh">B</span><span>0</span><span>1</span><span>1</span><span>0</span><span>0</span><span class="mh">C</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span class="mh">D</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span class="mh">E</span><span>1</span><span>0</span><span>0</span><span>1</span><span>1</span></div>
+        </div>
+        <div class="card am">
+          <h3>3.a — Matrice M²</h3>
+          <div class="mx" style="--cols:6"><span class="mh"></span><span class="mh">A</span><span class="mh">B</span><span class="mh">C</span><span class="mh">D</span><span class="mh">E</span><span class="mh">A</span><span>1</span><span>2</span><span>1</span><span>0</span><span>0</span><span class="mh">B</span><span>0</span><span>1</span><span>1</span><span>1</span><span>0</span><span class="mh">C</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span class="mh">D</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span class="mh">E</span><span>2</span><span>1</span><span>1</span><span>1</span><span>1</span></div>
+        </div>
+        <div class="card am">
+          <h3>3.b — Chemins de longueur 2 d’origine E</h3>
+          <p>La ligne E de M² contient 2 + 1 + 1 + 1 + 1 = <b>6</b> : il y a 6 chemins de longueur 2 d’origine E.</p>
+          <ul class="graphes-route-list">
+            <li>E → A → A ; E → E → A ; E → A → B</li>
+            <li>E → D → C ; E → E → D ; E → E → E</li>
+          </ul>
+        </div>
+        <div class="card am">
+          <h3>3.c — Chemins de longueur 2 d’extrémité C</h3>
+          <p>La colonne C de M² contient 1 + 1 + 1 + 0 + 1 = <b>4</b> : il y a 4 chemins de longueur 2 d’extrémité C.</p>
+          <ul class="graphes-route-list">
+            <li>A → B → C ; B → B → C ; C → D → C ; E → D → C</li>
+          </ul>
+        </div>
+        <div class="card gold">
+          <h3>4 — Circuits de longueur 4</h3>
+          <p>Ce sont les chemins de longueur 4 dont l’origine et l’extrémité coïncident : on lit la diagonale de M⁴, qui vaut 1 + 1 + 1 + 1 + 1 = <b>5</b>.</p>
+          <ul class="graphes-route-list">
+            <li>A → A → A → A → A</li>
+            <li>B → B → B → B → B</li>
+            <li>C → D → C → D → C</li>
+            <li>D → C → D → C → D</li>
+            <li>E → E → E → E → E</li>
+          </ul>
+        </div>
+        <div class="card bl">
+          <h3>5 — Chemin hamiltonien</h3>
+          <p><b>E → A → B → C → D</b> passe une fois et une seule par chacun des cinq sommets : c’est un chemin hamiltonien de longueur 4.</p>
+        </div>
+        <div class="card gn">
+          <h3>6.a — Matrice M̂ de la fermeture transitive</h3>
+          <p>On calcule M + M² + M³ + M⁴ + M⁵, puis on remplace par 1 tout coefficient non nul :</p>
+          <div class="mx" style="--cols:6"><span class="mh"></span><span class="mh">A</span><span class="mh">B</span><span class="mh">C</span><span class="mh">D</span><span class="mh">E</span><span class="mh">A</span><span>1</span><span>1</span><span>1</span><span>1</span><span>0</span><span class="mh">B</span><span>0</span><span>1</span><span>1</span><span>1</span><span>0</span><span class="mh">C</span><span>0</span><span>0</span><span>1</span><span>1</span><span>0</span><span class="mh">D</span><span>0</span><span>0</span><span>1</span><span>1</span><span>0</span><span class="mh">E</span><span>1</span><span>1</span><span>1</span><span>1</span><span>1</span></div>
+        </div>
+        <div class="card am">
+          <h3>6.b — Interprétation</h3>
+          <p>Le coefficient de la ligne 1, colonne 4 vaut 1 : l’étape D est accessible depuis l’étape A (par exemple A → B → C → D). Le coefficient de la ligne 1, colonne 5 vaut 0 : l’étape E n’est jamais accessible depuis A.</p>
+        </div>
+        <div class="card gold">
+          <h3>6.c — Arcs supplémentaires</h3>
+          <p>M contient 9 coefficients égaux à 1, M̂ en contient 16 : Ĝ possède <b>7 arcs supplémentaires</b> : (A, C), (A, D), (B, D), (C, C), (D, D), (E, B) et (E, C).</p>
+        </div>
+      </div>
+      <div class="source-note">Sujet de Polynésie, mai 2016 (graphes orientés, partie 1/2). Réponses recalculées.</div>
+    </div>
+<div class="sc graphes-scope" id="eg-exo-g4">
+      <div class="st gold">Exercice 4 — site internet à cinq pages (Polynésie, mai 2014)</div>
+      <div class="card gold">
+        <h3>Énoncé</h3>
+        <p>Un amateur a publié un site internet avec cinq pages P1, P2, P3, P4 et P5. La page d’accueil est P1. Un informaticien modélise le site par un graphe dont les sommets S1 à S5 représentent les pages, et où chaque lien d’une page vers une autre est un arc orienté. Le tableau des successeurs est le suivant :</p>
+        <div class="table-scroll"><table class="tbl"><thead><tr><th>Sommet</th><th>S1</th><th>S2</th><th>S3</th><th>S4</th><th>S5</th></tr></thead><tbody><tr><td>Successeurs</td><td>S2, S3, S5</td><td>S3</td><td>S2</td><td>S3</td><td>S1, S2, S4</td></tr></tbody></table></div>
+        <ol>
+          <li>(a) Déterminer la matrice d’adjacence M de ce graphe. (b) Donner une représentation géométrique de ce graphe.</li>
+          <li>Existe-t-il un chemin hamiltonien ? Si oui, en indiquer un.</li>
+          <li>Calculer la matrice M².</li>
+          <li>(a) Combien existe-t-il de chemins de longueur 2 dans le graphe ? (b) Combien de chemins de longueur 2 sont issus du sommet S1 ? Les citer.</li>
+          <li><p>On admet que la matrice de fermeture transitive est :</p><div class="cmp"><div class="cmpc"><h4 class="gold">M′</h4><div class="mx" style="--cols:6"><span class="mh"></span><span class="mh">S1</span><span class="mh">S2</span><span class="mh">S3</span><span class="mh">S4</span><span class="mh">S5</span><span class="mh">S1</span><span>1</span><span>1</span><span>1</span><span>1</span><span>1</span><span class="mh">S2</span><span>0</span><span>1</span><span>1</span><span>0</span><span>0</span><span class="mh">S3</span><span>0</span><span>1</span><span>1</span><span>0</span><span>0</span><span class="mh">S4</span><span>0</span><span>1</span><span>1</span><span>0</span><span>0</span><span class="mh">S5</span><span>1</span><span>1</span><span>1</span><span>1</span><span>1</span></div></div></div><p>(a) Quelles pages sont accessibles depuis toutes les autres pages en quelques clics ? (b) Interpréter les 0 de la première colonne de M′.</p></li>
+        </ol>
+      </div>
+      <div class="st gold">Corrections</div>
+      <div class="cg">
+        <div class="card bl">
+          <h3>1.a — Matrice d’adjacence</h3>
+          <p>On place un 1 à la ligne i et à la colonne j lorsque Sj est un successeur de Si.</p>
+          <div class="mx" style="--cols:6"><span class="mh"></span><span class="mh">S1</span><span class="mh">S2</span><span class="mh">S3</span><span class="mh">S4</span><span class="mh">S5</span><span class="mh">S1</span><span>0</span><span>1</span><span>1</span><span>0</span><span>1</span><span class="mh">S2</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span class="mh">S3</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span class="mh">S4</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span class="mh">S5</span><span>1</span><span>1</span><span>0</span><span>1</span><span>0</span></div>
+        </div>
+        <div class="card bl">
+          <h3>1.b — Représentation géométrique</h3>
+          <p>Le graphe comporte 9 arcs. Les arcs (S1, S5) et (S5, S1) d’une part, (S2, S3) et (S3, S2) d’autre part, sont de sens contraires.</p>
+          <figure class="graphes-figure"><svg class="graphes-svg" viewBox="0 0 460 360" role="img" aria-labelledby="g4-title g4-desc"><title id="g4-title">Graphe du site de l’exercice 4</title><desc id="g4-desc">Cinq sommets S1 à S5 et neuf arcs orientés, dont deux paires d’arcs de sens contraires.</desc><defs><marker id="g4-arrow" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M 0 0 L 8 4 L 0 8 Z"/></marker></defs><g class="graphes-arcs" marker-end="url(#g4-arrow)"><path data-from="S1" data-to="S2" d="M 250.1 104.1 L 362.2 154.7"/><path data-from="S1" data-to="S3" d="M 239.5 114.9 L 319.3 282.4"/><path data-from="S1" data-to="S5" d="M 206.2 95.9 L 94.1 146.5"/><path data-from="S2" data-to="S3" d="M 368.6 182.2 L 330.8 278.4"/><path data-from="S3" data-to="S2" d="M 346.4 287.8 L 384.2 191.6"/><path data-from="S4" data-to="S3" d="M 152.0 305.0 L 305.0 305.0"/><path data-from="S5" data-to="S1" d="M 98.8 164.1 L 210.9 113.5"/><path data-from="S5" data-to="S2" d="M 97.0 165.0 L 360.0 165.0"/><path data-from="S5" data-to="S4" d="M 83.0 185.5 L 120.9 281.7"/></g><g class="graphes-nodes"><circle cx="230" cy="95" r="22"/><text x="230" y="95">S1</text><circle cx="385" cy="165" r="22"/><text x="385" y="165">S2</text><circle cx="330" cy="305" r="22"/><text x="330" y="305">S3</text><circle cx="130" cy="305" r="22"/><text x="130" y="305">S4</text><circle cx="75" cy="165" r="22"/><text x="75" y="165">S5</text></g></svg></figure>
+        </div>
+        <div class="card gold">
+          <h3>2 — Chemin hamiltonien</h3>
+          <p><b>S1 → S5 → S4 → S3 → S2</b> passe une fois et une seule par chacun des cinq sommets : c’est un chemin hamiltonien de longueur 4.</p>
+        </div>
+        <div class="card am">
+          <h3>3 — Matrice M²</h3>
+          <p>Le coefficient (1, 2) de M² vaut 2 : il existe deux chemins de S1 à S2 de longueur 2, S1 → S3 → S2 et S1 → S5 → S2.</p>
+          <div class="mx" style="--cols:6"><span class="mh"></span><span class="mh">S1</span><span class="mh">S2</span><span class="mh">S3</span><span class="mh">S4</span><span class="mh">S5</span><span class="mh">S1</span><span>1</span><span>2</span><span>1</span><span>1</span><span>0</span><span class="mh">S2</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span class="mh">S3</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span class="mh">S4</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span class="mh">S5</span><span>0</span><span>1</span><span>3</span><span>0</span><span>1</span></div>
+        </div>
+        <div class="card am">
+          <h3>4.a — Nombre de chemins de longueur 2</h3>
+          <p>La somme des coefficients de M² vaut 5 + 1 + 1 + 1 + 5 = <b>13</b> : le graphe comporte 13 chemins de longueur 2.</p>
+        </div>
+        <div class="card gold">
+          <h3>4.b — Chemins de longueur 2 issus de S1</h3>
+          <p>La ligne S1 de M² vaut 1 + 2 + 1 + 1 + 0 = <b>5</b> chemins :</p>
+          <ul class="graphes-route-list">
+            <li>S1 → S5 → S1 ; S1 → S3 → S2 ; S1 → S5 → S2 ; S1 → S2 → S3 ; S1 → S5 → S4</li>
+          </ul>
+        </div>
+        <div class="card bl">
+          <h3>5.a — Pages accessibles depuis toutes les autres</h3>
+          <p>Une page Pj est accessible depuis une page Pi lorsque le coefficient (i, j) de M′ vaut 1. Seules les colonnes 2 et 3 de M′ ne contiennent que des 1 : <b>P2 et P3</b> sont accessibles depuis toutes les autres pages.</p>
+        </div>
+        <div class="card pk">
+          <h3>5.b — Interprétation des 0 de la première colonne</h3>
+          <p>Les coefficients (2, 1), (3, 1) et (4, 1) de M′ sont nuls : la page d’accueil P1 n’est pas accessible depuis P2, P3 ni P4. Un internaute sur l’une de ces pages ne peut pas revenir à l’accueil en suivant les liens du site. Pour améliorer la navigation, il faudrait ajouter sur ces pages un lien vers P1.</p>
+        </div>
+      </div>
+      <div class="source-note">Sujet de Polynésie, mai 2014 (graphes orientés, partie 1/2). Réponses recalculées.</div>
+    </div>
+<div class="sc graphes-scope" id="eg-exo-g5">
+      <div class="st gold">Exercice 5 p.25 — Polynésie, mai 2017</div>
+      <div class="card gold">
+        <h3>Énoncé — cinq joueurs</h3>
+        <p>Les cinq joueurs A, B, C, D et E jouent régulièrement à un jeu en ligne. Le tableau donne, pour chaque joueur, les adversaires qu’il a déjà battus. Par exemple, C a déjà battu B et D.</p>
+        <div class="table-scroll"><table class="tbl gold">
+          <thead><tr><th scope="col">Le joueur</th><th scope="col">a déjà battu</th></tr></thead>
+          <tbody><tr><td>A</td><td>B, D</td></tr><tr><td>B</td><td>C</td></tr><tr><td>C</td><td>B, D</td></tr><tr><td>D</td><td>E</td></tr><tr><td>E</td><td>D</td></tr></tbody>
+        </table></div>
+        <ol>
+          <li>En considérant le tableau comme un tableau de successeurs, représenter le graphe orienté G : un arc relie x à y si le joueur x a déjà battu le joueur y.</li>
+          <li>Écrire la matrice d’adjacence M du graphe G.</li>
+          <li>Un logiciel de calcul formel donne M² et M⁴ ci-dessous, où α est un coefficient inconnu. Déterminer α à l’aide d’un calcul matriciel.</li>
+          <li>Combien de chemins de longueur 4 d’extrémité finale E comporte ce graphe ? Les citer.</li>
+          <li>Déterminer la matrice de la fermeture transitive du graphe G.</li>
+          <li>Combien d’arcs supplémentaires le graphe Ĝ possède-t-il par rapport à G ?</li>
+          <li>Le graphe G contient-il un circuit ? Contient-il un chemin hamiltonien ? Justifier.</li>
+        </ol>
+        <div class="cmp">
+          <div class="cmpc"><h4 class="gold">M²</h4><div class="mx" style="--cols:5"><span>0</span><span>0</span><span>1</span><span>0</span><span>1</span><span>0</span><span>1</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span></div></div>
+          <div class="cmpc"><h4 class="gold">M⁴</h4><div class="mx" style="--cols:5"><span>0</span><span>0</span><span>1</span><span>0</span><span>2</span><span>0</span><span>1</span><span>0</span><span class="hl">α</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span>2</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span></div></div>
+        </div>
+      </div>
+
+      <div class="st gold">Corrections</div>
+      <div class="cg">
+        <div class="card bl">
+          <h3>1 — Représentation géométrique</h3>
+          <figure class="graphes-figure">
+            <svg class="graphes-svg" viewBox="0 0 460 360" role="img" aria-labelledby="ex5-title ex5-desc">
+            <title id="ex5-title">Graphe de l’exercice 5 p.25 : sommets A, B, C, D et E</title>
+            <desc id="ex5-desc">Sept arcs : A vers B et D ; B vers C ; C vers B et D ; D vers E ; E vers D.</desc>
+            <defs><marker id="ex5-arrow" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M 0 0 L 8 4 L 0 8 Z"/></marker></defs>
+            <g class="graphes-arcs" marker-end="url(#ex5-arrow)">
+              <path data-from="A" data-to="B" d="M 102.0 60.0 L 308.0 60.0"/>
+              <path data-from="A" data-to="D" d="M 89.5 79.8 L 190.5 290.2"/>
+              <path data-from="B" data-to="C" d="M 341.9 78.5 Q 375.0 130.0 341.9 181.5"/>
+              <path data-from="C" data-to="B" d="M 318.1 181.5 Q 285.0 130.0 318.1 78.5"/>
+              <path data-from="C" data-to="D" d="M 313.2 214.2 L 216.8 295.8"/>
+              <path data-from="D" data-to="E" d="M 181.9 297.6 Q 130.0 262.0 78.1 297.6"/>
+              <path data-from="E" data-to="D" d="M 78.1 322.4 Q 130.0 358.0 181.9 322.4"/>
+            </g>
+            <g class="graphes-nodes">
+              <circle cx="80" cy="60" r="22"/><text x="80" y="60">A</text>
+              <circle cx="330" cy="60" r="22"/><text x="330" y="60">B</text>
+              <circle cx="330" cy="200" r="22"/><text x="330" y="200">C</text>
+              <circle cx="200" cy="310" r="22"/><text x="200" y="310">D</text>
+              <circle cx="60" cy="310" r="22"/><text x="60" y="310">E</text>
+            </g></svg>
+            <figcaption>Graphe G du tableau des victoires : sept arcs.</figcaption>
+          </figure>
+          <p class="graphes-formula">Arcs : (A, B) (A, D) (B, C) (C, B) (C, D) (D, E) (E, D)</p>
+        </div>
+        <div class="card am">
+          <h3>2 — Matrice d’adjacence</h3>
+          <div class="mx" style="--cols:5"><span>0</span><span>1</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span></div>
+        </div>
+        <div class="card gold">
+          <h3>3 — Calcul de α</h3>
+          <p>α est le coefficient situé à la <b>ligne B</b> et à la <b>colonne D</b> de M⁴. Comme M⁴ = M² × M², on multiplie la <b>ligne B de M²</b> par la <b>colonne D de M²</b> :</p>
+          <div class="mxline"><span class="mxlabel">Ligne B de M² :</span><div class="mx" style="--cols:5"><span>0</span><span>1</span><span>0</span><span>1</span><span>0</span></div></div>
+          <div class="mxline"><span class="mxlabel">Colonne D de M² :</span><div class="mx" style="--cols:1"><span>0</span><span>1</span><span>0</span><span>1</span><span>0</span></div></div>
+          <div class="code gold">α = 0 × 0 + 1 × 1 + 0 × 0
+  + 1 × 1 + 0 × 0
+  = 0 + 1 + 0 + 1 + 0
+  = 2</div>
+          <p>Vérification : avec α = 2, la matrice obtenue est bien celle de M⁴ donnée dans l’énoncé.</p>
+        </div>
+        <div class="card bl">
+          <h3>4 — Chemins de longueur 4 d’extrémité E</h3>
+          <p>La somme des coefficients de la cinquième colonne de M⁴ vaut 2 + 0 + 2 + 0 + 1 = <b>5</b> : il existe 5 chemins.</p>
+          <div class="mx" style="--cols:5"><span>0</span><span>0</span><span>1</span><span>0</span><span class="hl">2</span><span>0</span><span>1</span><span>0</span><span>α</span><span class="hl">0</span><span>0</span><span>0</span><span>1</span><span>0</span><span class="hl">2</span><span>0</span><span>0</span><span>0</span><span>1</span><span class="hl">0</span><span>0</span><span>0</span><span>0</span><span>0</span><span class="hl">1</span></div>
+          <ul class="graphes-route-list">
+            <li>A → B → C → D → E</li>
+            <li>A → D → E → D → E</li>
+            <li>C → B → C → D → E</li>
+            <li>C → D → E → D → E</li>
+            <li>E → D → E → D → E</li>
+          </ul>
+        </div>
+        <div class="card am">
+          <h3>5 — Fermeture transitive</h3>
+          <p>Somme des puissances M + M² + M³ + M⁴ + M⁵ :</p>
+          <div class="mxline"><span class="mxlabel">M + M² + M³ + M⁴ + M⁵ =</span><div class="mx" style="--cols:5"><span>0</span><span>3</span><span>2</span><span>6</span><span>3</span><span>0</span><span>2</span><span>3</span><span>3</span><span>3</span><span>0</span><span>3</span><span>2</span><span>6</span><span>3</span><span>0</span><span>0</span><span>0</span><span>2</span><span>3</span><span>0</span><span>0</span><span>0</span><span>3</span><span>2</span></div></div>
+          <p>En remplaçant tout non-nul par 1 :</p>
+          <div class="mxline"><span class="mxlabel">M̂ =</span><div class="mx" style="--cols:5"><span>0</span><span>1</span><span>1</span><span>1</span><span>1</span><span>0</span><span>1</span><span>1</span><span>1</span><span>1</span><span>0</span><span>1</span><span>1</span><span>1</span><span>1</span><span>0</span><span>0</span><span>0</span><span>1</span><span>1</span><span>0</span><span>0</span><span>0</span><span>1</span><span>1</span></div></div>
+          <div class="alert agold"><strong>Attention au total :</strong> la somme des coefficients de M̂ vaut <b>16</b> (4 + 4 + 4 + 2 + 2), et non 26. C’est cette valeur qui mène au bon résultat de la question suivante.</div>
+        </div>
+        <div class="card gold">
+          <h3>6 — Arcs supplémentaires</h3>
+          <p>La somme des coefficients de M vaut 7 et celle de M̂ vaut 16 : Ĝ possède <b>9 arcs supplémentaires</b>.</p>
+          <p class="graphes-formula">(A, C) (A, E) (B, B) (B, D) (B, E) (C, C) (C, E) (D, D) (E, E)</p>
+          <p>Les boucles (B, B), (C, C), (D, D) et (E, E) apparaissent parce que le graphe contient des circuits : par exemple B → C → B, ou E → D → E.</p>
+        </div>
+        <div class="card bl">
+          <h3>7 — Circuit et chemin hamiltonien</h3>
+          <p><b>Circuit :</b> oui, <b>E → D → E</b> est un circuit de longueur 2 (B → C → B en est un autre).</p>
+          <p><b>Chemin hamiltonien :</b> oui, <b>A → B → C → D → E</b> passe une fois et une seule par chacun des cinq sommets ; sa longueur est 4 = n − 1.</p>
+        </div>
+      </div>
+      <div class="source-note">Exercice 5 p.25 du cours, identique à l’exercice 5 du sujet de Polynésie, mai 2017. Réponses recalculées.</div>
+    </div>
+
+    <div class="source-note">Exercices 1 à 5 sur les graphes orientés.</div>
+  </main>
+  <div class="footer lesson-nav">
+<a class="lesson-nav-btn" href="exercices-matrices.html">← Précédent</a>
+<a class="lesson-nav-btn" href="index.html">Sommaire Maths 2e</a>
+<a class="lesson-nav-btn" href="exercices-karnaugh.html">Suivant →</a>
+</div>
+</div>
+<script src="../../assets/js/common.js?v=20261010-1"></script>
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+  <meta content="Correction du contrôle n°2 de mathématiques, sujets A et B, avec calculs détaillés." name="description"/>
+  <title>🧮 Maths 2e — Correction : Contrôle n°2</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&amp;family=VT323&amp;family=Orbitron:wght@700;900&amp;display=swap" rel="stylesheet"/>
+  <link href="../../assets/css/style.css?v=20261117-tabs" rel="stylesheet"/>
+  <link href="../../assets/css/style-graphes.css?v=20261010-1" rel="stylesheet"/>
+  <link href="../../assets/css/style-maths-notation.css?v=20261112-1" rel="stylesheet"/>
+  <link href="../../assets/img/site-logo.svg" rel="icon" type="image/svg+xml"/>
+  <link href="../../assets/img/site-logo.svg" rel="shortcut icon"/>
+</head>
+<body data-review-id="2-maths-correction-controle">
+<div class="container">
+  <div class="site-header">
+    <div class="bbar"></div>
+    <h1>BTS SIO — RÉVISIONS</h1>
+    <div class="sub">2E ANNÉE — MATHS — CORRECTION — CONTRÔLE N°2</div>
+    <div class="tags">
+      <span class="tag tg">BTS SIO</span>
+      <span class="tag tp">2e année</span>
+      <span class="tag tli">Maths</span>
+      <span class="tag tb">Contrôle n°2</span>
+    </div>
+    <div class="prompt">C:\BTS-SIO\REVISION&gt; <span>█</span></div>
+  </div>
+
+  <div class="topnav">
+    <a class="navbtn" href="../../index.html">⌂ Accueil</a>
+    <a class="navbtn" href="index.html">🧮 Sommaire Maths 2e</a>
+    <a class="navbtn quiz" href="../../quiz.html?year=2&amp;module=maths2">🎯 Quiz Maths 2e</a>
+    <a class="navbtn" href="../../code-lab.html">&lt;/&gt; Code Lab</a>
+  </div>
+
+  <main class="page-panel gold">
+    <div class="hero">
+      <div>
+        <div class="hero-kicker">2E ANNÉE // MATHS</div>
+        <h2>Correction — Contrôle n°2</h2>
+        <p>Sujets A et B, avec calculs détaillés et vérifications.</p>
+      </div>
+      <div class="hero-actions">
+        <button class="smallbtn" id="reviewBtn" onclick="setReviewed('2-maths-correction-controle')">○ Marquer révisé</button>
+        <button class="smallbtn" onclick="printPage()">🖨 Imprimer</button>
+        <a class="smallbtn alt" href="../../quiz.html?year=2&amp;module=maths2">🎯 Quiz ciblé</a>
+      </div>
+    </div>
+
+    <div class="section-stepper" data-prefix="cc" data-sections="controle,ctrl-a,ctrl-b">
+      <button class="smallbtn step-prev" onclick="stepSection(this,-1)" type="button">← Précédent</button>
+      <span aria-live="polite" class="step-status">1 / 3</span>
+      <button class="smallbtn alt step-next" onclick="stepSection(this,1)" type="button">Suivant →</button>
+    </div>
+<div class="sc a" id="cc-controle">
+      <div class="st gold">Correction Contrôle — devoir n°2 de mathématiques</div>
+      <p class="exercise-intro">Devoir du mardi 29 septembre 2026 (BTS SIO2, 40 minutes, calculatrice autorisée). Deux sujets, A et B, avec énoncés et corrections détaillées.</p>
+      <div class="chapter-grid math-exercise-grid">
+        <a class="chapter-card" href="#cc-ctrl-a" onclick="event.preventDefault(); showSub('cc','ctrl-a');">
+          <span class="chapter-num">Devoir n°2</span>
+          <h3>Sujet A</h3>
+          <p>Buffet à volonté : produit P × N et tarif t du midi. Ordinateurs : matrices A et B, produit B × A, puis calcul de X.</p>
+          <span class="module-link">Ouvrir le sujet →</span>
+        </a>
+        <a class="chapter-card" href="#cc-ctrl-b" onclick="event.preventDefault(); showSub('cc','ctrl-b');">
+          <span class="chapter-num">Devoir n°2</span>
+          <h3>Sujet B</h3>
+          <p>Buffet à volonté : produit P × N et tarif t à 22 €. Ordinateurs : B × A = 50 × I₃, puis nombre de machines vendues.</p>
+          <span class="module-link">Ouvrir le sujet →</span>
+        </a>
+      </div>
+    </div>
+<div class="sc" id="cc-ctrl-a">
+      <div class="st gold">Devoir n°2 — Sujet A (mardi 29 septembre 2026, 40 min, calculatrice autorisée)</div>
+      <div class="card gold">
+        <h3>Exercice 1 (5 points sur 12,5) — restaurant buffet à volonté</h3>
+        <p>Le gérant d’un restaurant buffet à volonté propose la grille tarifaire suivante (en euros) :</p>
+        <div class="table-scroll"><table class="tbl"><thead><tr><th></th><th>Enfant de 6 ans ou moins</th><th>Enfant de 7 à 13 ans</th><th>Adulte</th></tr></thead><tbody><tr><td>Midi</td><td>6</td><td>11</td><td>18</td></tr><tr><td>Soir</td><td>6</td><td>14</td><td>28</td></tr></tbody></table></div>
+        <p>Le groupe est constitué de 3 enfants de 6 ans ou moins, de 2 enfants de 7 à 13 ans et de 5 adultes. On considère :</p>
+        <div class="code gold matrix-code">P = ( 6   11   18 )      N = ( 3 )
+    ( 6   14   28 )          ( 2 )
+                             ( 5 )</div>
+        <p><b>1.</b> Expliquer pourquoi le produit P × N existe, puis le calculer en détaillant les calculs. Interpréter les coefficients de P × N.</p>
+        <p><b>2.</b> Le gérant souhaite augmenter le tarif du menu adulte du midi uniquement. On note t ce tarif ; la matrice devient P′ = ( 6  11  t ; 6  14  28 ).</p>
+        <p><b>a.</b> Calculer, en fonction de t, le coefficient de la première ligne de P′ × N.</p>
+        <p><b>b.</b> Déterminer la valeur de t pour laquelle le montant facturé le midi au groupe serait de 145 €.</p>
+      </div>
+      <div class="st gold">Correction — Exercice 1</div>
+      <div class="card bl">
+        <h3>1 — Produit P × N</h3>
+        <p>P est de taille 2×3 et N de taille 3×1 : le nombre de colonnes de P (3) est égal au nombre de lignes de N (3), donc P × N existe et il est de taille 2×1.</p>
+        <div class="code gold matrix-code">P × N = ( 6×3 + 11×2 + 18×5 ) = ( 130 )
+        ( 6×3 + 14×2 + 28×5 )   ( 186 )</div>
+        <p><b>Interprétation :</b> le coefficient 130 est le montant total, en euros, payé par le groupe pour un repas le midi ; le coefficient 186 est le montant total payé par ce même groupe pour un repas le soir.</p>
+      </div>
+      <div class="card am">
+        <h3>2.a — Coefficient en fonction de t</h3>
+        <div class="code gold">Première ligne de P′ × N : 6×3 + 11×2 + t×5 = 18 + 22 + 5t = 40 + 5t</div>
+      </div>
+      <div class="card am">
+        <h3>2.b — Valeur de t</h3>
+        <div class="code gold">40 + 5t = 145  ⟺  5t = 105  ⟺  t = 21</div>
+        <p>Le tarif du menu adulte du midi doit être de <b>21 €</b>.</p>
+      </div>
+      <div class="card gold">
+        <h3>Exercice 2 (7,5 points sur 12,5) — ordinateurs professionnels</h3>
+        <p>Une petite entreprise de la zone euro, créée le 1er janvier 2018, vend des ordinateurs de trois types K, L et M. Le tableau donne les coûts unitaires, en euros, pour l’année 2018 :</p>
+        <div class="table-scroll"><table class="tbl"><thead><tr><th>Coût unitaire (€)</th><th>Type K</th><th>Type L</th><th>Type M</th></tr></thead><tbody><tr><td>Éléments matériels</td><td>120</td><td>180</td><td>300</td></tr><tr><td>Main-d’œuvre</td><td>120</td><td>180</td><td>240</td></tr><tr><td>Livraison</td><td>60</td><td>60</td><td>60</td></tr></tbody></table></div>
+        <p>On note A la matrice de ces coûts (lignes : matériels, main-d’œuvre, livraison ; colonnes : K, L, M), X = (x ; y ; z) le nombre d’ordinateurs K, L, M vendus pendant un mois, et Y = (e ; m ; l) les coûts totaux, en euros, des éléments matériels, de la main-d’œuvre et de la livraison pendant ce mois.</p>
+        <p><b>1.a</b> Écrire une égalité matricielle reliant A, X et Y.</p>
+        <p><b>1.b</b> En janvier 2018, l’entreprise a vendu 30 ordinateurs K, 20 L et 10 M. À l’aide du calcul matriciel, détailler et calculer les coûts totaux des éléments matériels, de la main-d’œuvre et de la livraison.</p>
+        <p><b>2.a</b> On considère B = ( 1  −2  3 ; −2  3  −2 ; 1  −1  0 ). Calculer B × A, en détaillant la première ligne.</p>
+        <p><b>2.b</b> Démontrer que si A × X = Y, alors X = (1/60) × B × Y.</p>
+        <p><b>2.c</b> En février 2018, les coûts totaux ont été de 12 300 € pour les éléments matériels, 11 400 € pour la main-d’œuvre et 3 900 € pour la livraison. Déterminer le nombre d’ordinateurs de chaque type vendus ce mois-là.</p>
+      </div>
+      <div class="st gold">Correction — Exercice 2</div>
+      <div class="card bl">
+        <h3>1.a — Égalité matricielle</h3>
+        <p>Chaque coût total est une ligne de A multipliée par la colonne X : on a <b>A × X = Y</b>. Le produit X × A n’existe pas (3×1 par 3×3).</p>
+      </div>
+      <div class="card bl">
+        <h3>1.b — Coûts de janvier 2018</h3>
+        <div class="code gold matrix-code">X = ( 30 ; 20 ; 10 )
+
+Y = A × X = ( 120×30 + 180×20 + 300×10 )   ( 10 200 )
+            ( 120×30 + 180×20 + 240×10 ) = (  9 600 )
+            (  60×30 +  60×20 +  60×10 )   (  3 600 )</div>
+        <p>En janvier 2018, le coût total des éléments matériels est de <b>10 200 €</b>, celui de la main-d’œuvre de <b>9 600 €</b> et celui de la livraison de <b>3 600 €</b>.</p>
+      </div>
+      <div class="card am">
+        <h3>2.a — Produit B × A</h3>
+        <p>Première ligne : 1×120 + (−2)×120 + 3×60 = 60 ; 1×180 + (−2)×180 + 3×60 = 0 ; 1×300 + (−2)×240 + 3×60 = 0.</p>
+        <p>Deuxième ligne : −2×120 + 3×120 − 2×60 = 0 ; −2×180 + 3×180 − 2×60 = 60 ; −2×300 + 3×240 − 2×60 = 0.</p>
+        <p>Troisième ligne : 120 − 120 = 0 ; 180 − 180 = 0 ; 300 − 240 = 60.</p>
+        <div class="code gold matrix-code">B × A = ( 60   0   0 )
+        (  0  60   0 )  = 60 × I₃
+        (  0   0  60 )</div>
+      </div>
+      <div class="card am">
+        <h3>2.b — Démonstration</h3>
+        <p>On multiplie les deux membres de A × X = Y à gauche par B (le produit matriciel n’est pas commutatif, l’ordre compte) : B × (A × X) = B × Y, soit (B × A) × X = B × Y, donc 60 × I₃ × X = B × Y, c’est-à-dire <b>60X = B × Y</b> et finalement <b>X = (1/60) × B × Y</b>.</p>
+      </div>
+      <div class="card gold">
+        <h3>2.c — Ordinateurs vendus en février 2018</h3>
+        <div class="code gold matrix-code">B × Y = ( 1×12 300 − 2×11 400 + 3×3 900 )   ( 1 200 )
+          ( −2×12 300 + 3×11 400 − 2×3 900 ) = ( 1 800 )
+          ( 12 300 − 11 400 + 0 )            (   900 )
+
+X = (1/60) × ( 1 200 ; 1 800 ; 900 ) = ( 20 ; 30 ; 15 )</div>
+        <p>En février 2018, l’entreprise a vendu <b>20 ordinateurs de type K, 30 de type L et 15 de type M</b>.</p>
+        <details class="math-details"><summary>Voir la vérification</summary>
+          <div class="code gold">A × X = ( 120×20 + 180×30 + 300×15 ; 120×20 + 180×30 + 240×15 ; 60×20 + 60×30 + 60×15 )
+      = ( 12 300 ; 11 400 ; 3 900 ) = Y ✓</div>
+        </details>
+      </div>
+    </div>
+<div class="sc" id="cc-ctrl-b">
+      <div class="st gold">Devoir n°2 — Sujet B (mardi 29 septembre 2026, 40 min, calculatrice autorisée)</div>
+      <div class="card gold">
+        <h3>Exercice 1 (5 points sur 12,5) — restaurant buffet à volonté</h3>
+        <p>Le gérant d’un restaurant buffet à volonté propose la grille tarifaire suivante (en euros) :</p>
+        <div class="table-scroll"><table class="tbl"><thead><tr><th></th><th>Enfant de 6 ans ou moins</th><th>Enfant de 7 à 13 ans</th><th>Adulte</th></tr></thead><tbody><tr><td>Midi</td><td>7</td><td>12</td><td>20</td></tr><tr><td>Soir</td><td>7</td><td>15</td><td>30</td></tr></tbody></table></div>
+        <p>Le groupe est constitué de 2 enfants de 6 ans ou moins, de 3 enfants de 7 à 13 ans et de 4 adultes. On considère :</p>
+        <div class="code gold matrix-code">P = ( 7   12   20 )      N = ( 2 )
+    ( 7   15   30 )          ( 3 )
+                             ( 4 )</div>
+        <p><b>1.</b> Expliquer pourquoi le produit P × N existe, le calculer en détaillant les calculs, puis interpréter ses coefficients.</p>
+        <p><b>2.</b> Le gérant souhaite augmenter le tarif du menu adulte du midi uniquement. On note t ce tarif ; la matrice devient P′ = ( 7  12  t ; 7  15  30 ).</p>
+        <p><b>a.</b> Calculer, en fonction de t, le coefficient de la première ligne de P′ × N.</p>
+        <p><b>b.</b> Déterminer la valeur de t pour laquelle le montant facturé le midi au groupe serait de 138 €.</p>
+      </div>
+      <div class="st gold">Correction — Exercice 1</div>
+      <div class="card bl">
+        <h3>1 — Produit P × N</h3>
+        <p>P est de taille 2×3 et N de taille 3×1 : 3 = 3, donc P × N existe et il est de taille 2×1.</p>
+        <div class="code gold matrix-code">P × N = ( 7×2 + 12×3 + 20×4 ) = ( 130 )
+        ( 7×2 + 15×3 + 30×4 )   ( 179 )</div>
+        <p><b>Interprétation :</b> le groupe paierait <b>130 €</b> pour un repas le midi et <b>179 €</b> pour un repas le soir.</p>
+      </div>
+      <div class="card am">
+        <h3>2.a — Coefficient en fonction de t</h3>
+        <div class="code gold">Première ligne de P′ × N : 7×2 + 12×3 + t×4 = 14 + 36 + 4t = 50 + 4t</div>
+      </div>
+      <div class="card am">
+        <h3>2.b — Valeur de t</h3>
+        <div class="code gold">50 + 4t = 138  ⟺  4t = 88  ⟺  t = 22</div>
+        <p>Le tarif du menu adulte du midi doit être de <b>22 €</b>.</p>
+      </div>
+      <div class="card gold">
+        <h3>Exercice 2 (7,5 points sur 12,5) — ordinateurs professionnels</h3>
+        <p>Les coûts unitaires, en euros, pour l’année 2018 sont :</p>
+        <div class="table-scroll"><table class="tbl"><thead><tr><th>Coût unitaire (€)</th><th>Type K</th><th>Type L</th><th>Type M</th></tr></thead><tbody><tr><td>Éléments matériels</td><td>100</td><td>150</td><td>250</td></tr><tr><td>Main-d’œuvre</td><td>100</td><td>150</td><td>200</td></tr><tr><td>Livraison</td><td>50</td><td>50</td><td>50</td></tr></tbody></table></div>
+        <p>On note A la matrice de ces coûts, X = (x ; y ; z) le nombre d’ordinateurs K, L, M vendus pendant un mois, et Y = (e ; m ; l) les coûts totaux, en euros, des éléments matériels, de la main-d’œuvre et de la livraison.</p>
+        <p><b>1.a</b> Écrire une égalité matricielle reliant A, X et Y.</p>
+        <p><b>1.b</b> En janvier 2018, l’entreprise a vendu 25 ordinateurs K, 40 L et 15 M. Calculer les coûts totaux du mois, en détaillant le calcul matriciel.</p>
+        <p><b>2.a</b> On considère B = ( 1  −2  3 ; −2  3  −2 ; 1  −1  0 ). Calculer B × A, en détaillant la première ligne.</p>
+        <p><b>2.b</b> Démontrer que si A × X = Y, alors X = (1/50) × B × Y.</p>
+        <p><b>2.c</b> En février 2018, les coûts totaux ont été de 13 500 € pour les éléments matériels, 12 350 € pour la main-d’œuvre et 4 150 € pour la livraison. Déterminer le nombre d’ordinateurs de chaque type vendus ce mois-là.</p>
+      </div>
+      <div class="st gold">Correction — Exercice 2</div>
+      <div class="card bl">
+        <h3>1.a — Égalité matricielle</h3>
+        <p>Chaque coût total est une ligne de A multipliée par la colonne X : <b>A × X = Y</b>.</p>
+      </div>
+      <div class="card bl">
+        <h3>1.b — Coûts de janvier 2018</h3>
+        <div class="code gold matrix-code">X = ( 25 ; 40 ; 15 )
+
+Y = A × X = ( 100×25 + 150×40 + 250×15 )   ( 12 250 )
+            ( 100×25 + 150×40 + 200×15 ) = ( 11 500 )
+            (  50×25 +  50×40 +  50×15 )   (  4 000 )</div>
+        <p>En janvier 2018, les éléments matériels coûtent <b>12 250 €</b>, la main-d’œuvre <b>11 500 €</b> et la livraison <b>4 000 €</b>.</p>
+      </div>
+      <div class="card am">
+        <h3>2.a — Produit B × A</h3>
+        <p>Première ligne : 1×100 + (−2)×100 + 3×50 = 50 ; 1×150 + (−2)×150 + 3×50 = 0 ; 1×250 + (−2)×200 + 3×50 = 0.</p>
+        <p>Deuxième ligne : 0 ; 50 ; 0. Troisième ligne : 0 ; 0 ; 50 (même calcul).</p>
+        <div class="code gold matrix-code">B × A = ( 50   0   0 )
+        (  0  50   0 )  = 50 × I₃
+        (  0   0  50 )</div>
+      </div>
+      <div class="card am">
+        <h3>2.b — Démonstration</h3>
+        <p>On multiplie à gauche par B les deux membres de A × X = Y : (B × A) × X = B × Y, soit 50 × I₃ × X = B × Y, donc <b>50X = B × Y</b> et <b>X = (1/50) × B × Y</b>.</p>
+      </div>
+      <div class="card gold">
+        <h3>2.c — Ordinateurs vendus en février 2018</h3>
+        <div class="code gold matrix-code">B × Y = ( 1×13 500 − 2×12 350 + 3×4 150 )   ( 1 250 )
+          ( −2×13 500 + 3×12 350 − 2×4 150 ) = ( 1 750 )
+          ( 13 500 − 12 350 + 0 )            ( 1 150 )
+
+X = (1/50) × ( 1 250 ; 1 750 ; 1 150 ) = ( 25 ; 35 ; 23 )</div>
+        <p>En février 2018, l’entreprise a vendu <b>25 ordinateurs de type K, 35 de type L et 23 de type M</b>.</p>
+        <details class="math-details"><summary>Voir la vérification</summary>
+          <div class="code gold">A × X = ( 100×25 + 150×35 + 250×23 ; 100×25 + 150×35 + 200×23 ; 50×25 + 50×35 + 50×23 )
+      = ( 13 500 ; 12 350 ; 4 150 ) = Y ✓</div>
+        </details>
+      </div>
+    </div>
+
+    <div class="source-note">Correction Contrôle : devoir n°2, sujets A et B, avec calculs vérifiés.</div>
+  </main>
+  <div class="footer lesson-nav">
+<a class="lesson-nav-btn" href="exercices-arithmetique.html">← Précédent</a>
+<a class="lesson-nav-btn" href="index.html">Sommaire Maths 2e</a>
+<a class="lesson-nav-btn" href="corrections-dst.html">Suivant →</a>
+</div>
+</div>
+<script src="../../assets/js/common.js?v=20261010-1"></script>
+</body>
+</html>
