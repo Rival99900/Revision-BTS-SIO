@@ -110,7 +110,7 @@ Page d’accueil du CEJM 2e année : `deuxieme/cejm.html`, qui permet de choisir
 
 Fichier : `deuxieme/cejm-droit-numerique.html` (accessible depuis `deuxieme/cejm.html`)
 
-Notions : données à caractère personnel, données sensibles, CNIL, RGPD, droits des personnes, obligations des organisations, accountability, Privacy by Design/Default, identité numérique, phishing, doxing, étude de cas de la montre connectée et actifs numériques (droit d’auteur, œuvre multimédia, noms de domaine, logiciels, bases de données).
+Notions : données à caractère personnel, données sensibles, CNIL, RGPD, droits des personnes, obligations des organisations, accountability, Privacy by Design/Default, identité numérique, phishing, doxing, étude de cas de la montre connectée et actifs numériques (droit d’auteur, œuvre multimédia, noms de domaine, logiciels, bases de données). Le fichier compte trois parties : **I — Protection de la personne**, **II — Actifs numériques** et **III — Contrats numériques** (contrats de vente à distance, preuve électronique, contrats informatiques, clauses d’un contrat de prestation de services numériques).
 
 ### ✍️ CGE — Le vrai du faux
 
@@ -122,9 +122,9 @@ Notions : synthèse de documents, vérité et mensonge, mythomanie, **Texte 2 �
 
 La fiche 2e année couvre également les **matrices carrées de référence** : matrices identité `Iₙ`, rôle d’élément neutre, puissances `Aᵖ`, convention `A⁰ = Iₙ` et exemples calculés.
 
-Fichier : `deuxieme/maths-matrices.html`
+Fichier : `deuxieme/maths-2e/index.html` (page d’accueil de la fiche, avec les cours `cours-*.html`, les exercices `exercices-*.html` et les corrections `corrections-*.html` dans le dossier `deuxieme/maths-2e/`)
 
-Le chapitre 3, **Les graphes orientés — partie 1/2**, est intégré dans la même fiche : définitions, représentation géométrique, tableaux de successeurs et de prédécesseurs, matrice d’adjacence, chemins, circuits, boucles, chemin hamiltonien et dénombrements à partir de M⁴. Les exemples et les exercices sont repris et recalculés. La **fermeture transitive** (somme booléenne des puissances, avec le graphe Ĝ) est intégrée à ce chapitre. Les exercices de graphes sont dans l’onglet **Exercices graphes** : exercice 1 p.23, exercices 2 à 4 (sujets de Nouvelle-Calédonie 2014, Polynésie 2016 et Polynésie 2014), et exercice 5 p.25, identique à l’exercice 5 du sujet de Polynésie, mai 2017. Les exercices de matrices 20 (forfaits mobiles) et 23 (codes clients) sont ajoutés. L’onglet **Correction Contrôle** contient le devoir n°2 de mathématiques (sujets A et B, mardi 29 septembre 2026) avec les énoncés et corrections détaillées ; la fiche 3.4 présente le calcul de la fermeture transitive ligne par ligne, avec des grilles de matrices.
+Le chapitre 3, **Les graphes orientés**, est dans `cours-graphes.html`, en deux parties. La **partie 1/2** couvre les définitions, la représentation géométrique, les tableaux de successeurs et de prédécesseurs, la matrice d’adjacence, les chemins, les circuits, les boucles, le chemin hamiltonien et les dénombrements à partir de M⁴. La **partie 2/2** couvre les niveaux, l’algorithme et l’ordonnancement. La **fermeture transitive** (somme booléenne des puissances, avec le graphe Ĝ) est intégrée à ce chapitre. Les exemples et les exercices sont repris et recalculés. Les exercices de graphes sont dans `exercices-graphes.html` : exercice 1 p.23, exercices 2 à 4 (sujets de Nouvelle-Calédonie 2014, Polynésie 2016 et Polynésie 2014), exercice 5 p.25, identique à l’exercice 5 du sujet de Polynésie, mai 2017, exercice 6 (graphe valué) et exercice 7 (pages d’un site, sujet de Métropole, mai 2019). Les exercices de matrices 20 (forfaits mobiles) et 23 (codes clients) sont ajoutés. Le fichier `corrections-controle.html` contient le devoir n°2 de mathématiques (sujets A et B, mardi 29 septembre 2026) avec les énoncés et corrections détaillées ; la fiche 3.4 présente le calcul de la fermeture transitive ligne par ligne, avec des grilles de matrices.
 Cette fiche couvre les matrices, l’addition, la multiplication par un réel, le produit matriciel et les exercices vérifiés de 2e année. Les exercices 17 (circuit touristique, Nouvelle-Calédonie 2015) et 18 (production de calculatrices, Polynésie 2006) suivent une correction détaillée type BTS : dimensions, calculs, inverse et interprétation.
 
 ### 🗃️ Révision SQL SIO2
@@ -178,18 +178,24 @@ Il propose :
 
 # 🎯 Quiz interactif
 
-Le site possède actuellement **350 questions** :
+Le site possède actuellement **629 questions** :
 
-- **223** questions de 1re année ;
-- **127** questions de 2e année ;
-- **260** QCM ;
-- **90** réponses à saisir.
+- **387** questions de 1re année ;
+- **242** questions de 2e année ;
+- **419** QCM ;
+- **210** réponses à saisir.
 
 Le quiz peut être filtré par année, matière et type de question.
 
 Les banques de questions sont réparties dans plusieurs fichiers JavaScript afin de faciliter leur maintenance.
 
 
+
+## ☕ Soutenir le projet
+
+Si le site vous aide à réviser, vous pouvez soutenir son développement sur Ko-fi : **[ko-fi.com/rival960](https://ko-fi.com/rival960)**.
+
+---
 
 ## 💻 Réviser. Tester. Corriger. Progresser.
 

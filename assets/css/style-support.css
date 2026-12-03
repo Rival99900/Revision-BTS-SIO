@@ -1,0 +1,5 @@
+/* Bouton de soutien (Ko-fi) : centré en bas de la page quiz. */
+.support-kofi {
+  text-align: center;
+  margin: 28px 0 8px;
+}
