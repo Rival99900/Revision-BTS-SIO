@@ -14,3 +14,23 @@
   height: 0;
   border-top: 1.5px solid currentColor;
 }
+
+/* Corrections repliables (détails « Question N ») : un espace net entre chaque question, sur toutes les fiches maths. */
+.math-details {
+  margin: 14px 0;
+}
+.math-details > summary {
+  padding: 8px 0;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.math-details[open] > summary {
+  margin-bottom: 10px;
+}
+.math-details > summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.math-details > * + * {
+  margin-top: 10px;
+}

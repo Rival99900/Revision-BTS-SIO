@@ -8,7 +8,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&amp;family=VT323&amp;family=Orbitron:wght@700;900&amp;display=swap" rel="stylesheet"/>
   <link href="../../assets/css/style.css?v=20261117-tabs" rel="stylesheet"/>
   <link href="../../assets/css/style-graphes.css?v=20261010-1" rel="stylesheet"/>
-  <link href="../../assets/css/style-maths-notation.css?v=20261112-1" rel="stylesheet"/>
+  <link href="../../assets/css/style-maths-notation.css?v=20261203-1" rel="stylesheet"/>
   <link href="../../assets/img/site-logo.svg" rel="icon" type="image/svg+xml"/>
   <link href="../../assets/img/site-logo.svg" rel="shortcut icon"/>
 </head>
@@ -39,7 +39,7 @@
       <div>
         <div class="hero-kicker">2E ANNÉE // MATHS</div>
         <h2>Exercices — Graphes orientés</h2>
-        <p>Exercices 1 à 5 sur les graphes orientés.</p>
+        <p>Exercices 1 à 7 sur les graphes orientés : les exercices 6 et 7 couvrent les niveaux, l’ordonnancement et la fermeture transitive des graphes sans circuit.</p>
       </div>
       <div class="hero-actions">
         <button class="smallbtn" id="reviewBtn" onclick="setReviewed('2-maths-exercices-graphes')">○ Marquer révisé</button>
@@ -48,9 +48,9 @@
       </div>
     </div>
 
-    <div class="section-stepper" data-prefix="eg" data-sections="graph-exercises,exo-g1,exo-g2,exo-g3,exo-g4,exo-g5">
+    <div class="section-stepper" data-prefix="eg" data-sections="graph-exercises,exo-g1,exo-g2,exo-g3,exo-g4,exo-g5,exo-g6,exo-g7">
       <button class="smallbtn step-prev" onclick="stepSection(this,-1)" type="button">← Précédent</button>
-      <span aria-live="polite" class="step-status">1 / 6</span>
+      <span aria-live="polite" class="step-status">1 / 8</span>
       <button class="smallbtn alt step-next" onclick="stepSection(this,1)" type="button">Suivant →</button>
     </div>
 <div class="sc graphes-scope a" id="eg-graph-exercises">
@@ -85,6 +85,18 @@
           <span class="chapter-num">Ch. 3 · p.25</span>
           <h3>Graphe des victoires — Polynésie 2017</h3>
           <p>Matrice d’adjacence, coefficient inconnu de M⁴, chemins vers E, fermeture transitive, circuit et chemin hamiltonien.</p>
+          <span class="module-link">Ouvrir l’exercice →</span>
+        </a>
+        <a class="chapter-card" href="#eg-exo-g6" onclick="event.preventDefault(); showSub('eg','exo-g6');">
+          <span class="chapter-num">Partie 2/2 · Ex. 1</span>
+          <h3>Graphe valué — niveaux, ordonnancement et chemins</h3>
+          <p>Tableau des prédécesseurs, niveau de chaque sommet, graphe ordonné, 6 chemins de A à E, chemins minimal et maximal.</p>
+          <span class="module-link">Ouvrir l’exercice →</span>
+        </a>
+        <a class="chapter-card" href="#eg-exo-g7" onclick="event.preventDefault(); showSub('eg','exo-g7');">
+          <span class="chapter-num">Partie 2/2 · Ex. 2</span>
+          <h3>Pages d’un site (Métropole, mai 2019)</h3>
+          <p>Matrice d’adjacence à partir des prédécesseurs, niveaux, graphe ordonné, fermeture transitive et absence de circuit.</p>
           <span class="module-link">Ouvrir l’exercice →</span>
         </a>
       </div>
@@ -471,7 +483,179 @@
       <div class="source-note">Exercice 5 p.25 du cours, identique à l’exercice 5 du sujet de Polynésie, mai 2017. Réponses recalculées.</div>
     </div>
 
-    <div class="source-note">Exercices 1 à 5 sur les graphes orientés.</div>
+<div class="sc graphes-scope" id="eg-exo-g6">
+      <div class="st gold">Exercice 6 — graphe valué (partie 2/2, § 4.3, exercice 1)</div>
+      <div class="card gold">
+        <h3>Énoncé</h3>
+        <p>On considère le graphe valué G dont le tableau des successeurs est donné ci-dessous. Les valuations sont indiquées entre parenthèses.</p>
+        <div class="table-scroll"><table class="tbl gold"><thead><tr><th scope="col">Sommet</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th></tr></thead><tbody><tr><th scope="row">Successeurs</th><td>B(6) ; D(3) ; E(17)</td><td>C(5) ; E(10)</td><td>E(6)</td><td>B(3) ; E(6)</td></tr></tbody></table></div>
+        <p><b>1.</b> Donner le tableau des prédécesseurs des sommets constituant le graphe G.</p>
+        <p><b>2.</b> En déduire le niveau des différents sommets.</p>
+        <p><b>3.</b> Ordonner le graphe G.</p>
+        <p><b>4.</b> Citer les 6 chemins allant de A à E.</p>
+        <p><b>5.</b> Déterminer le chemin minimal allant de A à E.</p>
+        <p><b>6.</b> Déterminer le chemin maximal allant de A à E.</p>
+      </div>
+
+      <div class="card gold">
+        <h3>Correction</h3>
+        <details class="math-details"><summary>Question 1 — tableau des prédécesseurs</summary>
+          <p>Un prédécesseur de X est un sommet Y tel qu’il existe un arc de Y vers X. On relève les arcs du tableau : A → B, A → D, A → E, B → C, B → E, C → E, D → B, D → E.</p>
+          <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">Sommet</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th></tr></thead><tbody><tr><th scope="row">Prédécesseurs</th><td>∅</td><td>A ; D</td><td>B</td><td>A</td><td>A ; B ; C ; D</td></tr></tbody></table></div>
+        </details>
+
+        <details class="math-details"><summary>Question 2 — niveau de chaque sommet</summary>
+          <p>Un sommet sans prédécesseur est de niveau 0. Pour les autres, on ajoute 1 au plus grand niveau de ses prédécesseurs (c’est la longueur du plus long chemin qui y arrive).</p>
+          <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">Sommet</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th></tr></thead><tbody><tr><th scope="row">Niveau</th><td>0</td><td>2</td><td>3</td><td>1</td><td>4</td></tr></tbody></table></div>
+          <ul>
+            <li>A n’a pas de prédécesseur : niveau 0.</li>
+            <li>D a pour seul prédécesseur A (niveau 0) : niveau 1.</li>
+            <li>B a pour prédécesseurs A (0) et D (1) : niveau 1 + 1 = 2.</li>
+            <li>C a pour seul prédécesseur B (2) : niveau 3.</li>
+            <li>E a pour prédécesseurs A, B, C, D (0, 2, 3, 1) : niveau 1 + 3 = 4.</li>
+          </ul>
+        </details>
+
+        <details class="math-details"><summary>Question 3 — graphe ordonné</summary>
+          <p>On place les sommets de gauche à droite par niveau croissant : <b>A</b> (0), <b>D</b> (1), <b>B</b> (2), <b>C</b> (3), <b>E</b> (4). Tous les arcs vont alors vers la droite.</p>
+          <figure class="graphes-figure">
+            <svg class="graphes-svg" viewBox="0 0 500 240" role="img" aria-labelledby="g6o-title g6o-desc">
+              <title id="g6o-title">Graphe valué G ordonné par niveaux</title>
+              <desc id="g6o-desc">Sommets A, D, B, C, E de gauche à droite. Huit arcs, dont A vers E par-dessus, D vers E par-dessous.</desc>
+              <defs><marker id="g6o-arrow" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M 0 0 L 8 4 L 0 8 Z"/></marker></defs>
+              <g class="graphes-arcs" marker-end="url(#g6o-arrow)">
+                <path data-from="A" data-to="D" d="M 72 150 L 128 150"/>
+                <path data-from="D" data-to="B" d="M 172 150 L 228 150"/>
+                <path data-from="B" data-to="C" d="M 272 150 L 328 150"/>
+                <path data-from="C" data-to="E" d="M 372 150 L 428 150"/>
+                <path data-from="A" data-to="B" d="M 58 132 Q 150 62 242 132"/>
+                <path data-from="B" data-to="E" d="M 258 132 Q 350 62 442 132"/>
+                <path data-from="A" data-to="E" d="M 50 128 Q 250 -40 450 128"/>
+                <path data-from="D" data-to="E" d="M 152 172 Q 300 262 448 172"/>
+              </g>
+              <g class="graphes-nodes">
+                <circle cx="50" cy="150" r="22"/><text x="50" y="150">A</text>
+                <circle cx="150" cy="150" r="22"/><text x="150" y="150">D</text>
+                <circle cx="250" cy="150" r="22"/><text x="250" y="150">B</text>
+                <circle cx="350" cy="150" r="22"/><text x="350" y="150">C</text>
+                <circle cx="450" cy="150" r="22"/><text x="450" y="150">E</text>
+              </g>
+            </svg>
+            <figcaption>Graphe G ordonné : A (niveau 0), D (1), B (2), C (3), E (4). Les valuations ne sont pas représentées ici.</figcaption>
+          </figure>
+        </details>
+
+        <details class="math-details"><summary>Question 4 — les 6 chemins de A à E</summary>
+          <ul>
+            <li>A → E</li>
+            <li>A → B → E</li>
+            <li>A → B → C → E</li>
+            <li>A → D → E</li>
+            <li>A → D → B → E</li>
+            <li>A → D → B → C → E</li>
+          </ul>
+        </details>
+
+        <details class="math-details"><summary>Question 5 — chemin minimal de A à E</summary>
+          <p>On additionne les valuations de chaque chemin :</p>
+          <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">Chemin</th><th scope="col">Calcul</th><th scope="col">Poids</th></tr></thead><tbody>
+            <tr><td>A → E</td><td>17</td><td>17</td></tr>
+            <tr><td>A → B → E</td><td>6 + 10</td><td>16</td></tr>
+            <tr><td>A → B → C → E</td><td>6 + 5 + 6</td><td>17</td></tr>
+            <tr><td>A → D → E</td><td>3 + 6</td><td><b>9</b></td></tr>
+            <tr><td>A → D → B → E</td><td>3 + 3 + 10</td><td>16</td></tr>
+            <tr><td>A → D → B → C → E</td><td>3 + 3 + 5 + 6</td><td>17</td></tr>
+          </tbody></table></div>
+          <p>Le <b>chemin minimal</b> est <b>A → D → E</b>, de poids <b>9</b>.</p>
+        </details>
+
+        <details class="math-details"><summary>Question 6 — chemin maximal de A à E</summary>
+          <p>Le poids maximal vaut <b>17</b>, et trois chemins l’atteignent : <b>A → E</b>, <b>A → B → C → E</b> et <b>A → D → B → C → E</b>. Le chemin maximal n’est donc pas unique.</p>
+          <p>Si l’on compte les arcs plutôt que le poids, le chemin le plus long est <b>A → D → B → C → E</b> (4 arcs).</p>
+        </details>
+      </div>
+      <div class="source-note">Exercice 1 de la partie 2/2 (§ 4.3). Réponses complétées à partir du cours.</div>
+    </div>
+
+<div class="sc graphes-scope" id="eg-exo-g7">
+      <div class="st gold">Exercice 7 — pages d’un site (Métropole, mai 2019 ; partie 2/2, exercice 2)</div>
+      <div class="card gold">
+        <h3>Énoncé</h3>
+        <p>Un site web comporte 6 pages notées A, B, C, D, E et F. Les pages ainsi que les liens hypertextes d’une page vers une autre sont représentés par un graphe orienté de sommets A, B, C, D, E et F : un lien hypertexte de la page X vers la page Y est représenté par une flèche orientée du sommet X vers le sommet Y. Le tableau ci-dessous récapitule tous les liens entre les sommets.</p>
+        <div class="table-scroll"><table class="tbl gold"><thead><tr><th scope="col">Sommet</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th><th scope="col">F</th></tr></thead><tbody><tr><th scope="row">Prédécesseurs</th><td>−</td><td>A</td><td>A</td><td>B</td><td>C ; D</td><td>D ; E</td></tr></tbody></table></div>
+        <p><b>1.</b> Donner la matrice d’adjacence du graphe que l’on peut construire à partir de ce tableau.</p>
+        <p><b>2.</b> Donner le niveau de chaque sommet puis dessiner ce graphe ordonné par niveaux.</p>
+        <p><b>3.</b> Déterminer la matrice de la fermeture transitive de ce graphe.</p>
+        <p><b>4.</b> Montrer que ce graphe ne contient pas de circuit.</p>
+      </div>
+
+      <div class="card gold">
+        <h3>Correction</h3>
+        <details class="math-details"><summary>Question 1 — matrice d’adjacence</summary>
+          <p>Les arcs se lisent dans le tableau : A → B, A → C, B → D, C → E, D → E, D → F, E → F. On place un 1 à la ligne X et à la colonne Y lorsqu’il existe un arc de X vers Y.</p>
+          <div class="mx" style="--cols:7"><span class="mh"></span><span class="mh">A</span><span class="mh">B</span><span class="mh">C</span><span class="mh">D</span><span class="mh">E</span><span class="mh">F</span><span class="mh">A</span><span>0</span><span>1</span><span>1</span><span>0</span><span>0</span><span>0</span><span class="mh">B</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span class="mh">C</span><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span class="mh">D</span><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span><span>1</span><span class="mh">E</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span><span class="mh">F</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span></div>
+        </details>
+
+        <details class="math-details"><summary>Question 2 — niveaux et graphe ordonné</summary>
+          <p>Un sommet sans prédécesseur est de niveau 0 ; sinon son niveau est 1 + le plus grand niveau de ses prédécesseurs.</p>
+          <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">Sommet</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th><th scope="col">F</th></tr></thead><tbody><tr><th scope="row">Niveau</th><td>0</td><td>1</td><td>1</td><td>2</td><td>3</td><td>4</td></tr></tbody></table></div>
+          <ul>
+            <li>B et C n’ont que A comme prédécesseur (niveau 0) : niveau 1.</li>
+            <li>D a pour seul prédécesseur B (niveau 1) : niveau 2.</li>
+            <li>E a pour prédécesseurs C (1) et D (2) : niveau 3.</li>
+            <li>F a pour prédécesseurs D (2) et E (3) : niveau 4.</li>
+          </ul>
+          <p>On place A à gauche, puis B et C sur une même verticale, puis D, E et F par niveau croissant. Tous les arcs vont vers la droite.</p>
+          <figure class="graphes-figure">
+            <svg class="graphes-svg" viewBox="0 0 500 260" role="img" aria-labelledby="g7o-title g7o-desc">
+              <title id="g7o-title">Graphe des pages ordonné par niveaux</title>
+              <desc id="g7o-desc">A à gauche ; B et C sur une même verticale ; puis D, E et F. Sept arcs, dont D vers F par-dessus E.</desc>
+              <defs><marker id="g7o-arrow" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M 0 0 L 8 4 L 0 8 Z"/></marker></defs>
+              <g class="graphes-arcs" marker-end="url(#g7o-arrow)">
+                <path data-from="A" data-to="B" d="M 69 120 L 141 80"/>
+                <path data-from="A" data-to="C" d="M 69 140 L 141 180"/>
+                <path data-from="B" data-to="D" d="M 179 80 L 251 120"/>
+                <path data-from="C" data-to="E" d="M 181 184 L 359 136"/>
+                <path data-from="D" data-to="E" d="M 292 130 L 358 130"/>
+                <path data-from="E" data-to="F" d="M 402 130 L 448 130"/>
+                <path data-from="D" data-to="F" d="M 268 107 Q 370 10 472 107"/>
+              </g>
+              <g class="graphes-nodes">
+                <circle cx="50" cy="130" r="22"/><text x="50" y="130">A</text>
+                <circle cx="160" cy="70" r="22"/><text x="160" y="70">B</text>
+                <circle cx="160" cy="190" r="22"/><text x="160" y="190">C</text>
+                <circle cx="270" cy="130" r="22"/><text x="270" y="130">D</text>
+                <circle cx="380" cy="130" r="22"/><text x="380" y="130">E</text>
+                <circle cx="470" cy="130" r="22"/><text x="470" y="130">F</text>
+              </g>
+            </svg>
+            <figcaption>Graphe ordonné : A (niveau 0), B et C (niveau 1), D (2), E (3), F (4).</figcaption>
+          </figure>
+        </details>
+
+        <details class="math-details"><summary>Question 3 — matrice de la fermeture transitive</summary>
+          <p>Le sommet Y est accessible depuis X lorsqu’il existe un chemin de X vers Y. On lit les sommets accessibles :</p>
+          <ul>
+            <li>depuis A : B, C, D, E, F (par exemple A → B → D → F) ;</li>
+            <li>depuis B : D, E, F ;</li>
+            <li>depuis C : E, F ;</li>
+            <li>depuis D : E, F ;</li>
+            <li>depuis E : F ;</li>
+            <li>depuis F : aucun sommet.</li>
+          </ul>
+          <p>On place un 1 pour chaque sommet accessible :</p>
+          <div class="mx" style="--cols:7"><span class="mh"></span><span class="mh">A</span><span class="mh">B</span><span class="mh">C</span><span class="mh">D</span><span class="mh">E</span><span class="mh">F</span><span class="mh">A</span><span>0</span><span>1</span><span>1</span><span>1</span><span>1</span><span>1</span><span class="mh">B</span><span>0</span><span>0</span><span>0</span><span>1</span><span>1</span><span>1</span><span class="mh">C</span><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span><span>1</span><span class="mh">D</span><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span><span>1</span><span class="mh">E</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span><span class="mh">F</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span></div>
+        </details>
+
+        <details class="math-details"><summary>Question 4 — absence de circuit</summary>
+          <p>La diagonale principale de la matrice de la fermeture transitive ne contient que des 0 : aucun sommet n’est accessible depuis lui-même, donc le graphe ne contient aucun circuit.</p>
+          <p>Autre vérification : les niveaux augmentent strictement le long de chaque arc (de 0 à 1, de 1 à 2, etc.). Un circuit ramènerait à un niveau déjà traversé, ce qui est impossible.</p>
+        </details>
+      </div>
+      <div class="source-note">Exercice 2 de la partie 2/2 (§ 4.3), sujet de Métropole, mai 2019. Réponses complétées à partir du cours.</div>
+    </div>
+
+    <div class="source-note">Exercices 1 à 7 sur les graphes orientés.</div>
   </main>
   <div class="footer lesson-nav">
 <a class="lesson-nav-btn" href="exercices-matrices.html">← Précédent</a>

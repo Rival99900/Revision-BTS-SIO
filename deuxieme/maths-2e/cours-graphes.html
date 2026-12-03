@@ -8,7 +8,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&amp;family=VT323&amp;family=Orbitron:wght@700;900&amp;display=swap" rel="stylesheet"/>
   <link href="../../assets/css/style.css?v=20261117-tabs" rel="stylesheet"/>
   <link href="../../assets/css/style-graphes.css?v=20261010-1" rel="stylesheet"/>
-  <link href="../../assets/css/style-maths-notation.css?v=20261112-1" rel="stylesheet"/>
+  <link href="../../assets/css/style-maths-notation.css?v=20261203-1" rel="stylesheet"/>
   <link href="../../assets/img/site-logo.svg" rel="icon" type="image/svg+xml"/>
   <link href="../../assets/img/site-logo.svg" rel="shortcut icon"/>
 </head>
@@ -39,7 +39,7 @@
       <div>
         <div class="hero-kicker">2E ANNÉE // MATHS</div>
         <h2>Cours — Graphes orientés</h2>
-        <p>Représentations, chemins, dénombrement avec les puissances de la matrice d’adjacence et fermeture transitive.</p>
+        <p>Représentations, chemins, dénombrement avec les puissances de la matrice d’adjacence, fermeture transitive, puis niveaux et ordonnancement des graphes sans circuit (partie 2/2).</p>
       </div>
       <div class="hero-actions">
         <button class="smallbtn" id="reviewBtn" onclick="setReviewed('2-maths-cours-graphes')">○ Marquer révisé</button>
@@ -268,9 +268,126 @@ Ligne D : (1 0 1 0) + (0 1 1 0) + (0 0 2 1) + (1 0 3 0) = (2 1 7 1)</div>
       </div>
       <div class="alert agold"><strong>À retenir :</strong> Ĝ a les mêmes sommets que G, plus un arc (xᵢ, xⱼ) chaque fois qu’on peut aller de xᵢ à xⱼ en plusieurs étapes. M̂ répond à la question « qui est accessible depuis qui ? ».</div>
       <div class="source-note">Chapitre 3, « Les graphes orientés — partie 1/2 » : définitions, exemples, tableaux, chemins et dénombrements repris dans l’ordre du cours.</div>
+
+      <div class="st gold">Partie 2/2 — Niveaux des sommets et ordonnancement</div>
+      <div class="alert agold"><strong>Ce qu’il faut savoir :</strong> cette partie ne s’applique qu’aux graphes <b>sans circuit</b>. On vérifie d’abord l’absence de circuit, puis on calcule le niveau de chaque sommet, puis on ordonne le graphe. Les exercices 6 et 7 de cette partie se trouvent dans la fiche Exercices graphes.</div>
+
+      <div class="st gold">4.1 — Niveau des sommets d’un graphe sans circuit</div>
+      <div class="card gold">
+        <h3>Remarque — repérer un circuit</h3>
+        <p>Pour s’assurer qu’un graphe ne contient pas de circuit, il suffit de vérifier que la matrice <b>M̂</b> (fermeture transitive) ne contient <b>aucun 1 sur sa diagonale principale</b>.</p>
+        <p>En effet, un 1 en position (xᵢ, xᵢ) signifie que xᵢ est accessible depuis lui-même, donc qu’il existe un circuit passant par xᵢ.</p>
+      </div>
+      <div class="card gold">
+        <h3>Définition — niveau d’un sommet</h3>
+        <p>Dans un graphe G sans circuit, le <b>niveau</b> d’un sommet <b>sans prédécesseur</b> est <b>0</b>. Sinon, le niveau du sommet xᵢ est la <b>longueur d’un plus long chemin</b> dans G se terminant en xᵢ.</p>
+      </div>
+      <div class="card bl">
+        <h3>Algorithme pour déterminer les niveaux</h3>
+        <ol>
+          <li>On liste le ou les prédécesseurs éventuels de chacun des sommets.</li>
+          <li>Le ou les sommets sans prédécesseur sont de niveau 0.</li>
+          <li>On barre les sommets de niveau 0, puis on liste les prédécesseurs restants de chacun des sommets. Les sommets qui n’ont alors plus de prédécesseur sont de niveau 1.</li>
+          <li>On barre les sommets de niveau 1, puis on liste les prédécesseurs restants. Les sommets qui n’en ont plus sont de niveau 2.</li>
+          <li>On continue jusqu’à avoir établi le niveau de chaque sommet.</li>
+        </ol>
+      </div>
+
+      <div class="st gold">Exemple — le graphe G′ sans circuit</div>
+      <div class="cmp graphes-example">
+        <div class="cmpc">
+          <h4 class="gold">Représentation géométrique</h4>
+          <figure class="graphes-figure">
+            <svg class="graphes-svg" viewBox="0 0 460 360" role="img" aria-labelledby="gp-title gp-desc">
+              <title id="gp-title">Graphe G′ sans circuit : sommets A, B, C, D et E</title>
+              <desc id="gp-desc">Huit arcs : A vers B et C ; B vers C et E ; C vers E ; D vers A, B et C.</desc>
+              <defs><marker id="gp-arrow" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M 0 0 L 8 4 L 0 8 Z"/></marker></defs>
+              <g class="graphes-arcs" marker-end="url(#gp-arrow)">
+                <path data-from="A" data-to="B" d="M 222 66 Q 280 30 318 66"/>
+                <path data-from="A" data-to="C" d="M 218 80 Q 320 110 380 190"/>
+                <path data-from="B" data-to="C" d="M 352 88 Q 410 130 393 178"/>
+                <path data-from="B" data-to="E" d="M 320 84 Q 170 150 76 186"/>
+                <path data-from="C" data-to="E" d="M 378 200 L 82 200"/>
+                <path data-from="D" data-to="A" d="M 210 288 Q 150 180 196 92"/>
+                <path data-from="D" data-to="B" d="M 236 290 Q 300 180 326 90"/>
+                <path data-from="D" data-to="C" d="M 240 300 Q 340 300 380 218"/>
+              </g>
+              <g class="graphes-nodes">
+                <circle cx="200" cy="70" r="22"/><text x="200" y="70">A</text>
+                <circle cx="340" cy="70" r="22"/><text x="340" y="70">B</text>
+                <circle cx="400" cy="200" r="22"/><text x="400" y="200">C</text>
+                <circle cx="220" cy="310" r="22"/><text x="220" y="310">D</text>
+                <circle cx="60" cy="200" r="22"/><text x="60" y="200">E</text>
+              </g>
+            </svg>
+            <figcaption>Graphe G′ : huit arcs, aucun circuit.</figcaption>
+          </figure>
+        </div>
+        <div class="cmpc">
+          <h4 class="gold">Prédécesseurs et successeurs</h4>
+          <p class="graphes-formula"><b>Prédécesseurs</b> : A ← D ; B ← A, D ; C ← A, B, D ; D ← ∅ ; E ← B, C</p>
+          <p class="graphes-formula"><b>Successeurs</b> : A → B, C ; B → C, E ; C → E ; D → A, B, C ; E → ∅</p>
+        </div>
+      </div>
+
+      <div class="card gold">
+        <h3>Application de l’algorithme à G′</h3>
+        <div class="table-scroll"><table class="tbl gold graphes-steps"><thead><tr><th scope="col">Étape</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th></tr></thead><tbody>
+          <tr><th scope="row">Prédécesseurs</th><td>D</td><td>A ; D</td><td>A ; B ; D</td><td>∅</td><td>B ; C</td></tr>
+          <tr><th scope="row">Niveau 0</th><td></td><td></td><td></td><td><b>0</b></td><td></td></tr>
+          <tr><th scope="row">Prédécesseurs de niveau inconnu (D barré)</th><td>∅</td><td>A</td><td>A ; B</td><td></td><td>B ; C</td></tr>
+          <tr><th scope="row">Niveau 1</th><td><b>1</b></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row">Prédécesseurs restants (A barré)</th><td></td><td>∅</td><td>B</td><td></td><td>B ; C</td></tr>
+          <tr><th scope="row">Niveau 2</th><td></td><td><b>2</b></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row">Prédécesseurs restants (B barré)</th><td></td><td></td><td>∅</td><td></td><td>C</td></tr>
+          <tr><th scope="row">Niveau 3</th><td></td><td></td><td><b>3</b></td><td></td><td></td></tr>
+          <tr><th scope="row">Prédécesseurs restants (C barré)</th><td></td><td></td><td></td><td></td><td>∅</td></tr>
+          <tr><th scope="row">Niveau 4</th><td></td><td></td><td></td><td></td><td><b>4</b></td></tr>
+        </tbody></table></div>
+        <p>Les niveaux sont donc : <b>D</b> (0), <b>A</b> (1), <b>B</b> (2), <b>C</b> (3), <b>E</b> (4).</p>
+        <p>Le niveau de E vaut 4 : le plus long chemin qui arrive en E est de longueur 4, par exemple <b>D → A → B → C → E</b>.</p>
+      </div>
+
+      <div class="st gold">4.2 — Ordonnancer un graphe sans circuit</div>
+      <div class="card gold">
+        <h3>Définition — ordonnancer</h3>
+        <p><b>Ordonnancer</b> un graphe G sans circuit consiste à classer ses sommets par niveau, dans le but de modifier sa représentation géométrique.</p>
+        <p><b>Convention :</b> on place les sommets de la gauche vers la droite, par ordre croissant de niveau. Lorsque plusieurs sommets ont le même niveau, on les place sur une même verticale.</p>
+      </div>
+
+      <div class="st gold">Exemple — niveaux et successeurs de G′</div>
+      <div class="table-scroll"><table class="tbl gold graphes-neighbours"><thead><tr><th scope="col">Sommet</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th></tr></thead><tbody><tr><th scope="row">Niveau</th><td>1</td><td>2</td><td>3</td><td>0</td><td>4</td></tr><tr><th scope="row">Successeurs</th><td>B ; C</td><td>C ; E</td><td>E</td><td>A ; B ; C</td><td>∅</td></tr></tbody></table></div>
+      <figure class="graphes-figure">
+        <svg class="graphes-svg" viewBox="0 0 500 240" role="img" aria-labelledby="go-title go-desc">
+          <title id="go-title">Graphe G′ ordonné par niveaux</title>
+          <desc id="go-desc">Sommets D, A, B, C et E de gauche à droite. Tous les arcs vont de gauche à droite.</desc>
+          <defs><marker id="go-arrow" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M 0 0 L 8 4 L 0 8 Z"/></marker></defs>
+          <g class="graphes-arcs" marker-end="url(#go-arrow)">
+            <path data-from="D" data-to="A" d="M 72 130 L 128 130"/>
+            <path data-from="A" data-to="B" d="M 172 130 L 228 130"/>
+            <path data-from="B" data-to="C" d="M 272 130 L 328 130"/>
+            <path data-from="C" data-to="E" d="M 372 130 L 428 130"/>
+            <path data-from="D" data-to="B" d="M 62 106 Q 150 -10 238 106"/>
+            <path data-from="D" data-to="C" d="M 58 104 Q 200 -40 348 106"/>
+            <path data-from="A" data-to="C" d="M 160 106 Q 250 40 338 106"/>
+            <path data-from="B" data-to="E" d="M 262 152 Q 350 210 438 152"/>
+          </g>
+          <g class="graphes-nodes">
+            <circle cx="50" cy="130" r="22"/><text x="50" y="130">D</text>
+            <circle cx="150" cy="130" r="22"/><text x="150" y="130">A</text>
+            <circle cx="250" cy="130" r="22"/><text x="250" y="130">B</text>
+            <circle cx="350" cy="130" r="22"/><text x="350" y="130">C</text>
+            <circle cx="450" cy="130" r="22"/><text x="450" y="130">E</text>
+          </g>
+        </svg>
+        <figcaption>G′ ordonné : D (niveau 0), A (niveau 1), B (niveau 2), C (niveau 3), E (niveau 4). Tous les arcs vont de gauche à droite.</figcaption>
+      </figure>
+
+      <div class="alert agold"><strong>À retenir :</strong> un graphe sans circuit se reconnaît à sa matrice M̂ sans 1 sur la diagonale. Le niveau d’un sommet est la longueur du plus long chemin qui y arrive. Ordonner le graphe, c’est ranger les sommets par niveau croissant de gauche à droite : tous les arcs vont alors vers la droite.</div>
+      <div class="source-note">Chapitre du manuel « Les graphes orientés — partie 2/2 » (sections 4.1 et 4.2) : niveaux, algorithme, ordonnancement. Les exercices 1 et 2 de la section 4.3 sont repris dans la fiche Exercices graphes (exercices 6 et 7).</div>
     </div>
 
-    <div class="source-note">Graphes orientés : représentations, chemins, dénombrement et fermeture transitive. Les exercices 1 à 5 se trouvent dans la fiche Exercices graphes.</div>
+    <div class="source-note">Graphes orientés : représentations, chemins, dénombrement, fermeture transitive, niveaux et ordonnancement. Les exercices 1 à 7 se trouvent dans la fiche Exercices graphes.</div>
   </main>
   <div class="footer lesson-nav">
 <a class="lesson-nav-btn" href="cours-matrices.html">← Précédent</a>
